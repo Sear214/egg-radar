@@ -514,6 +514,7 @@
     let soundVolume = parseInt(localStorage.getItem("eggradar_vol") || "100", 10);
     let activeRarity = "ALL";
     let liveSpawns = [];
+    let hiddenLocalIds = new Set();
     let knownSpawnIds = new Set();
     const tradeState = { you: [], them: [] };
 
@@ -572,7 +573,6 @@
         } catch (e) {}
       }
 
-      // Búsqueda en la wiki para nombres como Canefang
       try {
         const searchUrl = `${WIKI_API}?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&srlimit=3&format=json&origin=*`;
         const sRes = await fetch(searchUrl);
@@ -715,7 +715,7 @@
             g.gain.linearRampToValueAtTime(amp, now + at + 0.004);
             g.gain.exponentialRampToValueAtTime(0.0001, now + at + decay);
             osc.connect(g);
-            g.connect(master);
+            osc.connect(master);
             osc.start(now + at);
             osc.stop(now + at + decay + 0.02);
           });
@@ -928,6 +928,11 @@
       liveSpawns = liveSpawns.filter(item => item && (now - getSpawnTimestamp(item)) < SPAWN_TTL_MS);
     }
 
+    function getVisibleSpawns() {
+      pruneExpiredSpawns();
+      return liveSpawns.filter(s => s && !hiddenLocalIds.has(s.id));
+    }
+
     function fmtRemaining(item) {
       const ts = getSpawnTimestamp(item);
       const remMs = Math.max(0, SPAWN_TTL_MS - (Date.now() - ts));
@@ -976,12 +981,10 @@
       } catch (e) {}
     }
 
-    async function deleteSpawn(id) {
-      liveSpawns = liveSpawns.filter(x => x.id !== id);
+    // Eliminar SOLO en esta vista local (no borra en el servidor para los demás)
+    function deleteSpawn(id) {
+      hiddenLocalIds.add(id);
       renderSpawnsFeed();
-      try {
-        await fetch(`${RELAY_BASE}/api/spawns?id=${encodeURIComponent(id)}`, { method: "DELETE" });
-      } catch (e) {}
     }
 
     function joinSpawn(id) {
@@ -1001,14 +1004,14 @@
     }
 
     function renderSpawnsFeed() {
-      pruneExpiredSpawns();
+      const visible = getVisibleSpawns();
       const q = document.getElementById("server-search").value.trim().toLowerCase();
       const feed = document.getElementById("spawns-feed");
       const countEl = document.getElementById("active-spawns-count");
-      countEl.textContent = String(liveSpawns.length);
+      countEl.textContent = String(visible.length);
       const dict = I18N[currentLang] || I18N.es;
 
-      const rows = liveSpawns
+      const rows = visible
         .filter(s => activeRarity === "ALL" || (s.rarity && s.rarity.toLowerCase() === activeRarity.toLowerCase()))
         .filter(s => {
           const egg = cleanDisplay(s.egg).toLowerCase();
@@ -1069,6 +1072,7 @@
     }
 
     document.getElementById("btn-refresh-sources").addEventListener("click", async () => {
+      hiddenLocalIds.clear();
       await pollSpawns(false);
     });
 
