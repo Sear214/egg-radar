@@ -158,10 +158,6 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <svg class="w-5 h-5 text-main" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2.5C8.2 2.5 5 7.7 5 13a7 7 0 0 0 14 0c0-5.3-3.2-10.5-7-10.5Z" />
-          <circle cx="12" cy="13.5" r="2" />
-        </svg>
         <div class="flex items-baseline gap-2">
           <h1 class="text-sm sm:text-base font-semibold tracking-tight text-main">EggRadar</h1>
           <span class="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded elevated border text-muted">Alpha 0.1v</span>
@@ -173,13 +169,7 @@
         <!-- Audio Popover Button -->
         <div class="relative">
           <button id="btn-audio-menu" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Audio Alerts">
-            <svg id="icon-sound" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-              <line id="sound-mute-1" x1="23" y1="9" x2="17" y2="15"></line>
-              <line id="sound-mute-2" x1="17" y1="9" x2="23" y2="15"></line>
-              <path id="sound-wave-1" class="hidden" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-            <span id="label-sound" class="font-mono hidden sm:inline">OFF</span>
+            <span id="label-sound" class="font-mono">OFF</span>
           </button>
 
           <!-- Popover Panel -->
@@ -205,9 +195,6 @@
             </div>
 
             <button id="btn-test-sound" class="btn-primary w-full py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
               <span data-i18n="audio_test">Probar sonido</span>
             </button>
           </div>
@@ -219,29 +206,13 @@
         </button>
 
         <!-- Theme Toggle -->
-        <button id="btn-theme" class="btn-ghost p-1.5 rounded-md" title="Toggle Theme">
-          <svg id="icon-theme-moon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg id="icon-theme-sun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
+        <button id="btn-theme" class="btn-ghost px-2 py-1.5 rounded-md font-mono text-[11px]" title="Toggle Theme">
+          <span id="theme-label">LIGHT</span>
         </button>
 
         <!-- Support Button -->
         <button id="btn-open-donate" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Support">
-          <svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span class="hidden md:inline" data-i18n="btn_support">Apoyar</span>
+          <span data-i18n="btn_support">Apoyar</span>
         </button>
       </div>
     </div>
@@ -333,12 +304,6 @@
             <span id="last-sync-label" class="font-mono text-[11px] text-subtle"></span>
           </div>
           <button id="btn-refresh-sources" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium">
-            <svg id="icon-refresh" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 2v6h-6"></path>
-              <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
-              <path d="M3 22v-6h6"></path>
-              <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
-            </svg>
             <span data-i18n="btn_refresh">Actualizar</span>
           </button>
         </div>
@@ -361,12 +326,8 @@
             <option value="ALL">All Biomes</option>
           </select>
           <div class="relative w-full sm:w-64">
-            <svg class="w-3.5 h-3.5 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
             <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar huevo o bioma..."
-              class="input-theme w-full rounded-md pl-8 pr-3 py-1.5 text-xs" />
+              class="input-theme w-full rounded-md px-3 py-1.5 text-xs" />
           </div>
         </div>
       </div>
@@ -550,7 +511,7 @@
         <div class="px-4 py-3 border-b border-theme flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-main" data-i18n="values_title">Tabla de Valores y Demanda</h2>
-            <p class="text-xs text-muted" data-i18n="values_desc">Referencia de valor base, calificación de demanda (1–10) y tendencia.</p>
+            <p class="text-xs text-muted" data-i18n="values_desc">Solo se muestran huevos cargados desde una fuente confirmada.</p>
           </div>
           <input id="values-search" type="text" data-i18n-ph="ph_search_values" placeholder="Buscar huevo, rareza o bioma..." class="input-theme w-full sm:w-64 rounded-md px-3 py-1.5 text-xs" />
         </div>
@@ -629,7 +590,7 @@
 
   </main>
 
-  <!-- Visual Egg Picker Modal -->
+  <!-- Egg Picker Modal -->
   <div id="egg-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="surface anim-modal border rounded-xl w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-3">
@@ -643,26 +604,21 @@
     </div>
   </div>
 
-  <!-- Support Modal con Ko-fi integrado -->
+  <!-- Support Modal con Ko-fi bloqueado a segn32 -->
   <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="surface anim-modal border rounded-xl w-full max-w-md overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <h3 class="text-sm font-semibold text-main" data-i18n="donate_title">Apoyar en Ko-fi</h3>
-        </div>
+        <h3 class="text-sm font-semibold text-main" data-i18n="donate_title">Apoyar en Ko-fi</h3>
         <button id="btn-close-donate" class="text-muted hover:text-main text-sm px-1.5 py-0.5">✕</button>
       </div>
       <div class="p-5 space-y-4">
         <p class="text-xs text-muted leading-relaxed" data-i18n="donate_desc">
-          Selecciona un monto o ingresa el usuario de tu página de Ko-fi para cargar el botón y panel integrado aquí mismo.
+          Destino fijo en Ko-fi: segn32. Selecciona un monto para continuar.
         </p>
 
-        <div class="space-y-1">
-          <label class="text-[11px] text-subtle" data-i18n="kofi_user_lbl">Usuario de Ko-fi</label>
-          <input id="kofi-username-input" type="text" value="seanshvzub" placeholder="tu_usuario_kofi" class="input-theme w-full font-mono rounded-md px-3 py-2 text-xs" />
+        <div class="rounded-md px-3 py-2 border border-theme elevated flex items-center justify-between">
+          <span class="text-[11px] text-subtle" data-i18n="kofi_user_lbl">Ko-fi</span>
+          <span class="font-mono text-xs font-semibold text-main">ko-fi.com/segn32</span>
         </div>
 
         <div class="grid grid-cols-3 gap-2">
@@ -679,7 +635,7 @@
           </div>
         </div>
 
-        <!-- Contenedor del widget embebido de Ko-fi -->
+        <!-- Contenedor del widget embebido de Ko-fi para segn32 -->
         <div id="kofi-inline-box" class="rounded-lg p-3 border border-soft flex flex-col items-center justify-center min-h-[76px]" style="background-color: var(--bg);"></div>
       </div>
     </div>
@@ -706,6 +662,7 @@
     // ==================== CONFIG & I18N ====================
     const PLACE_ID = '107778070777162';
     const FEEDBACK_EMAIL = 'seanshvzub2013@gmail.com';
+    const KOFI_USERNAME = 'segn32';
     const FEEDBACK_COOLDOWN_MS = 10 * 60 * 1000;
     const MAX_SUPPORT_USD = 500;
     const SPANISH_COUNTRIES = new Set([
@@ -782,7 +739,7 @@
         guide_rift: 'Entra por el borde del mapa con velocidad equipada para evitar emboscadas.',
         guide_hop: 'Prioriza servidores con menos de 8 jugadores y ping menor a 90ms.',
         values_title: 'Tabla de Valores y Demanda',
-        values_desc: 'Referencia de valor base, calificación de demanda (1–10) y tendencia.',
+        values_desc: 'Solo se muestran huevos cargados desde una fuente confirmada.',
         roadmap_title: 'Roadmap de Desarrollo',
         roadmap_desc: 'Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.',
         fb_title: 'Enviar Feedback / Reportar Bug',
@@ -802,13 +759,14 @@
         fb_err: 'No se pudo enviar el feedback.',
         fb_limit_note: 'Límite: 1 envío cada 10 minutos por persona.',
         donate_title: 'Apoyar en Ko-fi',
-        donate_desc: 'Selecciona un monto o ingresa el usuario de tu página de Ko-fi para cargar el widget aquí mismo.',
-        kofi_user_lbl: 'Usuario de Ko-fi',
+        donate_desc: 'Destino fijo en Ko-fi: segn32. Selecciona un monto para continuar.',
+        kofi_user_lbl: 'Ko-fi',
         donate_custom: 'Monto (USD, máx. $500)',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% gratis •',
         empty_items: 'Sin ítems. Pulsa "+ Huevo" para añadir.',
         synced: 'Sincronizado hace',
+        no_verified_eggs: 'Sin datos confirmados de huevos en esta sesión. Carga tu fuente verificada para listar huevos reales.',
       },
       en: {
         tab_servers: 'Live Servers',
@@ -864,7 +822,7 @@
         guide_rift: 'Enter from the edge of the map with speed gear equipped to avoid traps.',
         guide_hop: 'Prioritize servers with under 8 players and ping under 90ms.',
         values_title: 'Values & Demand Table',
-        values_desc: 'Reference for base value, demand rating (1–10), and trend.',
+        values_desc: 'Only eggs loaded from a verified source are displayed.',
         roadmap_title: 'Development Roadmap',
         roadmap_desc: 'Vote for the features you want prioritized in upcoming EggRadar releases.',
         fb_title: 'Send Feedback / Report Bug',
@@ -884,13 +842,14 @@
         fb_err: 'Could not send feedback.',
         fb_limit_note: 'Limit: 1 submission every 10 minutes per user.',
         donate_title: 'Support on Ko-fi',
-        donate_desc: 'Pick an amount or enter your Ko-fi username to load the inline widget right here.',
-        kofi_user_lbl: 'Ko-fi Username',
+        donate_desc: 'Fixed Ko-fi destination: segn32. Pick an amount to continue.',
+        kofi_user_lbl: 'Ko-fi',
         donate_custom: 'Amount (USD, max. $500)',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% free •',
         empty_items: 'No items yet. Click "+ Egg" to add.',
         synced: 'Synced',
+        no_verified_eggs: 'No verified egg data available in this session. Connect a verified source to display real eggs.',
       }
     };
 
@@ -980,44 +939,8 @@
       renderServers();
     }
 
-    // ==================== SVG EGG GENERATOR ====================
-    const svgCache = {};
-    function getEggSVG(egg, size = 32) {
-      const key = `${egg.id}_${size}`;
-      if (svgCache[key]) return svgCache[key];
-      const c1 = egg.c1 || '#7c3aed';
-      const c2 = egg.c2 || '#2e1065';
-      const accent = egg.accent || '#f5d0fe';
-      const id = `g_${egg.id}_${size}`;
-      const pattern = egg.pattern || 'spots';
-      let deco = '';
-      if (pattern === 'spots') {
-        deco = `<circle cx="15" cy="18" r="2.6" fill="${accent}" opacity="0.65"/><circle cx="25" cy="24" r="3.2" fill="${accent}" opacity="0.5"/><circle cx="17" cy="29" r="2" fill="${accent}" opacity="0.55"/>`;
-      } else if (pattern === 'ring') {
-        deco = `<ellipse cx="20" cy="22" rx="11" ry="3.2" fill="none" stroke="${accent}" stroke-width="1.8" opacity="0.8"/>`;
-      } else if (pattern === 'cracks') {
-        deco = `<path d="M14 14l4 6-3 5 5 6" fill="none" stroke="${accent}" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>`;
-      } else if (pattern === 'core') {
-        deco = `<circle cx="20" cy="22" r="4.5" fill="${accent}" opacity="0.85"/><circle cx="20" cy="22" r="7.5" fill="none" stroke="${accent}" stroke-width="1.2" opacity="0.5"/>`;
-      } else {
-        deco = `<path d="M11 23q4.5-4 9 0t9 0" fill="none" stroke="${accent}" stroke-width="1.8" opacity="0.75"/><path d="M12 16q4-3 8 0t8 0" fill="none" stroke="${accent}" stroke-width="1.4" opacity="0.5"/>`;
-      }
-      const html = `
-        <svg width="${size}" height="${size}" viewBox="0 0 40 40" class="shrink-0">
-          <defs>
-            <linearGradient id="${id}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${c1}" />
-              <stop offset="100%" stop-color="${c2}" />
-            </linearGradient>
-          </defs>
-          <path d="M20 4C13 4 7.5 13 7.5 22.5C7.5 30.5 12.8 36 20 36C27.2 36 32.5 30.5 32.5 22.5C32.5 13 27 4 20 4Z" fill="url(#${id})" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-          ${deco}
-          <ellipse cx="15" cy="12" rx="3" ry="5" fill="white" opacity="0.22" transform="rotate(-18 15 12)"/>
-        </svg>`;
-      svgCache[key] = html;
-      return html;
-    }
-
+    // ==================== VERIFIED SOURCE LOADER ====================
+    // Sin datos inventados ni SVG decorativos. Poblar EGG_DATA / SERVERS desde una fuente verificada.
     const RARITY_BADGES = {
       Divine: 'bg-rose-500/10 text-rose-400 border-rose-500/25',
       Eternal: 'bg-amber-500/10 text-amber-400 border-amber-500/25',
@@ -1025,34 +948,8 @@
       Mythic: 'bg-sky-500/10 text-sky-400 border-sky-500/25',
     };
 
-    const EGG_DATA = [
-      { id: 'eclipse', name: 'Eclipse Shadow Egg', rarity: 'Divine', biome: 'Shadow', value: 12500, demandScore: 10, demand: 'High Demand', trend: 'Rising', c1: '#3f3f46', c2: '#09090b', accent: '#f43f5e', pattern: 'ring' },
-      { id: 'seraph', name: 'Seraphim Angel Egg', rarity: 'Divine', biome: 'Angels', value: 12000, demandScore: 10, demand: 'High Demand', trend: 'Rising', c1: '#fef3c7', c2: '#d97706', accent: '#ffffff', pattern: 'core' },
-      { id: 'magma-god', name: 'Magma Sovereign Egg', rarity: 'Divine', biome: 'Volcano', value: 11500, demandScore: 9, demand: 'High Demand', trend: 'Stable', c1: '#f97316', c2: '#7f1d1d', accent: '#fde047', pattern: 'cracks' },
-      { id: 'leviathan', name: 'Leviathan Abyss Egg', rarity: 'Divine', biome: 'Abyss', value: 10800, demandScore: 8, demand: 'High Demand', trend: 'Stable', c1: '#06b6d4', c2: '#1e1b4b', accent: '#a5f3fc', pattern: 'wave' },
-      { id: 'celestial-wyrm', name: 'Celestial Wyrm Egg', rarity: 'Divine', biome: 'Angels', value: 10200, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#fde68a', c2: '#a16207', accent: '#ffffff', pattern: 'spots' },
-      { id: 'krampus-rift', name: 'Krampus Frost Egg', rarity: 'Divine', biome: 'Tundra', value: 9800, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#38bdf8', c2: '#1e293b', accent: '#f43f5e', pattern: 'cracks' },
-      { id: 'halo', name: 'Celestial Halo Egg', rarity: 'Eternal', biome: 'Angels', value: 4200, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#fde68a', c2: '#92400e', accent: '#fef9c3', pattern: 'ring' },
-      { id: 'cyber-core', name: 'Quantum Matrix Egg', rarity: 'Eternal', biome: 'Cyber', value: 4050, demandScore: 8, demand: 'High Demand', trend: 'Rising', c1: '#38bdf8', c2: '#1e3a8a', accent: '#e0f2fe', pattern: 'core' },
-      { id: 'obsidian', name: 'Obsidian Core Egg', rarity: 'Eternal', biome: 'Volcano', value: 3900, demandScore: 8, demand: 'Stable', trend: 'Stable', c1: '#52525b', c2: '#18181b', accent: '#fb923c', pattern: 'cracks' },
-      { id: 'aurora', name: 'Aurora Borealis Egg', rarity: 'Eternal', biome: 'Tundra', value: 3700, demandScore: 7, demand: 'Stable', trend: 'Stable', c1: '#34d399', c2: '#1d4ed8', accent: '#a7f3d0', pattern: 'wave' },
-      { id: 'void-pearl', name: 'Void Pearl Egg', rarity: 'Eternal', biome: 'Abyss', value: 3600, demandScore: 6, demand: 'Stable', trend: 'Dropping', c1: '#818cf8', c2: '#1e1b4b', accent: '#c7d2fe', pattern: 'core' },
-      { id: 'pharaoh', name: 'Pharaoh Sun Egg', rarity: 'Eternal', biome: 'Desert', value: 3400, demandScore: 7, demand: 'Stable', trend: 'Stable', c1: '#fbbf24', c2: '#78350f', accent: '#fef3c7', pattern: 'spots' },
-      { id: 'shadow-monarch', name: 'Shadow Monarch Egg', rarity: 'Eternal', biome: 'Shadow', value: 4100, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#6366f1', c2: '#09090b', accent: '#e0e7ff', pattern: 'cracks' },
-      { id: 'feather', name: 'Golden Feather Egg', rarity: 'Secret', biome: 'Angels', value: 1100, demandScore: 8, demand: 'High Demand', trend: 'Stable', c1: '#a78bfa', c2: '#4c1d95', accent: '#fde68a', pattern: 'spots' },
-      { id: 'neon-glitch', name: 'Glitch Pulse Egg', rarity: 'Secret', biome: 'Cyber', value: 1050, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#c084fc', c2: '#3b0764', accent: '#67e8f9', pattern: 'cracks' },
-      { id: 'ember', name: 'Ember Drake Egg', rarity: 'Secret', biome: 'Volcano', value: 980, demandScore: 7, demand: 'Stable', trend: 'Stable', c1: '#fb7185', c2: '#881337', accent: '#fed7aa', pattern: 'cracks' },
-      { id: 'frost-king', name: 'Glacial Crown Egg', rarity: 'Secret', biome: 'Tundra', value: 920, demandScore: 6, demand: 'Stable', trend: 'Dropping', c1: '#93c5fd', c2: '#1e3a8a', accent: '#f0f9ff', pattern: 'ring' },
-      { id: 'kraken', name: 'Abyssal Tentacle Egg', rarity: 'Secret', biome: 'Abyss', value: 890, demandScore: 6, demand: 'Stable', trend: 'Stable', c1: '#2dd4bf', c2: '#134e4a', accent: '#99f6e4', pattern: 'wave' },
-      { id: 'emerald-totem', name: 'Emerald Totem Egg', rarity: 'Secret', biome: 'Jungle', value: 850, demandScore: 5, demand: 'Dropping', trend: 'Dropping', c1: '#4ade80', c2: '#14532d', accent: '#bbf7d0', pattern: 'spots' },
-      { id: 'dune-phantom', name: 'Dune Phantom Egg', rarity: 'Secret', biome: 'Desert', value: 940, demandScore: 7, demand: 'Stable', trend: 'Rising', c1: '#f59e0b', c2: '#7c2d12', accent: '#fef08a', pattern: 'ring' },
-      { id: 'night-owl', name: 'Nightmare Dusk Egg', rarity: 'Secret', biome: 'Shadow', value: 1020, demandScore: 8, demand: 'High Demand', trend: 'Rising', c1: '#475569', c2: '#0f172a', accent: '#a855f7', pattern: 'core' },
-      { id: 'solar-mythic', name: 'Solar Flare Egg', rarity: 'Mythic', biome: 'Desert', value: 320, demandScore: 5, demand: 'Stable', trend: 'Stable', c1: '#38bdf8', c2: '#0369a1', accent: '#bae6fd', pattern: 'core' },
-      { id: 'lava-mythic', name: 'Molten Core Egg', rarity: 'Mythic', biome: 'Volcano', value: 290, demandScore: 4, demand: 'Stable', trend: 'Stable', c1: '#f97316', c2: '#9a3412', accent: '#ffedd5', pattern: 'spots' },
-      { id: 'vine-mythic', name: 'Ancient Canopy Egg', rarity: 'Mythic', biome: 'Jungle', value: 260, demandScore: 4, demand: 'Dropping', trend: 'Dropping', c1: '#22c55e', c2: '#166534', accent: '#dcfce7', pattern: 'wave' },
-      { id: 'ice-shard', name: 'Crystal Frost Egg', rarity: 'Mythic', biome: 'Tundra', value: 300, demandScore: 5, demand: 'Stable', trend: 'Stable', c1: '#bae6fd', c2: '#0284c7', accent: '#ffffff', pattern: 'ring' },
-      { id: 'cyber-byte', name: 'Byte Spark Egg', rarity: 'Mythic', biome: 'Cyber', value: 310, demandScore: 6, demand: 'Stable', trend: 'Rising', c1: '#60a5fa', c2: '#1e3a8a', accent: '#c084fc', pattern: 'wave' },
-    ];
+    let EGG_DATA = [];
+    let SERVERS = [];
 
     const TELEMETRY_NODES = [
       { name: 'Node α-01', status: 'online' },
@@ -1069,23 +966,6 @@
       { name: 'Index Hub', status: 'online' },
     ];
 
-    let SERVERS = [
-      { eggId: 'eclipse', players: '10/12', region: 'SA', jitter: -2, jobId: '8f3a2b9c-4d1e-44a2-b910-cc19e2a410f1' },
-      { eggId: 'seraph', players: '9/12', region: 'US-East', jitter: 4, jobId: '9d12f4ab-1102-4c99-a011-77e845b2210d' },
-      { eggId: 'krampus-rift', players: '7/12', region: 'SA', jitter: 1, jobId: '5e81c2b0-9a14-4d22-b711-aa02c9d811e3' },
-      { eggId: 'halo', players: '8/12', region: 'US-East', jitter: -3, jobId: '3c7e1a5d-90b2-4e11-88a4-f20b77183c92' },
-      { eggId: 'shadow-monarch', players: '6/12', region: 'US-West', jitter: 2, jobId: '1b90e3f2-2218-4b71-90a2-de11a9c033f1' },
-      { eggId: 'cyber-core', players: '5/12', region: 'EU', jitter: 5, jobId: 'a1b4c8e2-7721-40d9-9e32-55a1d9b00412' },
-      { eggId: 'obsidian', players: '7/12', region: 'SA', jitter: 3, jobId: '7b19e04a-5c21-4d88-9021-fe84ac12b009' },
-      { eggId: 'neon-glitch', players: '4/12', region: 'US-East', jitter: -4, jobId: 'f4029d11-3c8a-4e20-b411-9021ae64b77c' },
-      { eggId: 'dune-phantom', players: '6/12', region: 'SA', jitter: -1, jobId: '8a11f402-6c7b-4f10-810a-54c2e1b99a20' },
-      { eggId: 'night-owl', players: '8/12', region: 'EU', jitter: 4, jobId: '4d20b8e1-19a3-4c88-a021-77e812b044f9' },
-      { eggId: 'aurora', players: '9/12', region: 'Asia', jitter: 6, jobId: '2c44a9e1-8812-40f1-b001-19cd77a21e88' },
-      { eggId: 'ember', players: '5/12', region: 'SA', jitter: 2, jobId: 'c773e120-58a1-4b88-902a-1184cf99a321' },
-      { eggId: 'solar-mythic', players: '4/12', region: 'US-East', jitter: -1, jobId: 'd910a2f4-31b8-4e02-98c1-20a8f1b33e77' },
-      { eggId: 'cyber-byte', players: '3/12', region: 'SA', jitter: -2, jobId: 'e120c9a4-74b1-4a92-b011-88f2a9c41d05' },
-    ];
-
     const ROADMAP_MILESTONES = [
       {
         version: 'Alpha 0.1v',
@@ -1093,7 +973,7 @@
         dot: 'bg-emerald-500',
         items: [
           { id: 'r1', text: 'Live multi-node radar & wave timers' },
-          { id: 'r2', text: 'Visual SVG Trade Calculator (W/F/L)' },
+          { id: 'r2', text: 'Trade Calculator (W/F/L)' },
           { id: 'r3', text: 'IP region detection & 0–200% alert sounds' },
           { id: 'r4', text: 'Anti-Scam verifier, 10m Feedback & ES/EN' },
         ]
@@ -1125,8 +1005,8 @@
       currentTheme = theme;
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('eggradar_theme', theme);
-      document.getElementById('icon-theme-moon').classList.toggle('hidden', theme === 'light');
-      document.getElementById('icon-theme-sun').classList.toggle('hidden', theme === 'dark');
+      const tLbl = document.getElementById('theme-label');
+      if (tLbl) tLbl.textContent = theme === 'dark' ? 'LIGHT' : 'DARK';
       renderKofiWidget();
     }
 
@@ -1159,10 +1039,7 @@
         const key = el.dataset.i18nPh;
         if (dict[key]) el.placeholder = dict[key];
       });
-      const biomeSelect = document.getElementById('biome-filter');
-      if (biomeSelect.options.length > 0) {
-        biomeSelect.options[0].textContent = dict.all_biomes;
-      }
+      initBiomeFilter();
       populateSoundSelect(lang);
       renderKofiWidget();
       renderServers();
@@ -1208,9 +1085,6 @@
       btnSoundToggle.textContent = txt;
       btnSoundToggle.classList.toggle('text-emerald-400', soundEnabled);
       btnAudioMenu.classList.toggle('text-emerald-400', soundEnabled);
-      document.getElementById('sound-mute-1').classList.toggle('hidden', soundEnabled);
-      document.getElementById('sound-mute-2').classList.toggle('hidden', soundEnabled);
-      document.getElementById('sound-wave-1').classList.toggle('hidden', !soundEnabled);
     }
 
     btnSoundToggle.addEventListener('click', () => {
@@ -1309,10 +1183,9 @@
       } catch (e) {}
     }
 
-    // ==================== KO-FI WIDGET EMBEDDED IN MODAL ====================
+    // ==================== KO-FI WIDGET BLOQUEADO A segn32 ====================
     const donateModal = document.getElementById('donate-modal');
     const donateInput = document.getElementById('donate-amount-input');
-    const kofiUserInput = document.getElementById('kofi-username-input');
     const kofiInlineBox = document.getElementById('kofi-inline-box');
 
     function getSanitizedAmount() {
@@ -1328,8 +1201,8 @@
     function renderKofiWidget() {
       if (!kofiInlineBox) return;
       const amt = getSanitizedAmount();
-      const user = (kofiUserInput.value || 'seanshvzub').trim().replace(/^@/, '') || 'seanshvzub';
-      const btnText = currentLang === 'es' ? `Ko-fi · $${amt}` : `Ko-fi · $${amt}`;
+      const user = KOFI_USERNAME;
+      const btnText = currentLang === 'es' ? `Ko-fi (${user}) · $${amt}` : `Ko-fi (${user}) · $${amt}`;
       const btnBg = currentTheme === 'dark' ? '#f4f4f5' : '#0f172a';
       const btnFg = currentTheme === 'dark' ? '#09090b' : '#ffffff';
 
@@ -1338,11 +1211,12 @@
         const anchor = kofiInlineBox.querySelector('a');
         if (anchor) {
           anchor.style.color = btnFg;
+          anchor.setAttribute('href', `https://ko-fi.com/${user}/${amt}`);
           anchor.setAttribute('data-kofi-amount', String(amt));
         }
       } else {
         kofiInlineBox.innerHTML = `
-          <a href="https://ko-fi.com/${encodeURIComponent(user)}/${amt}" target="_blank" rel="noopener noreferrer"
+          <a href="https://ko-fi.com/${user}/${amt}" target="_blank" rel="noopener noreferrer"
              class="px-4 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-2"
              style="background-color:${btnBg};color:${btnFg};">
             <span>${btnText}</span>
@@ -1368,7 +1242,6 @@
     });
 
     donateInput.addEventListener('input', renderKofiWidget);
-    kofiUserInput.addEventListener('input', renderKofiWidget);
 
     document.querySelectorAll('.donate-amt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1559,10 +1432,17 @@
     function initBiomeFilter() {
       const biomes = [...new Set(EGG_DATA.map(e => e.biome))];
       const sel = document.getElementById('biome-filter');
+      const prev = sel.value || 'ALL';
       sel.innerHTML = `<option value="ALL">${I18N[currentLang].all_biomes}</option>` +
         biomes.map(b => `<option value="${b}">${b}</option>`).join('');
-      sel.addEventListener('change', e => { activeBiome = e.target.value; renderServers(); });
+      sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'ALL';
+      activeBiome = sel.value;
     }
+
+    document.getElementById('biome-filter').addEventListener('change', e => {
+      activeBiome = e.target.value;
+      renderServers();
+    });
 
     function copyText(txt, label = 'JobId copied') {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1585,7 +1465,7 @@
 
     function joinServer(jobId) {
       window.location.href = `roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(jobId)}`;
-      showToast(currentLang === 'es' ? 'Abriendo Roba un Huevo...' : 'Launching Steal An Egg...');
+      showToast(currentLang === 'es' ? 'Abriendo experiencia...' : 'Launching experience...');
     }
 
     function renderServers() {
@@ -1598,7 +1478,8 @@
         .filter(s => !q || s.egg.name.toLowerCase().includes(q) || s.egg.biome.toLowerCase().includes(q) || s.region.toLowerCase().includes(q));
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-muted text-xs">—</td></tr>`;
+        const msg = EGG_DATA.length === 0 ? I18N[currentLang].no_verified_eggs : '—';
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-muted text-xs">${msg}</td></tr>`;
         return;
       }
 
@@ -1606,17 +1487,12 @@
       rows.forEach(s => {
         const tr = document.createElement('tr');
         tr.className = 'row-hover';
-        const badge = RARITY_BADGES[s.egg.rarity];
+        const badge = RARITY_BADGES[s.egg.rarity] || 'bg-zinc-500/10 text-muted border-theme';
         const shortId = `${s.jobId.slice(0, 8)}…${s.jobId.slice(-4)}`;
         const pingMs = estimatePing(s.region, s.jitter);
         const pColor = pingColorClass(pingMs);
         tr.innerHTML = `
-          <td class="py-2.5 px-4 whitespace-nowrap">
-            <div class="flex items-center gap-2.5">
-              ${getEggSVG(s.egg, 28)}
-              <span class="font-medium text-main">${s.egg.name}</span>
-            </div>
-          </td>
+          <td class="py-2.5 px-4 whitespace-nowrap font-medium text-main">${s.egg.name}</td>
           <td class="py-2.5 px-3 whitespace-nowrap">
             <span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${s.egg.rarity}</span>
           </td>
@@ -1627,12 +1503,7 @@
           <td class="py-2.5 px-3 whitespace-nowrap">
             <div class="inline-flex items-center gap-1.5">
               <span class="font-mono text-[11px] text-muted">${shortId}</span>
-              <button onclick="copyText('${s.jobId}')" class="p-1 rounded hover:opacity-80 text-subtle hover:text-main">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              </button>
+              <button onclick="copyText('${s.jobId}')" class="px-1.5 py-0.5 rounded border border-theme text-[10px] font-mono text-subtle hover:text-main">COPY</button>
             </div>
           </td>
           <td class="py-2.5 px-4 text-right whitespace-nowrap">
@@ -1660,7 +1531,7 @@
     });
     document.getElementById('server-search').addEventListener('input', renderServers);
 
-    // ==================== VISUAL EGG PICKER & CALCULATOR ====================
+    // ==================== EGG PICKER & CALCULATOR ====================
     function openEggPicker(side) {
       pickerTargetSide = side;
       document.getElementById('egg-picker-modal').classList.remove('hidden');
@@ -1678,13 +1549,14 @@
       const q = document.getElementById('picker-search').value.trim().toLowerCase();
       const grid = document.getElementById('picker-grid');
       const items = EGG_DATA.filter(e => !q || e.name.toLowerCase().includes(q) || e.rarity.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q));
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-muted">${I18N[currentLang].no_verified_eggs}</div>`;
+        return;
+      }
       grid.innerHTML = items.map(e => `
-        <button onclick="selectEggForTrade('${e.id}')" class="surface border rounded-lg p-2.5 flex items-center gap-2.5 text-left row-hover">
-          ${getEggSVG(e, 34)}
-          <div class="min-w-0">
-            <div class="text-xs font-medium text-main truncate">${e.name}</div>
-            <div class="text-[10px] text-subtle font-mono">${e.rarity} · ${e.value.toLocaleString()}</div>
-          </div>
+        <button onclick="selectEggForTrade('${e.id}')" class="surface border rounded-lg p-2.5 text-left row-hover">
+          <div class="text-xs font-medium text-main truncate">${e.name}</div>
+          <div class="text-[10px] text-subtle font-mono mt-0.5">${e.rarity} · ${e.biome} · ${Number(e.value || 0).toLocaleString()}</div>
         </button>`).join('');
     }
     document.getElementById('picker-search').addEventListener('input', renderEggPicker);
@@ -1733,18 +1605,13 @@
           list.innerHTML = `<div class="border border-dashed border-theme rounded-md py-10 text-center text-xs text-subtle">${I18N[currentLang].empty_items}</div>`;
         } else {
           list.innerHTML = tradeState[side].map(item => {
-            const eggObj = item.eggId ? EGG_DATA.find(e => e.id === item.eggId) : null;
-            const iconHtml = eggObj ? getEggSVG(eggObj, 32) : `<div class="w-8 h-8 rounded-full elevated border flex items-center justify-center font-mono text-xs text-muted">±</div>`;
             const trendClass = item.trend === 'Rising' ? 'text-emerald-400' : item.trend === 'Dropping' ? 'text-rose-400' : 'text-subtle';
             return `
               <div class="rounded-md p-2 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  ${iconHtml}
-                  <div class="min-w-0">
-                    <div class="text-xs font-medium text-main truncate">${item.name}</div>
-                    <div class="text-[10px] font-mono text-subtle">
-                      ${(item.value * item.qty).toLocaleString()} · <span class="${trendClass}">${item.demand}</span>
-                    </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-medium text-main truncate">${item.name}</div>
+                  <div class="text-[10px] font-mono text-subtle">
+                    ${(item.value * item.qty).toLocaleString()} · <span class="${trendClass}">${item.demand}</span>
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
@@ -1836,22 +1703,25 @@
       const q = document.getElementById('values-search').value.trim().toLowerCase();
       const tbody = document.getElementById('values-tbody');
       const items = EGG_DATA.filter(e => !q || e.name.toLowerCase().includes(q) || e.rarity.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q));
+      if (items.length === 0) {
+        const msg = EGG_DATA.length === 0 ? I18N[currentLang].no_verified_eggs : '—';
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-muted text-xs">${msg}</td></tr>`;
+        return;
+      }
       const frag = document.createDocumentFragment();
       items.forEach(e => {
         const tr = document.createElement('tr');
         tr.className = 'row-hover';
-        const badge = RARITY_BADGES[e.rarity];
+        const badge = RARITY_BADGES[e.rarity] || 'bg-zinc-500/10 text-muted border-theme';
         const arrow = e.trend === 'Rising' ? '↑ Rising' : e.trend === 'Dropping' ? '↓ Dropping' : '→ Stable';
         const tColor = e.trend === 'Rising' ? 'text-emerald-400' : e.trend === 'Dropping' ? 'text-rose-400' : 'text-muted';
         tr.innerHTML = `
-          <td class="py-2.5 px-4 whitespace-nowrap">
-            <div class="flex items-center gap-2.5">${getEggSVG(e, 26)}<span class="font-medium text-main">${e.name}</span></div>
-          </td>
+          <td class="py-2.5 px-4 whitespace-nowrap font-medium text-main">${e.name}</td>
           <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${e.rarity}</span></td>
           <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.biome}</td>
-          <td class="py-2.5 px-3 font-mono text-main whitespace-nowrap">${e.demandScore}/10</td>
+          <td class="py-2.5 px-3 font-mono text-main whitespace-nowrap">${e.demandScore ?? '—'}/10</td>
           <td class="py-2.5 px-3 font-medium ${tColor} whitespace-nowrap">${arrow}</td>
-          <td class="py-2.5 px-4 text-right font-mono font-semibold text-main whitespace-nowrap">${e.value.toLocaleString()}</td>`;
+          <td class="py-2.5 px-4 text-right font-mono font-semibold text-main whitespace-nowrap">${Number(e.value || 0).toLocaleString()}</td>`;
         frag.appendChild(tr);
       });
       tbody.innerHTML = '';
