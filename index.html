@@ -48,7 +48,7 @@
     .spawn-row {
       background-color: var(--row);
       border: 1px solid var(--border);
-      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .spawn-row:hover {
@@ -60,6 +60,26 @@
       background-color: var(--chip);
       border: 1px solid var(--border);
       color: var(--text);
+    }
+
+    .egg-thumb-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background-color: var(--chip);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .egg-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
     }
 
     .join-btn {
@@ -343,7 +363,8 @@
 
   <script>
     const RELAY_BASE = "https://eggradar-relay.seanshvzub2013.workers.dev";
-    const SPAWN_TTL_MS = 7 * 60 * 1000; // 7 minutos
+    const WIKI_API = "https://stealanegg.fandom.com/api.php";
+    const SPAWN_TTL_MS = 7 * 60 * 1000;
     const PLACE_ID = "107778070777162";
     const FEEDBACK_EMAIL = "seanshvzub2013@gmail.com";
     const KOFI_USERNAME = "segn32";
@@ -458,6 +479,54 @@
     let liveSpawns = [];
     let knownSpawnIds = new Set();
     const tradeState = { you: [], them: [] };
+
+    // Cache de imágenes desde la Wiki de Fandom
+    const WIKI_CACHE_KEY = "eggradar_wiki_imgs_v1";
+    let wikiImageCache = {};
+    try { wikiImageCache = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}"); } catch (e) {}
+    const pendingWikiLookups = new Set();
+
+    function cleanDisplay(val) {
+      return String(val || "")
+        .replace(/\*\*/g, "")
+        .replace(/`/g, "")
+        .replace(/^\d{10,}>/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    async function fetchWikiEggImage(eggName) {
+      const cleaned = cleanDisplay(eggName);
+      if (!cleaned) return;
+      const key = cleaned.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(wikiImageCache, key)) return;
+      if (pendingWikiLookups.has(key)) return;
+      pendingWikiLookups.add(key);
+
+      const candidates = [cleaned, `${cleaned} Egg`];
+      for (const title of candidates) {
+        try {
+          const url = `${WIKI_API}?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=160&format=json&origin=*`;
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const pages = data?.query?.pages || {};
+          for (const page of Object.values(pages)) {
+            if (page?.thumbnail?.source) {
+              wikiImageCache[key] = page.thumbnail.source;
+              localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiImageCache));
+              pendingWikiLookups.delete(key);
+              renderSpawnsFeed();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      wikiImageCache[key] = "";
+      localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiImageCache));
+      pendingWikiLookups.delete(key);
+    }
 
     function populateSoundSelect(lang) {
       const sel = document.getElementById("sound-preset");
@@ -801,6 +870,9 @@
             knownSpawnIds.add(item.id);
             hasNew = true;
           }
+          if (item?.egg) {
+            fetchWikiEggImage(item.egg);
+          }
         }
 
         liveSpawns = incoming;
@@ -842,10 +914,11 @@
 
       const rows = liveSpawns
         .filter(s => activeRarity === "ALL" || (s.rarity && s.rarity.toLowerCase() === activeRarity.toLowerCase()))
-        .filter(s => !q ||
-          (s.egg && s.egg.toLowerCase().includes(q)) ||
-          (s.location && s.location.toLowerCase().includes(q))
-        );
+        .filter(s => {
+          const egg = cleanDisplay(s.egg).toLowerCase();
+          const loc = cleanDisplay(s.location).toLowerCase();
+          return !q || egg.includes(q) || loc.includes(q);
+        });
 
       if (rows.length === 0) {
         feed.innerHTML = `<div class="panel-box rounded-lg py-10 text-center text-xs" style="color: var(--muted);">${I18N[currentLang].empty_spawns}</div>`;
@@ -853,21 +926,35 @@
       }
 
       feed.innerHTML = rows.map(s => {
+        const eggName = cleanDisplay(s.egg);
+        const rarity = cleanDisplay(s.rarity);
+        const location = cleanDisplay(s.location) || "—";
+        const money = cleanDisplay(s.moneyPerSec) || "—";
+        const speed = cleanDisplay(s.speed) || "—";
+        const spawned = cleanDisplay(s.spawnedAgo);
         const canJoin = Boolean(s.joinUrl || s.jobId);
+        const imgUrl = wikiImageCache[eggName.toLowerCase()] || "";
+
         return `
           <div class="spawn-row rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                ${s.multiplier ? `<span class="font-mono text-sm font-bold" style="color: var(--text);">${s.multiplier}</span>` : ""}
-                <span class="text-sm font-semibold truncate" style="color: var(--text);">${s.egg}</span>
-                ${s.rarity ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${s.rarity}</span>` : ""}
-                ${s.badge ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded stat-pill">${s.badge}</span>` : ""}
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="egg-thumb-box">
+                ${imgUrl
+                  ? `<img src="${imgUrl}" alt="${eggName}" loading="lazy" />`
+                  : `<span class="font-mono text-xs font-bold" style="color: var(--muted);">${eggName.slice(0, 2).toUpperCase()}</span>`}
               </div>
-              <div class="flex items-center gap-2 flex-wrap text-xs font-mono">
-                <span class="px-2 py-0.5 rounded stat-pill">${s.moneyPerSec || "—"}</span>
-                <span class="px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${s.speed || "—"}</span>
-                <span class="text-[11px]" style="color: var(--muted);">${s.location || "—"}</span>
-                ${s.spawnedAgo && s.spawnedAgo !== "—" ? `<span class="text-[11px]" style="color: var(--subtle);">• ${s.spawnedAgo}</span>` : ""}
+
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-semibold truncate" style="color: var(--text);">${eggName}</span>
+                  ${rarity ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${rarity}</span>` : ""}
+                </div>
+                <div class="flex items-center gap-2 flex-wrap text-xs font-mono">
+                  <span class="px-2 py-0.5 rounded stat-pill">${money}</span>
+                  <span class="px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${speed}</span>
+                  <span class="text-[11px]" style="color: var(--muted);">${location}</span>
+                  ${spawned && spawned !== "—" ? `<span class="text-[11px]" style="color: var(--subtle);">• ${spawned}</span>` : ""}
+                </div>
               </div>
             </div>
 
