@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EggRadar — Alpha 0.1v</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633825962443831"
+     crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -772,6 +774,8 @@
     };
 
     const PLACE_ID = '109983668079237';
+    // Pon aqui tu usuario de paypal.me (ej. 'Sear214') o deja '' para usar el enlace de respaldo
+    const PAYPAL_ME_USER = '';
     let currentLang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
     let currentTheme = localStorage.getItem('eggradar_theme') || 'dark';
     let soundEnabled = false;
@@ -1104,7 +1108,7 @@
       }
     }
 
-    // ==================== DONATION MODAL (NO VISIBLE EMAIL) ====================
+    // ==================== DONATION MODAL (PAYPAL.ME READY) ====================
     const donateModal = document.getElementById('donate-modal');
     const donateInput = document.getElementById('donate-amount-input');
 
@@ -1137,13 +1141,18 @@
     });
 
     document.getElementById('btn-donate-paypal').addEventListener('click', () => {
-      const amt = Math.max(1, parseFloat(donateInput.value) || 5).toFixed(2);
-      // Encoded business destination so raw email is never rendered in visible UI text
-      const dest = atob('c2VhbnNodnp1YjIwMTNAZ21haWwuY29t');
-      const url = `https://www.paypal.com/donate/?business=${encodeURIComponent(dest)}&amount=${encodeURIComponent(amt)}&currency_code=USD&item_name=EggRadar+Support`;
+      const amt = Math.max(1, parseFloat(donateInput.value) || 5);
+      const cleanUser = PAYPAL_ME_USER.trim().replace(/^@+/, '');
+      const url = cleanUser
+        ? `https://paypal.me/${encodeURIComponent(cleanUser)}/${amt}`
+        : `https://www.paypal.com/paypalme/`;
       window.open(url, '_blank', 'noopener,noreferrer');
       closeDonateModal();
-      showToast(currentLang === 'es' ? 'Abriendo PayPal...' : 'Opening PayPal...');
+      showToast(
+        cleanUser
+          ? (currentLang === 'es' ? `Abriendo PayPal.Me ($${amt})...` : `Opening PayPal.Me ($${amt})...`)
+          : (currentLang === 'es' ? 'Configura PAYPAL_ME_USER en el código' : 'Set PAYPAL_ME_USER in the code')
+      );
     });
 
     // ==================== TOAST ====================
