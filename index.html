@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,39 +10,21 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root,
-    [data-theme="dark"] {
-      --bg: #09090b;
-      --surface: #111114;
-      --elevated: #18181b;
-      --hover: #1f1f23;
-      --border: #27272a;
-      --border-soft: #1e1e22;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --text-subtle: #71717a;
-      --accent: #f4f4f5;
-      --accent-inv: #09090b;
-      --scrollbar-thumb: #27272a;
-      --header-bg: #09090b;
-    }
-
-    [data-theme="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --elevated: #f1f5f9;
-      --hover: #e2e8f0;
-      --border: #e2e8f0;
-      --border-soft: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --accent: #0f172a;
-      --accent-inv: #ffffff;
-      --scrollbar-thumb: #cbd5e1;
-      --header-bg: #f8fafc;
+    :root {
+      --bg: #111215;
+      --panel: #181a1f;
+      --row: #20232a;
+      --row-hover: #272b33;
+      --chip: #2b2f38;
+      --border: #323640;
+      --text: #eef0f4;
+      --muted: #9aa1ae;
+      --subtle: #6d7380;
+      --join-bg: #d4d8e0;
+      --join-fg: #121417;
+      --join-hover: #e5e8ee;
     }
 
     * { box-sizing: border-box; }
@@ -59,58 +41,71 @@
     .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    .surface { background-color: var(--surface); border-color: var(--border); }
-    .elevated { background-color: var(--elevated); border-color: var(--border); }
-    .border-theme { border-color: var(--border); }
-    .border-soft { border-color: var(--border-soft); }
-    .text-main { color: var(--text); }
-    .text-muted { color: var(--text-muted); }
-    .text-subtle { color: var(--text-subtle); }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-inv);
-      transition: transform 0.14s ease, opacity 0.14s ease;
-    }
-    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-primary:active { transform: translateY(0) scale(0.98); }
-
-    .btn-ghost {
-      background-color: var(--surface);
+    .panel-box {
+      background-color: var(--panel);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
-    .btn-ghost:hover {
-      background-color: var(--elevated);
+
+    .spawn-row {
+      background-color: var(--row);
+      border: 1px solid var(--border);
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .spawn-row:hover {
+      background-color: var(--row-hover);
+      border-color: #454b58;
+    }
+
+    .stat-pill {
+      background-color: var(--chip);
+      border: 1px solid var(--border);
       color: var(--text);
+    }
+
+    .join-btn {
+      background-color: var(--join-bg);
+      color: var(--join-fg);
+      transition: background-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .join-btn:hover {
+      background-color: var(--join-hover);
       transform: translateY(-1px);
     }
-    .btn-ghost:active { transform: translateY(0) scale(0.98); }
 
-    .input-theme {
-      background-color: var(--bg);
+    .join-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .ghost-btn {
+      background-color: var(--chip);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .ghost-btn:hover {
+      background-color: #353a46;
+      color: var(--text);
+    }
+
+    .input-grey {
+      background-color: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
-      transition: border-color 0.15s ease;
     }
-    .input-theme::placeholder { color: var(--text-subtle); }
-    .input-theme:focus { outline: none; border-color: var(--text-muted); }
 
-    .row-hover { transition: background-color 0.12s ease; }
-    .row-hover:hover { background-color: var(--elevated); }
+    .input-grey::placeholder { color: var(--subtle); }
+    .input-grey:focus { outline: none; border-color: #6b7280; }
 
-    @keyframes panelFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .anim-panel { animation: panelFadeIn 0.2s ease-out; }
 
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    .anim-modal { animation: modalPop 0.16s ease-out; }
+    .anim-in { animation: fadeSlide 0.18s ease-out; }
 
     input[type="range"].vol-slider {
       -webkit-appearance: none;
@@ -121,162 +116,104 @@
       border-radius: 999px;
       outline: none;
     }
+
     input[type="range"].vol-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 13px;
       height: 13px;
       border-radius: 50%;
-      background: var(--text);
-      cursor: pointer;
-    }
-    input[type="range"].vol-slider::-moz-range-thumb {
-      width: 13px;
-      height: 13px;
-      border: none;
-      border-radius: 50%;
-      background: var(--text);
+      background: var(--join-bg);
       cursor: pointer;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full px-3 pointer-events-none"></div>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-theme" style="background-color: var(--header-bg);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="flex items-baseline gap-2">
-          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-main">EggRadar</h1>
-          <span class="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded elevated border text-muted">Alpha 0.1v</span>
-        </div>
+  <header class="sticky top-0 z-40 border-b" style="background-color: var(--bg); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-baseline gap-2 shrink-0">
+        <h1 class="text-sm sm:text-base font-bold tracking-tight" style="color: var(--text);">EggRadar</h1>
+        <span class="font-mono text-[10px] font-medium px-1.5 py-0.5 rounded stat-pill" style="color: var(--muted);">Alpha 0.1v</span>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Audio Popover Button -->
         <div class="relative">
-          <button id="btn-audio-menu" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Audio Alerts">
+          <button id="btn-audio-menu" class="ghost-btn px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5">
             <span id="label-sound" class="font-mono">OFF</span>
           </button>
 
-          <div id="audio-popover" class="hidden anim-modal absolute right-0 mt-2 w-64 surface border rounded-lg p-3 shadow-2xl z-50 space-y-3">
+          <div id="audio-popover" class="hidden anim-in absolute right-0 mt-2 w-64 panel-box rounded-lg p-3 z-50 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-main" data-i18n="audio_title">Alertas de sonido</span>
-              <button id="btn-sound-toggle" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium border border-theme elevated text-muted">
-                OFF
-              </button>
+              <span class="text-xs font-semibold" data-i18n="audio_title">Alertas de sonido</span>
+              <button id="btn-sound-toggle" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium ghost-btn">OFF</button>
             </div>
 
             <div class="space-y-1">
-              <label class="text-[11px] text-muted" data-i18n="audio_sound">Sonido</label>
-              <select id="sound-preset" class="input-theme w-full rounded-md px-2 py-1.5 text-xs cursor-pointer"></select>
+              <label class="text-[11px]" style="color: var(--muted);" data-i18n="audio_sound">Sonido</label>
+              <select id="sound-preset" class="input-grey w-full rounded-md px-2 py-1.5 text-xs cursor-pointer"></select>
             </div>
 
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-muted" data-i18n="audio_volume">Volumen (0–200%)</span>
-                <span id="volume-label" class="font-mono text-main">100%</span>
+                <span style="color: var(--muted);" data-i18n="audio_volume">Volumen (0–200%)</span>
+                <span id="volume-label" class="font-mono">100%</span>
               </div>
               <input id="volume-slider" type="range" min="0" max="200" value="100" class="vol-slider" />
             </div>
 
-            <button id="btn-test-sound" class="btn-primary w-full py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5">
-              <span data-i18n="audio_test">Probar sonido</span>
-            </button>
+            <button id="btn-test-sound" class="join-btn w-full py-1.5 rounded-md text-xs font-semibold" data-i18n="audio_test">Probar sonido</button>
           </div>
         </div>
 
-        <button id="btn-lang" class="btn-ghost px-2 py-1.5 rounded-md font-mono text-[11px] font-medium" title="Switch Language">ES</button>
-        <button id="btn-theme" class="btn-ghost px-2 py-1.5 rounded-md font-mono text-[11px]" title="Toggle Theme">
-          <span id="theme-label">LIGHT</span>
-        </button>
-        <button id="btn-open-donate" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Support">
-          <span data-i18n="btn_support">Apoyar</span>
-        </button>
+        <button id="btn-lang" class="ghost-btn px-2 py-1.5 rounded-md font-mono text-[11px] font-medium">ES</button>
+        <button id="btn-open-donate" class="ghost-btn px-2.5 py-1.5 rounded-md text-[11px] font-medium" data-i18n="btn_support">Apoyar</button>
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
-      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium text-main whitespace-nowrap border-b-2" style="border-color: var(--text);" data-i18n="tab_servers">Spawns en Vivo</button>
-      <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_calc">Calculadora</button>
-      <button data-tab="community" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_community">Anti-Scam</button>
-      <button data-tab="roadmap" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_roadmap">Roadmap</button>
-      <button data-tab="feedback" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_feedback">Feedback</button>
+    <div class="max-w-5xl mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar">
+      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2" style="color: var(--text); border-color: var(--join-bg);" data-i18n="tab_servers">Spawns</button>
+      <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_calc">Calculadora</button>
+      <button data-tab="community" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_community">Anti-Scam</button>
+      <button data-tab="roadmap" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_roadmap">Roadmap</button>
+      <button data-tab="feedback" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_feedback">Feedback</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
 
-    <!-- ==================== TAB 1: LIVE SPAWNS ==================== -->
-    <section id="tab-servers" class="tab-panel anim-panel space-y-5">
+    <!-- ==================== TAB 1: SPAWNS ==================== -->
+    <section id="tab-servers" class="tab-panel anim-in space-y-4">
 
-      <!-- Relay Status Bar -->
-      <div class="surface border rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted" data-i18n="relay_title">Canal SenZ V2</h2>
-          <span id="active-spawns-count" class="font-mono text-[10px] px-1.5 py-0.5 rounded elevated border text-main">0 activos</span>
-          <span class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-theme elevated text-muted" data-i18n="ttl_badge">
-            Caduca a los 5:00 min
-          </span>
-          <span id="last-poll-label" class="font-mono text-[11px] text-subtle"></span>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="rarity-filters">
+          <button data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-semibold join-btn whitespace-nowrap" data-i18n="filter_all">Todos</button>
+          <button data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Eternal</button>
+          <button data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Divine</button>
+          <button data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Secret</button>
+          <button data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Mythic</button>
         </div>
 
-        <button id="btn-refresh-sources" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium">
-          <span data-i18n="btn_refresh">Actualizar ahora</span>
-        </button>
-      </div>
-
-      <!-- Search & Rarity Filter -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="rarity-filters">
-          <button data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-primary whitespace-nowrap" data-i18n="filter_all">Todos</button>
-          <button data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Eternal</button>
-          <button data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Divine</button>
-          <button data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Secret</button>
-          <button data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Mythic</button>
-        </div>
-
-        <div class="relative w-full lg:w-72">
-          <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar huevo o ubicación..."
-            class="input-theme w-full rounded-md px-3 py-1.5 text-xs" />
+        <div class="flex items-center gap-2">
+          <span id="active-spawns-count" class="font-mono text-[11px] px-2.5 py-1 rounded stat-pill" style="color: var(--muted);">0</span>
+          <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar..."
+            class="input-grey w-full sm:w-56 rounded-md px-3 py-1.5 text-xs" />
+          <button id="btn-refresh-sources" class="ghost-btn px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap" data-i18n="btn_refresh">Actualizar</button>
         </div>
       </div>
 
-      <!-- Live Spawns Table -->
-      <div class="surface border rounded-lg overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="elevated border-b border-theme text-[11px] font-medium uppercase tracking-wider text-subtle">
-                <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
-                <th class="py-2.5 px-3" data-i18n="col_location">Ubicación</th>
-                <th class="py-2.5 px-3" data-i18n="col_money">Money</th>
-                <th class="py-2.5 px-3" data-i18n="col_speed">Speed</th>
-                <th class="py-2.5 px-3" data-i18n="col_spawned">Spawned</th>
-                <th class="py-2.5 px-3" data-i18n="col_left">Restante (5m)</th>
-                <th class="py-2.5 px-4 text-right" data-i18n="col_action">Acción</th>
-              </tr>
-            </thead>
-            <tbody id="servers-tbody" class="divide-y text-xs" style="border-color: var(--border-soft);"></tbody>
-          </table>
-        </div>
-      </div>
+      <div id="spawns-feed" class="space-y-2.5"></div>
 
-      <!-- AdSense Block -->
-      <div class="surface border rounded-lg p-2 flex flex-col items-center">
-        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">AdSense</span>
+      <div class="panel-box rounded-lg p-2 flex flex-col items-center">
+        <span class="font-mono text-[9px] uppercase tracking-widest mb-1" style="color: var(--subtle);">AdSense</span>
         <ins class="adsbygoogle"
              style="display:block;width:100%"
              data-ad-client="ca-pub-5633825962443831"
@@ -286,121 +223,119 @@
     </section>
 
     <!-- ==================== TAB 2: CALCULATOR ==================== -->
-    <section id="tab-calc" class="tab-panel anim-panel hidden space-y-5">
-      <div class="surface border rounded-lg p-5 space-y-4">
+    <section id="tab-calc" class="tab-panel anim-in hidden space-y-4">
+      <div class="panel-box rounded-lg p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="calc_title">Evaluador de Trade</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="calc_desc">Añade valores manuales (en millones por segundo, M/s) para comparar intercambios.</p>
+            <h2 class="text-sm font-semibold" data-i18n="calc_title">Calculadora</h2>
+            <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="calc_desc">Compara valores en M/s.</p>
           </div>
-          <div id="trade-verdict" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold elevated border text-muted">
-            —
-          </div>
+          <div id="trade-verdict" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold stat-pill">—</div>
         </div>
 
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs font-mono">
-            <span class="text-main"><span data-i18n="your_offer">Tu Oferta</span>: <strong id="your-total-val">0</strong></span>
-            <span id="trade-diff-label" class="text-muted">0 (0%)</span>
-            <span class="text-main"><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0</strong></span>
+            <span><span data-i18n="your_offer">Tu Oferta</span>: <strong id="your-total-val">0</strong></span>
+            <span id="trade-diff-label" style="color: var(--muted);">0 (0%)</span>
+            <span><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0</strong></span>
           </div>
-          <div class="h-2.5 w-full rounded-full overflow-hidden flex border border-theme" style="background-color: var(--bg);">
-            <div id="trade-bar-you" class="h-full bg-zinc-500" style="width: 50%; transition: width 0.25s ease;"></div>
-            <div id="trade-bar-them" class="h-full bg-zinc-400" style="width: 50%; transition: width 0.25s ease;"></div>
+          <div class="h-2.5 w-full rounded-full overflow-hidden flex stat-pill">
+            <div id="trade-bar-you" class="h-full" style="width:50%; background:#9aa1ae; transition:width 0.25s ease;"></div>
+            <div id="trade-bar-them" class="h-full" style="width:50%; background:#d4d8e0; transition:width 0.25s ease;"></div>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="surface border rounded-lg p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between border-b border-soft pb-2.5">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-main" data-i18n="your_offer">Tu Oferta</h3>
-            <button onclick="clearSide('you')" class="text-[11px] font-medium text-muted hover:text-rose-400" data-i18n="btn_clear">Limpiar</button>
+        <div class="panel-box rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border);">
+            <h3 class="text-xs font-semibold uppercase tracking-wider" data-i18n="your_offer">Tu Oferta</h3>
+            <button onclick="clearSide('you')" class="text-[11px] font-medium" style="color: var(--muted);" data-i18n="btn_clear">Limpiar</button>
           </div>
           <div class="flex gap-2">
-            <input id="manual-name-you" type="text" data-i18n-ph="ph_manual_item" placeholder="Nombre del huevo / ítem" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-you" type="number" placeholder="M/s" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
-            <button onclick="addManualToTrade('you')" class="btn-primary px-3 py-1.5 rounded-md text-xs font-medium">+</button>
+            <input id="manual-name-you" type="text" data-i18n-ph="ph_manual_item" placeholder="Nombre" class="input-grey flex-1 rounded-md px-2.5 py-1.5 text-xs" />
+            <input id="manual-val-you" type="number" placeholder="M/s" class="input-grey w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+            <button onclick="addManualToTrade('you')" class="join-btn px-3 py-1.5 rounded-md text-xs font-semibold">+</button>
           </div>
-          <div id="list-you" class="space-y-2 min-h-[120px]"></div>
+          <div id="list-you" class="space-y-2 min-h-[110px]"></div>
         </div>
 
-        <div class="surface border rounded-lg p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between border-b border-soft pb-2.5">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-main" data-i18n="their_offer">Su Oferta</h3>
-            <button onclick="clearSide('them')" class="text-[11px] font-medium text-muted hover:text-rose-400" data-i18n="btn_clear">Limpiar</button>
+        <div class="panel-box rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border);">
+            <h3 class="text-xs font-semibold uppercase tracking-wider" data-i18n="their_offer">Su Oferta</h3>
+            <button onclick="clearSide('them')" class="text-[11px] font-medium" style="color: var(--muted);" data-i18n="btn_clear">Limpiar</button>
           </div>
           <div class="flex gap-2">
-            <input id="manual-name-them" type="text" data-i18n-ph="ph_manual_item" placeholder="Nombre del huevo / ítem" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-them" type="number" placeholder="M/s" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
-            <button onclick="addManualToTrade('them')" class="btn-primary px-3 py-1.5 rounded-md text-xs font-medium">+</button>
+            <input id="manual-name-them" type="text" data-i18n-ph="ph_manual_item" placeholder="Nombre" class="input-grey flex-1 rounded-md px-2.5 py-1.5 text-xs" />
+            <input id="manual-val-them" type="number" placeholder="M/s" class="input-grey w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+            <button onclick="addManualToTrade('them')" class="join-btn px-3 py-1.5 rounded-md text-xs font-semibold">+</button>
           </div>
-          <div id="list-them" class="space-y-2 min-h-[120px]"></div>
+          <div id="list-them" class="space-y-2 min-h-[110px]"></div>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 3: ANTI-SCAM ==================== -->
-    <section id="tab-community" class="tab-panel anim-panel hidden space-y-5">
-      <div class="surface border rounded-lg p-4 space-y-3 max-w-2xl mx-auto">
+    <section id="tab-community" class="tab-panel anim-in hidden space-y-4">
+      <div class="panel-box rounded-lg p-4 space-y-3 max-w-2xl mx-auto">
         <div>
-          <h2 class="text-sm font-semibold text-main" data-i18n="scam_title">Verificador Anti-Scam / JobId</h2>
-          <p class="text-xs text-muted mt-0.5" data-i18n="scam_desc">Verifica un enlace de Roblox o un JobId UUID antes de abrirlo.</p>
+          <h2 class="text-sm font-semibold" data-i18n="scam_title">Anti-Scam</h2>
+          <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="scam_desc">Verifica un enlace de Roblox o un JobId UUID.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="scam-input" type="text" placeholder="https://www.roblox.com/share?... / UUID" class="input-theme flex-1 font-mono rounded-md px-3 py-2 text-xs" />
-          <button id="btn-verify-link" class="btn-primary px-4 py-2 rounded-md text-xs font-medium whitespace-nowrap" data-i18n="btn_verify">Verificar</button>
+          <input id="scam-input" type="text" placeholder="https://www.roblox.com/... / UUID" class="input-grey flex-1 font-mono rounded-md px-3 py-2 text-xs" />
+          <button id="btn-verify-link" class="join-btn px-4 py-2 rounded-md text-xs font-semibold whitespace-nowrap" data-i18n="btn_verify">Verificar</button>
         </div>
-        <div id="scam-result" class="hidden rounded-md border p-3 text-xs space-y-2"></div>
+        <div id="scam-result" class="hidden rounded-md border p-3 text-xs space-y-2" style="border-color: var(--border);"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 4: ROADMAP ==================== -->
-    <section id="tab-roadmap" class="tab-panel anim-panel hidden space-y-5">
-      <div class="surface border rounded-lg p-5">
-        <h2 class="text-sm font-semibold text-main" data-i18n="roadmap_title">Roadmap de Desarrollo</h2>
-        <p class="text-xs text-muted mt-0.5" data-i18n="roadmap_desc">Vota por las próximas mejoras de EggRadar.</p>
+    <section id="tab-roadmap" class="tab-panel anim-in hidden space-y-4">
+      <div class="panel-box rounded-lg p-4">
+        <h2 class="text-sm font-semibold" data-i18n="roadmap_title">Roadmap</h2>
+        <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="roadmap_desc">Vota por las mejoras.</p>
       </div>
       <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- ==================== TAB 5: FEEDBACK ==================== -->
-    <section id="tab-feedback" class="tab-panel anim-panel hidden space-y-5">
-      <div class="max-w-2xl mx-auto surface border rounded-lg p-5 space-y-4">
+    <section id="tab-feedback" class="tab-panel anim-in hidden space-y-4">
+      <div class="max-w-2xl mx-auto panel-box rounded-lg p-5 space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="fb_title">Enviar Feedback / Reportar Bug</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="fb_desc">Envía tus comentarios o reportes directamente a seanshvzub2013@gmail.com.</p>
+            <h2 class="text-sm font-semibold" data-i18n="fb_title">Feedback</h2>
+            <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="fb_desc">Envía tus comentarios a seanshvzub2013@gmail.com.</p>
           </div>
-          <span id="fb-cooldown-badge" class="font-mono text-[10px] px-2 py-0.5 rounded elevated border text-emerald-400 shrink-0">Listo</span>
+          <span id="fb-cooldown-badge" class="font-mono text-[10px] px-2 py-0.5 rounded stat-pill shrink-0">Listo</span>
         </div>
 
         <form id="feedback-form" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1">
-              <label class="text-[11px] text-muted" data-i18n="fb_type">Categoría</label>
-              <select id="fb-category" class="input-theme w-full rounded-md px-3 py-2 text-xs">
-                <option value="Bug" data-i18n="fb_opt_bug">Reportar Bug</option>
+              <label class="text-[11px]" style="color: var(--muted);" data-i18n="fb_type">Categoría</label>
+              <select id="fb-category" class="input-grey w-full rounded-md px-3 py-2 text-xs">
+                <option value="Bug" data-i18n="fb_opt_bug">Bug</option>
                 <option value="Suggestion" data-i18n="fb_opt_sug">Sugerencia</option>
                 <option value="Other" data-i18n="fb_opt_other">Otro</option>
               </select>
             </div>
             <div class="space-y-1">
-              <label class="text-[11px] text-muted" data-i18n="fb_user">Tu usuario (opcional)</label>
-              <input id="fb-user" type="text" placeholder="@usuario / Discord" class="input-theme w-full rounded-md px-3 py-2 text-xs" />
+              <label class="text-[11px]" style="color: var(--muted);" data-i18n="fb_user">Usuario (opcional)</label>
+              <input id="fb-user" type="text" placeholder="@usuario" class="input-grey w-full rounded-md px-3 py-2 text-xs" />
             </div>
           </div>
 
           <div class="space-y-1">
-            <label class="text-[11px] text-muted" data-i18n="fb_msg">Mensaje</label>
-            <textarea id="fb-message" rows="4" required data-i18n-ph="ph_fb_msg" placeholder="Cuéntanos qué podemos mejorar o qué error salió..." class="input-theme w-full rounded-md px-3 py-2 text-xs resize-none"></textarea>
+            <label class="text-[11px]" style="color: var(--muted);" data-i18n="fb_msg">Mensaje</label>
+            <textarea id="fb-message" rows="4" required data-i18n-ph="ph_fb_msg" placeholder="Escribe tu mensaje..." class="input-grey w-full rounded-md px-3 py-2 text-xs resize-none"></textarea>
           </div>
 
-          <div id="fb-banner" class="hidden rounded-md border p-3 text-xs"></div>
+          <div id="fb-banner" class="hidden rounded-md border p-3 text-xs" style="border-color: var(--border);"></div>
 
           <div class="flex items-center justify-between gap-3 pt-1">
-            <span class="text-[11px] text-subtle" data-i18n="fb_limit_note">Límite: 1 envío cada 10 minutos por persona.</span>
-            <button id="fb-submit" type="submit" class="btn-primary px-4 py-2 rounded-md text-xs font-medium" data-i18n="fb_send">Enviar feedback</button>
+            <span class="text-[11px]" style="color: var(--subtle);" data-i18n="fb_limit_note">1 envío cada 10 minutos.</span>
+            <button id="fb-submit" type="submit" class="join-btn px-4 py-2 rounded-md text-xs font-semibold" data-i18n="fb_send">Enviar</button>
           </div>
         </form>
       </div>
@@ -408,58 +343,44 @@
 
   </main>
 
-  <!-- Support Modal (Ko-fi segn32) -->
-  <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
-    <div class="surface anim-modal border rounded-xl w-full max-w-md overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
-        <h3 class="text-sm font-semibold text-main" data-i18n="donate_title">Apoyar en Ko-fi</h3>
-        <button id="btn-close-donate" class="text-muted hover:text-main text-sm px-1.5 py-0.5">✕</button>
+  <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75">
+    <div class="panel-box anim-in rounded-xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
+        <h3 class="text-sm font-semibold" data-i18n="donate_title">Apoyar en Ko-fi</h3>
+        <button id="btn-close-donate" class="text-sm px-1.5 py-0.5" style="color: var(--muted);">✕</button>
       </div>
       <div class="p-5 space-y-4">
-        <p class="text-xs text-muted leading-relaxed" data-i18n="donate_desc">
-          Elige un monto o escribe el que prefieras para apoyar en Ko-fi.
-        </p>
+        <p class="text-xs leading-relaxed" style="color: var(--muted);" data-i18n="donate_desc">Elige un monto o escribe el que prefieras para apoyar en Ko-fi.</p>
 
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-amount="2" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold">$2</button>
-          <button type="button" data-amount="5" class="donate-amt-btn btn-primary py-2 rounded-md font-mono text-xs font-semibold">$5</button>
-          <button type="button" data-amount="10" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold">$10</button>
+          <button type="button" data-amount="2" class="donate-amt-btn ghost-btn py-2 rounded-md font-mono text-xs font-semibold">$2</button>
+          <button type="button" data-amount="5" class="donate-amt-btn join-btn py-2 rounded-md font-mono text-xs font-semibold">$5</button>
+          <button type="button" data-amount="10" class="donate-amt-btn ghost-btn py-2 rounded-md font-mono text-xs font-semibold">$10</button>
         </div>
 
         <div class="space-y-1">
-          <label class="text-[11px] text-subtle" data-i18n="donate_custom">Monto (USD)</label>
+          <label class="text-[11px]" style="color: var(--subtle);" data-i18n="donate_custom">Monto (USD)</label>
           <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-subtle">$</span>
-            <input id="donate-amount-input" type="number" min="1" step="1" value="5" class="input-theme w-full rounded-md pl-7 pr-3 py-2 font-mono text-xs" />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs" style="color: var(--subtle);">$</span>
+            <input id="donate-amount-input" type="number" min="1" step="1" value="5" class="input-grey w-full rounded-md pl-7 pr-3 py-2 font-mono text-xs" />
           </div>
         </div>
 
-        <div id="kofi-inline-box" class="rounded-lg p-3 border border-soft flex flex-col items-center justify-center min-h-[72px]" style="background-color: var(--bg);"></div>
+        <div id="kofi-inline-box" class="rounded-lg p-3 border flex flex-col items-center justify-center min-h-[72px]" style="background-color: var(--bg); border-color: var(--border);"></div>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer class="border-t border-theme py-4 mt-6 px-4">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-subtle">
-      <div class="flex items-center gap-2">
-        <span>EggRadar <span class="font-mono">Alpha 0.1v</span></span>
-        <span>•</span>
-        <span data-i18n="footer_tag">Steal An Egg • Live Relay</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span data-i18n="footer_optional">100% gratis •</span>
-        <button id="btn-footer-donate" class="text-muted hover:text-main underline underline-offset-2" data-i18n="btn_support_optional">
-          Apoyar en Ko-fi
-        </button>
-      </div>
+  <footer class="border-t py-4 mt-6 px-4" style="border-color: var(--border); color: var(--subtle);">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
+      <span>EggRadar <span class="font-mono">Alpha 0.1v</span></span>
+      <button id="btn-footer-donate" class="underline underline-offset-2" style="color: var(--muted);" data-i18n="btn_support_optional">Apoyar en Ko-fi</button>
     </div>
   </footer>
 
   <script>
-    // ==================== CONFIG & I18N ====================
     const RELAY_BASE = "https://eggradar-relay.seanshvzub2013.workers.dev";
-    const SPAWN_TTL_MS = 5 * 60 * 1000;
+    const SPAWN_TTL_MS = 10 * 60 * 1000; // 10 minutos
     const PLACE_ID = "107778070777162";
     const FEEDBACK_EMAIL = "seanshvzub2013@gmail.com";
     const KOFI_USERNAME = "segn32";
@@ -482,7 +403,7 @@
 
     const I18N = {
       es: {
-        tab_servers: "Spawns en Vivo",
+        tab_servers: "Spawns",
         tab_calc: "Calculadora",
         tab_community: "Anti-Scam",
         tab_roadmap: "Roadmap",
@@ -493,56 +414,45 @@
         audio_test: "Probar sonido",
         btn_support: "Apoyar",
         btn_support_optional: "Apoyar en Ko-fi",
-        relay_title: "Canal SenZ V2",
-        ttl_badge: "Caduca a los 5:00 min",
-        btn_refresh: "Actualizar ahora",
+        btn_refresh: "Actualizar",
         filter_all: "Todos",
-        ph_search_server: "Buscar huevo o ubicación...",
-        ph_manual_item: "Nombre del huevo / ítem",
-        col_egg: "Huevo",
-        col_location: "Ubicación",
-        col_money: "Money",
-        col_speed: "Speed",
-        col_spawned: "Spawned",
-        col_left: "Restante (5m)",
-        col_action: "Acción",
-        btn_join: "Unirse",
+        ph_search_server: "Buscar...",
+        ph_manual_item: "Nombre",
+        btn_join: "▶ JOIN",
         btn_delete: "Eliminar",
-        empty_spawns: "No hay spawns activos en este momento (los de más de 5 min se ocultan automáticamente).",
-        calc_title: "Evaluador de Trade",
-        calc_desc: "Añade valores manuales (en millones por segundo, M/s) para comparar intercambios.",
+        empty_spawns: "Sin spawns activos.",
+        calc_title: "Calculadora",
+        calc_desc: "Compara valores en M/s.",
         your_offer: "Tu Oferta",
         their_offer: "Su Oferta",
         btn_clear: "Limpiar",
-        empty_items: "Sin ítems añadidos.",
-        scam_title: "Verificador Anti-Scam / JobId",
-        scam_desc: "Verifica un enlace de Roblox o un JobId UUID antes de abrirlo.",
+        empty_items: "Sin ítems.",
+        scam_title: "Anti-Scam",
+        scam_desc: "Verifica un enlace de Roblox o un JobId UUID.",
         btn_verify: "Verificar",
-        roadmap_title: "Roadmap de Desarrollo",
-        roadmap_desc: "Vota por las próximas mejoras de EggRadar.",
-        fb_title: "Enviar Feedback / Reportar Bug",
-        fb_desc: "Envía tus comentarios o reportes directamente a seanshvzub2013@gmail.com.",
+        roadmap_title: "Roadmap",
+        roadmap_desc: "Vota por las mejoras.",
+        fb_title: "Feedback",
+        fb_desc: "Envía tus comentarios a seanshvzub2013@gmail.com.",
         fb_type: "Categoría",
-        fb_opt_bug: "Reportar Bug",
+        fb_opt_bug: "Bug",
         fb_opt_sug: "Sugerencia",
         fb_opt_other: "Otro",
-        fb_user: "Tu usuario (opcional)",
+        fb_user: "Usuario (opcional)",
         fb_msg: "Mensaje",
-        ph_fb_msg: "Cuéntanos qué podemos mejorar o qué error salió...",
-        fb_send: "Enviar feedback",
+        ph_fb_msg: "Escribe tu mensaje...",
+        fb_send: "Enviar",
         fb_sending: "Enviando...",
-        fb_sent: "Enviado a seanshvzub2013@gmail.com.",
-        fb_cooldown_err: "Límite de 1 envío cada 10 minutos.",
-        fb_err: "No se pudo enviar el feedback.",
-        fb_limit_note: "Límite: 1 envío cada 10 minutos por persona.",
+        fb_sent: "Enviado.",
+        fb_cooldown_err: "1 envío cada 10 minutos.",
+        fb_err: "Error al enviar.",
+        fb_limit_note: "1 envío cada 10 minutos.",
         donate_title: "Apoyar en Ko-fi",
         donate_desc: "Elige un monto o escribe el que prefieras para apoyar en Ko-fi.",
         donate_custom: "Monto (USD)",
-        footer_tag: "Steal An Egg • Live Relay",
-        footer_optional: "100% gratis •",
       },
       en: {
-        tab_servers: "Live Spawns",
+        tab_servers: "Spawns",
         tab_calc: "Calculator",
         tab_community: "Anti-Scam",
         tab_roadmap: "Roadmap",
@@ -553,110 +463,78 @@
         audio_test: "Test sound",
         btn_support: "Support",
         btn_support_optional: "Support on Ko-fi",
-        relay_title: "SenZ V2 Channel",
-        ttl_badge: "Expires at 5:00 min",
-        btn_refresh: "Refresh now",
+        btn_refresh: "Refresh",
         filter_all: "All",
-        ph_search_server: "Search egg or location...",
-        ph_manual_item: "Egg / item name",
-        col_egg: "Egg",
-        col_location: "Location",
-        col_money: "Money",
-        col_speed: "Speed",
-        col_spawned: "Spawned",
-        col_left: "Left (5m)",
-        col_action: "Action",
-        btn_join: "Join",
+        ph_search_server: "Search...",
+        ph_manual_item: "Name",
+        btn_join: "▶ JOIN",
         btn_delete: "Delete",
-        empty_spawns: "No active spawns right now (items older than 5 min expire automatically).",
-        calc_title: "Trade Evaluator",
-        calc_desc: "Add manual values (in million/sec, M/s) to compare trades.",
+        empty_spawns: "No active spawns.",
+        calc_title: "Calculator",
+        calc_desc: "Compare values in M/s.",
         your_offer: "Your Offer",
         their_offer: "Their Offer",
         btn_clear: "Clear",
-        empty_items: "No items added.",
-        scam_title: "Anti-Scam Link & JobId Verifier",
-        scam_desc: "Verify a Roblox URL or UUID JobId before opening it.",
+        empty_items: "No items.",
+        scam_title: "Anti-Scam",
+        scam_desc: "Verify a Roblox link or UUID JobId.",
         btn_verify: "Verify",
-        roadmap_title: "Development Roadmap",
-        roadmap_desc: "Vote for upcoming EggRadar improvements.",
-        fb_title: "Send Feedback / Report Bug",
-        fb_desc: "Send feedback or bug reports directly to seanshvzub2013@gmail.com.",
+        roadmap_title: "Roadmap",
+        roadmap_desc: "Vote for improvements.",
+        fb_title: "Feedback",
+        fb_desc: "Send feedback to seanshvzub2013@gmail.com.",
         fb_type: "Category",
-        fb_opt_bug: "Report Bug",
+        fb_opt_bug: "Bug",
         fb_opt_sug: "Suggestion",
         fb_opt_other: "Other",
-        fb_user: "Your username (optional)",
+        fb_user: "Username (optional)",
         fb_msg: "Message",
-        ph_fb_msg: "Tell us what we can improve or what went wrong...",
-        fb_send: "Send feedback",
+        ph_fb_msg: "Write your message...",
+        fb_send: "Send",
         fb_sending: "Sending...",
-        fb_sent: "Sent to seanshvzub2013@gmail.com.",
-        fb_cooldown_err: "Limit of 1 submission every 10 minutes.",
-        fb_err: "Could not send feedback.",
-        fb_limit_note: "Limit: 1 submission every 10 minutes per user.",
+        fb_sent: "Sent.",
+        fb_cooldown_err: "1 submission every 10 minutes.",
+        fb_err: "Failed to send.",
+        fb_limit_note: "1 submission every 10 minutes.",
         donate_title: "Support on Ko-fi",
         donate_desc: "Choose an amount or enter your preferred amount to support on Ko-fi.",
         donate_custom: "Amount (USD)",
-        footer_tag: "Steal An Egg • Live Relay",
-        footer_optional: "100% free •",
       }
     };
 
     let currentLang = localStorage.getItem("eggradar_lang") || "es";
-    let currentTheme = localStorage.getItem("eggradar_theme") || "dark";
     let soundEnabled = false;
     let soundVolume = parseInt(localStorage.getItem("eggradar_vol") || "100", 10);
     let activeRarity = "ALL";
     let liveSpawns = [];
     let knownSpawnIds = new Set();
-    let lastPollTs = 0;
     const tradeState = { you: [], them: [] };
 
     const ROADMAP_MILESTONES = [
       {
         version: "Alpha 0.1v",
-        status: "Current",
-        dot: "bg-emerald-500",
+        status: "Live",
         items: [
-          { id: "r1", text: "Live SenZ V2 relay via Cloudflare Worker" },
-          { id: "r2", text: "5-minute auto-expiration & instant Delete button" },
-          { id: "r3", text: "0–200% sound alerts, Anti-Scam & 10m Feedback" },
+          { id: "r1", text: "Shared 10-minute spawn feed" },
+          { id: "r2", text: "Instant delete & 0–200% audio alerts" },
         ]
       },
       {
         version: "Beta 0.5v",
-        status: "In Progress",
-        dot: "bg-amber-400",
+        status: "Next",
         items: [
-          { id: "r4", text: "Filter by minimum Money/s or max Speed", votable: true, baseVotes: 142 },
-          { id: "r5", text: "Browser notifications on Eternal spawns", votable: true, baseVotes: 118 },
+          { id: "r4", text: "Money/s & Speed filters", votable: true, baseVotes: 142 },
+          { id: "r5", text: "Push notifications", votable: true, baseVotes: 118 },
         ]
       },
       {
         version: "v1.0",
         status: "Planned",
-        dot: "bg-violet-400",
         items: [
-          { id: "r6", text: "Cloudflare KV persistence across worker restarts", votable: true, baseVotes: 165 },
-          { id: "r7", text: "Mobile PWA install support", votable: true, baseVotes: 94 },
+          { id: "r6", text: "Mobile layout improvements", votable: true, baseVotes: 94 },
         ]
       }
     ];
-
-    // ==================== THEME & LANG ====================
-    function applyTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("eggradar_theme", theme);
-      const tLbl = document.getElementById("theme-label");
-      if (tLbl) tLbl.textContent = theme === "dark" ? "LIGHT" : "DARK";
-      renderKofiWidget();
-    }
-
-    document.getElementById("btn-theme").addEventListener("click", () => {
-      applyTheme(currentTheme === "dark" ? "light" : "dark");
-    });
 
     function populateSoundSelect(lang) {
       const sel = document.getElementById("sound-preset");
@@ -683,7 +561,7 @@
       });
       populateSoundSelect(lang);
       renderKofiWidget();
-      renderSpawnsTable();
+      renderSpawnsFeed();
       renderTrade();
       updateFeedbackCooldownUI();
     }
@@ -692,7 +570,7 @@
       applyLang(currentLang === "es" ? "en" : "es", true);
     });
 
-    // ==================== AUDIO (0–200%) ====================
+    // Audio
     const audioPopover = document.getElementById("audio-popover");
     const btnAudioMenu = document.getElementById("btn-audio-menu");
     const btnSoundToggle = document.getElementById("btn-sound-toggle");
@@ -723,8 +601,8 @@
       const txt = soundEnabled ? "ON" : "OFF";
       document.getElementById("label-sound").textContent = txt;
       btnSoundToggle.textContent = txt;
-      btnSoundToggle.classList.toggle("text-emerald-400", soundEnabled);
-      btnAudioMenu.classList.toggle("text-emerald-400", soundEnabled);
+      btnSoundToggle.style.color = soundEnabled ? "#eef0f4" : "";
+      btnAudioMenu.style.color = soundEnabled ? "#eef0f4" : "";
     }
 
     btnSoundToggle.addEventListener("click", () => {
@@ -799,14 +677,10 @@
           src.stop(now + at + 0.03);
         };
 
-        if (preset === "bell") {
-          strikeBell(0, 980);
-        } else if (preset === "doorbell") {
-          strikeBell(0, 660);
-          strikeBell(0.32, 523);
-        } else if (preset === "timer") {
-          for (let i = 0; i < 5; i++) mechClick(i * 0.11, 3200, 0.85);
-        } else {
+        if (preset === "bell") strikeBell(0, 980);
+        else if (preset === "doorbell") { strikeBell(0, 660); strikeBell(0.32, 523); }
+        else if (preset === "timer") { for (let i = 0; i < 5; i++) mechClick(i * 0.11, 3200, 0.85); }
+        else {
           const thud = ctx.createOscillator();
           const tg = ctx.createGain();
           thud.type = "sine";
@@ -823,76 +697,68 @@
       } catch (e) {}
     }
 
-    // ==================== KO-FI (segn32) ====================
+    // Ko-fi (segn32)
     const donateModal = document.getElementById("donate-modal");
     const donateInput = document.getElementById("donate-amount-input");
     const kofiInlineBox = document.getElementById("kofi-inline-box");
 
     function getSanitizedAmount() {
       const val = parseFloat(donateInput.value);
-      if (isNaN(val) || val < 1) return 1;
-      return Math.floor(val);
+      return (isNaN(val) || val < 1) ? 1 : Math.floor(val);
     }
 
     function renderKofiWidget() {
       if (!kofiInlineBox) return;
       const amt = getSanitizedAmount();
       const btnText = currentLang === "es" ? `Apoyar en Ko-fi · $${amt}` : `Support on Ko-fi · $${amt}`;
-      const btnBg = currentTheme === "dark" ? "#f4f4f5" : "#0f172a";
-      const btnFg = currentTheme === "dark" ? "#09090b" : "#ffffff";
-
       if (typeof window.kofiwidget2 !== "undefined" && typeof window.kofiwidget2.getHTML === "function") {
-        kofiInlineBox.innerHTML = window.kofiwidget2.getHTML(btnText, btnBg, KOFI_USERNAME);
+        kofiInlineBox.innerHTML = window.kofiwidget2.getHTML(btnText, "#d4d8e0", KOFI_USERNAME);
         const anchor = kofiInlineBox.querySelector("a");
         if (anchor) {
-          anchor.style.color = btnFg;
+          anchor.style.color = "#121417";
           anchor.setAttribute("href", `https://ko-fi.com/${KOFI_USERNAME}/${amt}`);
         }
       } else {
-        kofiInlineBox.innerHTML = `
-          <a href="https://ko-fi.com/${KOFI_USERNAME}/${amt}" target="_blank" rel="noopener noreferrer"
-             class="px-4 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-2"
-             style="background-color:${btnBg};color:${btnFg};">
-            <span>${btnText}</span>
-          </a>`;
+        kofiInlineBox.innerHTML = `<a href="https://ko-fi.com/${KOFI_USERNAME}/${amt}" target="_blank" rel="noopener noreferrer" class="join-btn px-4 py-2 rounded-md text-xs font-semibold">${btnText}</a>`;
       }
     }
 
-    function openDonateModal() {
+    document.getElementById("btn-open-donate").addEventListener("click", () => {
       renderKofiWidget();
       donateModal.classList.remove("hidden");
       donateModal.classList.add("flex");
-    }
-    function closeDonateModal() {
+    });
+    document.getElementById("btn-footer-donate").addEventListener("click", () => {
+      renderKofiWidget();
+      donateModal.classList.remove("hidden");
+      donateModal.classList.add("flex");
+    });
+    document.getElementById("btn-close-donate").addEventListener("click", () => {
       donateModal.classList.add("hidden");
       donateModal.classList.remove("flex");
-    }
-
-    document.getElementById("btn-open-donate").addEventListener("click", openDonateModal);
-    document.getElementById("btn-footer-donate").addEventListener("click", openDonateModal);
-    document.getElementById("btn-close-donate").addEventListener("click", closeDonateModal);
-    donateModal.addEventListener("click", e => {
-      if (e.target === donateModal) closeDonateModal();
     });
-
+    donateModal.addEventListener("click", e => {
+      if (e.target === donateModal) {
+        donateModal.classList.add("hidden");
+        donateModal.classList.remove("flex");
+      }
+    });
     donateInput.addEventListener("input", renderKofiWidget);
-
     document.querySelectorAll(".donate-amt-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         donateInput.value = btn.dataset.amount;
         renderKofiWidget();
         document.querySelectorAll(".donate-amt-btn").forEach(b => {
-          b.classList.remove("btn-primary");
-          b.classList.add("btn-ghost");
+          b.classList.remove("join-btn");
+          b.classList.add("ghost-btn");
         });
-        btn.classList.add("btn-primary");
-        btn.classList.remove("btn-ghost");
+        btn.classList.add("join-btn");
+        btn.classList.remove("ghost-btn");
       });
     });
 
-    // ==================== FEEDBACK ====================
+    // Feedback
     const FB_LAST_KEY = "eggradar_last_fb_ts";
-
     function getRemainingCooldownMs() {
       const last = parseInt(localStorage.getItem(FB_LAST_KEY) || "0", 10);
       if (!last) return 0;
@@ -908,13 +774,11 @@
         const totalSec = Math.ceil(remMs / 1000);
         const mins = Math.floor(totalSec / 60);
         const secs = String(totalSec % 60).padStart(2, "0");
-        badge.textContent = currentLang === "es" ? `Espera ${mins}:${secs}` : `Wait ${mins}:${secs}`;
-        badge.className = "font-mono text-[10px] px-2 py-0.5 rounded elevated border text-amber-400 shrink-0";
+        badge.textContent = `${mins}:${secs}`;
         btn.disabled = true;
         btn.classList.add("opacity-50", "cursor-not-allowed");
       } else {
         badge.textContent = currentLang === "es" ? "Listo" : "Ready";
-        badge.className = "font-mono text-[10px] px-2 py-0.5 rounded elevated border text-emerald-400 shrink-0";
         btn.disabled = false;
         btn.classList.remove("opacity-50", "cursor-not-allowed");
       }
@@ -925,7 +789,6 @@
       const banner = document.getElementById("fb-banner");
       if (getRemainingCooldownMs() > 0) {
         banner.classList.remove("hidden");
-        banner.className = "rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs";
         banner.textContent = I18N[currentLang].fb_cooldown_err;
         updateFeedbackCooldownUI();
         return;
@@ -938,7 +801,6 @@
 
       btn.disabled = true;
       banner.classList.remove("hidden");
-      banner.className = "rounded-md border border-theme elevated text-muted p-3 text-xs";
       banner.textContent = I18N[currentLang].fb_sending;
 
       try {
@@ -956,27 +818,24 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === "false" || data.success === false) {
-          throw new Error(data.message || "Submit failed");
+          throw new Error("Submit failed");
         }
         localStorage.setItem(FB_LAST_KEY, String(Date.now()));
-        banner.className = "rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs font-medium";
         banner.textContent = I18N[currentLang].fb_sent;
         document.getElementById("fb-message").value = "";
         document.getElementById("fb-user").value = "";
         showToast(I18N[currentLang].fb_sent);
       } catch (err) {
-        banner.className = "rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-400 p-3 text-xs";
         banner.textContent = I18N[currentLang].fb_err;
       } finally {
         updateFeedbackCooldownUI();
       }
     });
 
-    // ==================== TOAST & TABS ====================
     function showToast(msg) {
       const box = document.getElementById("toast-container");
       const el = document.createElement("div");
-      el.className = "pointer-events-auto anim-panel surface border rounded-md px-3 py-2 text-xs font-medium text-main shadow-lg";
+      el.className = "pointer-events-auto anim-in panel-box rounded-md px-3 py-2 text-xs font-medium";
       el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => { el.remove(); }, 2500);
@@ -986,19 +845,17 @@
       btn.addEventListener("click", () => {
         const target = btn.dataset.tab;
         document.querySelectorAll(".tab-btn").forEach(b => {
-          b.classList.remove("active", "text-main");
-          b.classList.add("text-muted", "border-transparent");
+          b.style.color = "var(--muted)";
           b.style.borderColor = "transparent";
         });
-        btn.classList.add("active", "text-main");
-        btn.classList.remove("text-muted", "border-transparent");
-        btn.style.borderColor = "var(--text)";
+        btn.style.color = "var(--text)";
+        btn.style.borderColor = "var(--join-bg)";
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
         document.getElementById(`tab-${target}`).classList.remove("hidden");
       });
     });
 
-    // ==================== LIVE SPAWNS FROM WORKER ====================
+    // ==================== SPAWNS (10 MIN TTL) ====================
     function pruneExpiredSpawns() {
       const now = Date.now();
       liveSpawns = liveSpawns.filter(item => item && now - Number(item.receivedAt || 0) < SPAWN_TTL_MS);
@@ -1018,7 +875,6 @@
         if (!res.ok) return;
         const data = await res.json();
         const incoming = Array.isArray(data.spawns) ? data.spawns : [];
-        pruneExpiredSpawns();
 
         let hasNew = false;
         for (const item of incoming) {
@@ -1030,19 +886,17 @@
 
         liveSpawns = incoming;
         pruneExpiredSpawns();
-        lastPollTs = Date.now();
 
         if (hasNew && notifyOnNew && soundEnabled) {
           playRealSound(document.getElementById("sound-preset").value);
         }
-        renderSpawnsTable();
+        renderSpawnsFeed();
       } catch (e) {}
     }
 
     async function deleteSpawn(id) {
       liveSpawns = liveSpawns.filter(x => x.id !== id);
-      renderSpawnsTable();
-      showToast(currentLang === "es" ? "Eliminado de la lista" : "Removed from list");
+      renderSpawnsFeed();
       try {
         await fetch(`${RELAY_BASE}/api/spawns?id=${encodeURIComponent(id)}`, { method: "DELETE" });
       } catch (e) {}
@@ -1057,20 +911,15 @@
       }
       if (item.jobId) {
         window.location.href = `roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(item.jobId)}`;
-        return;
       }
-      showToast(currentLang === "es" ? "Este mensaje no incluyó enlace ni JobId" : "No link or JobId in message");
     }
 
-    function renderSpawnsTable() {
+    function renderSpawnsFeed() {
       pruneExpiredSpawns();
       const q = document.getElementById("server-search").value.trim().toLowerCase();
-      const tbody = document.getElementById("servers-tbody");
+      const feed = document.getElementById("spawns-feed");
       const countEl = document.getElementById("active-spawns-count");
-
-      countEl.textContent = currentLang === "es"
-        ? `${liveSpawns.length} activos`
-        : `${liveSpawns.length} active`;
+      countEl.textContent = String(liveSpawns.length);
 
       const rows = liveSpawns
         .filter(s => activeRarity === "ALL" || (s.rarity && s.rarity.toLowerCase() === activeRarity.toLowerCase()))
@@ -1080,78 +929,68 @@
         );
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-muted text-xs">${I18N[currentLang].empty_spawns}</td></tr>`;
+        feed.innerHTML = `<div class="panel-box rounded-lg py-10 text-center text-xs" style="color: var(--muted);">${I18N[currentLang].empty_spawns}</div>`;
         return;
       }
 
-      const frag = document.createDocumentFragment();
-      rows.forEach(s => {
-        const tr = document.createElement("tr");
-        tr.className = "row-hover";
-        const leftStr = fmtRemaining(s.receivedAt);
-        const remMs = SPAWN_TTL_MS - (Date.now() - Number(s.receivedAt || 0));
-        const leftColor = remMs < 60000 ? "text-rose-400" : remMs < 150000 ? "text-amber-400" : "text-emerald-400";
+      feed.innerHTML = rows.map(s => {
         const canJoin = Boolean(s.joinUrl || s.jobId);
-
-        tr.innerHTML = `
-          <td class="py-2.5 px-4 whitespace-nowrap font-medium text-main">
-            <span>${s.egg}</span>
-            ${s.rarity && s.rarity !== "Spawn" ? `<span class="ml-2 font-mono text-[10px] px-1.5 py-0.5 rounded elevated border text-muted">${s.rarity}</span>` : ""}
-          </td>
-          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${s.location || "—"}</td>
-          <td class="py-2.5 px-3 font-mono text-[11px] text-main whitespace-nowrap">${s.moneyPerSec || "—"}</td>
-          <td class="py-2.5 px-3 font-mono text-[11px] text-muted whitespace-nowrap">${s.speed || "—"}</td>
-          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${s.spawnedAgo || "—"}</td>
-          <td class="py-2.5 px-3 font-mono text-[11px] font-semibold tabular-nums ${leftColor} whitespace-nowrap">${leftStr}</td>
-          <td class="py-2.5 px-4 text-right whitespace-nowrap">
-            <div class="inline-flex items-center gap-1.5">
-              ${canJoin
-                ? `<button onclick="joinSpawn('${s.id}')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium">${I18N[currentLang].btn_join}</button>`
-                : `<span class="font-mono text-[10px] text-subtle px-1.5">—</span>`}
-              <button onclick="deleteSpawn('${s.id}')" class="btn-ghost px-2.5 py-1 rounded text-[11px] font-medium hover:text-rose-400">
-                ${I18N[currentLang].btn_delete}
-              </button>
+        return `
+          <div class="spawn-row rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${s.multiplier ? `<span class="font-mono text-sm font-bold" style="color: var(--text);">${s.multiplier}</span>` : ""}
+                <span class="text-sm font-semibold truncate" style="color: var(--text);">${s.egg}</span>
+                ${s.rarity ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${s.rarity}</span>` : ""}
+                ${s.badge ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded stat-pill">${s.badge}</span>` : ""}
+              </div>
+              <div class="flex items-center gap-2 flex-wrap text-xs font-mono">
+                <span class="px-2 py-0.5 rounded stat-pill">${s.moneyPerSec || "—"}</span>
+                <span class="px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${s.speed || "—"}</span>
+                <span class="text-[11px]" style="color: var(--muted);">${s.location || "—"}</span>
+                ${s.spawnedAgo && s.spawnedAgo !== "—" ? `<span class="text-[11px]" style="color: var(--subtle);">• ${s.spawnedAgo}</span>` : ""}
+              </div>
             </div>
-          </td>`;
-        frag.appendChild(tr);
-      });
 
-      tbody.innerHTML = "";
-      tbody.appendChild(frag);
+            <div class="flex items-center justify-end gap-2 shrink-0">
+              <span class="font-mono text-xs font-semibold tabular-nums px-2 py-1 rounded stat-pill" style="color: var(--muted);">
+                ${fmtRemaining(s.receivedAt)}
+              </span>
+              ${canJoin
+                ? `<button onclick="joinSpawn('${s.id}')" class="join-btn px-3.5 py-1.5 rounded-md font-mono text-xs font-bold">${I18N[currentLang].btn_join}</button>`
+                : ""}
+              <button onclick="deleteSpawn('${s.id}')" class="ghost-btn px-2.5 py-1.5 rounded-md text-xs font-medium">${I18N[currentLang].btn_delete}</button>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     document.getElementById("btn-refresh-sources").addEventListener("click", async () => {
       await pollSpawns(false);
-      showToast(currentLang === "es" ? "Actualizado" : "Refreshed");
     });
 
     document.querySelectorAll(".rarity-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         activeRarity = chip.dataset.rarity;
         document.querySelectorAll(".rarity-chip").forEach(c => {
-          c.classList.remove("btn-primary");
-          c.classList.add("btn-ghost");
+          c.classList.remove("join-btn");
+          c.classList.add("ghost-btn");
         });
-        chip.classList.add("btn-primary");
-        chip.classList.remove("btn-ghost");
-        renderSpawnsTable();
+        chip.classList.add("join-btn");
+        chip.classList.remove("ghost-btn");
+        renderSpawnsFeed();
       });
     });
 
-    document.getElementById("server-search").addEventListener("input", renderSpawnsTable);
+    document.getElementById("server-search").addEventListener("input", renderSpawnsFeed);
 
-    // ==================== CALCULATOR ====================
+    // Calculator
     function addManualToTrade(side) {
       const nameEl = document.getElementById(`manual-name-${side}`);
       const valEl = document.getElementById(`manual-val-${side}`);
       const val = parseFloat(valEl.value);
       if (isNaN(val) || val === 0) return;
-      tradeState[side].push({
-        uid: Date.now() + Math.random(),
-        name: nameEl.value.trim() || "Item",
-        value: val,
-        qty: 1
-      });
+      tradeState[side].push({ uid: Date.now() + Math.random(), name: nameEl.value.trim() || "Item", value: val, qty: 1 });
       nameEl.value = "";
       valEl.value = "";
       renderTrade();
@@ -1174,18 +1013,18 @@
       ["you", "them"].forEach(side => {
         const list = document.getElementById(`list-${side}`);
         if (tradeState[side].length === 0) {
-          list.innerHTML = `<div class="border border-dashed border-theme rounded-md py-8 text-center text-xs text-subtle">${I18N[currentLang].empty_items}</div>`;
+          list.innerHTML = `<div class="border border-dashed rounded-md py-7 text-center text-xs" style="border-color: var(--border); color: var(--subtle);">${I18N[currentLang].empty_items}</div>`;
         } else {
           list.innerHTML = tradeState[side].map(item => `
-            <div class="rounded-md p-2 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
+            <div class="rounded-md p-2 border flex items-center justify-between gap-2" style="background-color: var(--row); border-color: var(--border);">
               <div class="min-w-0">
-                <div class="text-xs font-medium text-main truncate">${item.name}</div>
-                <div class="text-[10px] font-mono text-subtle">${(item.value * item.qty).toLocaleString()} M/s</div>
+                <div class="text-xs font-medium truncate">${item.name}</div>
+                <div class="text-[10px] font-mono" style="color: var(--muted);">${(item.value * item.qty).toLocaleString()} M/s</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="updateQty('${side}', ${item.uid}, -1)" class="w-6 h-6 rounded elevated border text-xs text-main">-</button>
-                <span class="w-6 text-center font-mono text-xs text-main">${item.qty}</span>
-                <button onclick="updateQty('${side}', ${item.uid}, 1)" class="w-6 h-6 rounded elevated border text-xs text-main">+</button>
+                <button onclick="updateQty('${side}', ${item.uid}, -1)" class="w-6 h-6 rounded ghost-btn text-xs">-</button>
+                <span class="w-6 text-center font-mono text-xs">${item.qty}</span>
+                <button onclick="updateQty('${side}', ${item.uid}, 1)" class="w-6 h-6 rounded ghost-btn text-xs">+</button>
               </div>
             </div>`).join("");
         }
@@ -1206,57 +1045,38 @@
       document.getElementById("trade-bar-them").style.width = `${100 - youPct}%`;
 
       const verdict = document.getElementById("trade-verdict");
-      if (sum === 0) {
-        verdict.textContent = "—";
-        verdict.className = "inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold elevated border text-muted";
-      } else {
-        const tol = Math.max(10, sum * 0.04);
-        if (diff > tol) {
-          verdict.textContent = "WIN";
-          verdict.className = "inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
-        } else if (diff < -tol) {
-          verdict.textContent = "LOSE";
-          verdict.className = "inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30";
-        } else {
-          verdict.textContent = "FAIR";
-          verdict.className = "inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30";
-        }
-      }
+      if (sum === 0) verdict.textContent = "—";
+      else if (diff > Math.max(10, sum * 0.04)) verdict.textContent = "WIN";
+      else if (diff < -Math.max(10, sum * 0.04)) verdict.textContent = "LOSE";
+      else verdict.textContent = "FAIR";
     }
 
-    // ==================== ANTI-SCAM ====================
+    // Anti-Scam
     document.getElementById("btn-verify-link").addEventListener("click", () => {
       const raw = document.getElementById("scam-input").value.trim();
       const box = document.getElementById("scam-result");
       box.classList.remove("hidden");
       if (!raw) {
-        box.className = "rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs";
         box.textContent = "Pega una URL o JobId UUID.";
         return;
       }
       const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       if (uuidRe.test(raw)) {
-        box.className = "rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs flex items-center justify-between gap-2";
-        box.innerHTML = `<span>Formato JobId UUID válido.</span><a href="roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(raw)}" class="px-2.5 py-1 rounded bg-emerald-500 text-zinc-950 font-medium">Unirse</a>`;
+        box.innerHTML = `<div class="flex items-center justify-between gap-2"><span>UUID válido.</span><a href="roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(raw)}" class="join-btn px-3 py-1 rounded font-mono font-bold">▶ JOIN</a></div>`;
         return;
       }
       try {
         const u = new URL(raw);
         const h = u.hostname.toLowerCase();
-        if (h === "roblox.com" || h === "www.roblox.com" || h === "ro.blox.com") {
-          box.className = "rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs";
-          box.textContent = `Dominio oficial verificado: ${h}`;
-        } else {
-          box.className = "rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-400 p-3 text-xs";
-          box.textContent = `Riesgo de phishing: "${h}" no es un dominio oficial de Roblox.`;
-        }
+        box.textContent = (h === "roblox.com" || h === "www.roblox.com" || h === "ro.blox.com")
+          ? `Dominio oficial: ${h}`
+          : `Dominio no oficial: ${h}`;
       } catch (e) {
-        box.className = "rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs";
-        box.textContent = "Formato no reconocido.";
+        box.textContent = "Formato no válido.";
       }
     });
 
-    // ==================== ROADMAP ====================
+    // Roadmap
     function getVotes() {
       try { return JSON.parse(localStorage.getItem("eggradar_votes") || "{}"); } catch (e) { return {}; }
     }
@@ -1272,23 +1092,20 @@
       const votes = getVotes();
       const grid = document.getElementById("roadmap-grid");
       grid.innerHTML = ROADMAP_MILESTONES.map(m => `
-        <div class="surface border rounded-lg p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between border-b border-soft pb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full ${m.dot}"></span>
-              <span class="font-mono text-sm font-semibold text-main">${m.version}</span>
-            </div>
-            <span class="text-[10px] font-mono text-subtle">${m.status}</span>
+        <div class="panel-box rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border);">
+            <span class="font-mono text-sm font-semibold">${m.version}</span>
+            <span class="text-[10px] font-mono" style="color: var(--subtle);">${m.status}</span>
           </div>
           <div class="space-y-2">
             ${m.items.map(it => {
               const voted = !!votes[it.id];
               const count = (it.baseVotes || 0) + (voted ? 1 : 0);
               return `
-                <div class="rounded-md p-2.5 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
-                  <span class="text-xs text-main leading-snug">${it.text}</span>
+                <div class="rounded-md p-2.5 border flex items-center justify-between gap-2" style="background-color: var(--row); border-color: var(--border);">
+                  <span class="text-xs">${it.text}</span>
                   ${it.votable ? `
-                    <button onclick="toggleVote('${it.id}')" class="px-2 py-1 rounded border text-[10px] font-mono flex items-center gap-1 shrink-0 ${voted ? "btn-primary border-transparent" : "btn-ghost"}">
+                    <button onclick="toggleVote('${it.id}')" class="px-2 py-1 rounded font-mono text-[10px] flex items-center gap-1 shrink-0 ${voted ? "join-btn" : "ghost-btn"}">
                       <span>▲</span><span>${count}</span>
                     </button>` : ""}
                 </div>`;
@@ -1297,21 +1114,15 @@
         </div>`).join("");
     }
 
-    // ==================== INIT ====================
     window.onload = function () {
-      applyTheme(currentTheme);
       syncSoundUI();
       applyLang(currentLang, false);
       renderRoadmap();
       pollSpawns(false);
       setInterval(() => pollSpawns(true), 5000);
       setInterval(() => {
-        renderSpawnsTable();
+        renderSpawnsFeed();
         updateFeedbackCooldownUI();
-        if (lastPollTs > 0) {
-          const sec = Math.floor((Date.now() - lastPollTs) / 1000);
-          document.getElementById("last-poll-label").textContent = `Sync ${sec}s`;
-        }
       }, 1000);
       try {
         if (window.location.protocol.startsWith("http")) {
