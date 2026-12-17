@@ -219,7 +219,7 @@
 
     <!-- Navigation Tabs -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
-      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium text-main whitespace-nowrap border-b-2" style="border-color: var(--text);" data-i18n="tab_servers">Servidores en Vivo</button>
+      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium text-main whitespace-nowrap border-b-2" style="border-color: var(--text);" data-i18n="tab_servers">Huevos y Biomas</button>
       <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_calc">Calculadora</button>
       <button data-tab="community" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_community">Comunidad</button>
       <button data-tab="roadmap" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_roadmap">Roadmap</button>
@@ -230,7 +230,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- ==================== TAB 1: LIVE SERVERS ==================== -->
+    <!-- ==================== TAB 1: EGGS & SOURCES ==================== -->
     <section id="tab-servers" class="tab-panel anim-panel space-y-5">
 
       <!-- Wave Countdown Strip -->
@@ -239,7 +239,7 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span class="text-xs font-medium text-muted" data-i18n="wave_shop">Tienda</span>
+              <span class="text-xs font-medium text-muted" data-i18n="wave_shop">Reset de Nidos</span>
               <span class="font-mono text-[10px] text-subtle">5m</span>
             </div>
             <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
@@ -281,8 +281,8 @@
           <div>
             <div class="flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-              <span class="text-xs font-medium text-muted" data-i18n="wave_rift">Rift Event</span>
-              <span class="font-mono text-[10px] text-subtle">15m</span>
+              <span class="text-xs font-medium text-muted" data-i18n="wave_rift">Void Rift</span>
+              <span class="font-mono text-[10px] text-subtle">3h</span>
             </div>
             <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
               <div id="bar-rift" class="h-full bg-rose-400" style="width: 50%"></div>
@@ -292,23 +292,22 @@
         </div>
       </div>
 
-      <!-- Private Telemetry Nodes Panel -->
+      <!-- Trusted Sources Panel -->
       <div class="surface border rounded-lg p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-muted" data-i18n="sources_title">Red de Nodos</h2>
-            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded elevated border text-subtle" id="sources-count">12/12</span>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-muted" data-i18n="sources_title">Fuentes Verificadas</h2>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded elevated border text-subtle" id="sources-count">4/4</span>
             <span id="region-pill" class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
               Region: ...
             </span>
-            <span id="last-sync-label" class="font-mono text-[11px] text-subtle"></span>
           </div>
           <button id="btn-refresh-sources" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium">
             <span data-i18n="btn_refresh">Actualizar</span>
           </button>
         </div>
 
-        <div id="sources-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+        <div id="sources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
       </div>
 
       <!-- Filters & Search -->
@@ -317,35 +316,33 @@
           <button data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-primary whitespace-nowrap" data-i18n="filter_all">Todos</button>
           <button data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Divine</button>
           <button data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Eternal</button>
-          <button data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Secret</button>
-          <button data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Mythic</button>
+          <button data-rarity="Biome" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Bioma</button>
+          <button data-rarity="Special" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Especial / Tienda</button>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
           <select id="biome-filter" class="input-theme rounded-md px-3 py-1.5 text-xs">
-            <option value="ALL">All Biomes</option>
+            <option value="ALL">Todos los biomas</option>
           </select>
           <div class="relative w-full sm:w-64">
-            <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar huevo o bioma..."
+            <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar huevo, guardián o bioma..."
               class="input-theme w-full rounded-md px-3 py-1.5 text-xs" />
           </div>
         </div>
       </div>
 
-      <!-- Dense Live Server Table -->
+      <!-- Verified Eggs Table -->
       <div class="surface border rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="elevated border-b border-theme text-[11px] font-medium uppercase tracking-wider text-subtle">
                 <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
-                <th class="py-2.5 px-3" data-i18n="col_rarity">Rareza</th>
-                <th class="py-2.5 px-3" data-i18n="col_biome">Bioma</th>
-                <th class="py-2.5 px-3" data-i18n="col_region">Región</th>
-                <th class="py-2.5 px-3" data-i18n="col_ping">Ping Est.</th>
-                <th class="py-2.5 px-3" data-i18n="col_players">Jugadores</th>
-                <th class="py-2.5 px-3">JobId</th>
-                <th class="py-2.5 px-4 text-right" data-i18n="col_action">Acción</th>
+                <th class="py-2.5 px-3" data-i18n="col_rarity">Tipo / Rareza</th>
+                <th class="py-2.5 px-3" data-i18n="col_biome">Bioma / Origen</th>
+                <th class="py-2.5 px-3" data-i18n="col_guardian">Guardián / Requisito</th>
+                <th class="py-2.5 px-3" data-i18n="col_income">Ingreso Ref.</th>
+                <th class="py-2.5 px-4 text-right" data-i18n="col_source">Fuente</th>
               </tr>
             </thead>
             <tbody id="servers-tbody" class="divide-y text-xs" style="border-color: var(--border-soft);"></tbody>
@@ -372,7 +369,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-sm font-semibold text-main" data-i18n="calc_title">Evaluador de Trade</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="calc_desc">Compara el valor y demanda de ambos lados antes de aceptar un intercambio.</p>
+            <p class="text-xs text-muted mt-0.5" data-i18n="calc_desc">Compara el valor de ingreso base de ambos lados antes de aceptar un intercambio.</p>
           </div>
           <div id="trade-verdict" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold elevated border text-muted">
             —
@@ -406,7 +403,7 @@
 
           <div class="flex gap-2">
             <input id="manual-name-you" type="text" data-i18n-ph="ph_manual_item" placeholder="Ajuste / ítem manual" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-you" type="number" placeholder="± Valor" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+            <input id="manual-val-you" type="number" placeholder="± M/s" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
             <button onclick="addManualToTrade('you')" class="btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">+</button>
           </div>
 
@@ -425,7 +422,7 @@
 
           <div class="flex gap-2">
             <input id="manual-name-them" type="text" data-i18n-ph="ph_manual_item" placeholder="Ajuste / ítem manual" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-them" type="number" placeholder="± Valor" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+            <input id="manual-val-them" type="number" placeholder="± M/s" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
             <button onclick="addManualToTrade('them')" class="btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">+</button>
           </div>
 
@@ -460,7 +457,7 @@
           <ul class="space-y-2 text-xs text-muted">
             <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
-              <span data-i18n="rule_1">Verifica el conteo de jugadores del servidor antes de entrar en oleadas Eternal (ideal &lt;10/12).</span>
+              <span data-i18n="rule_1">Verifica la velocidad mínima requerida (por ejemplo, 20B+ en Angels &amp; Demons) antes de entrar por un huevo raro.</span>
             </li>
             <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
@@ -468,50 +465,18 @@
             </li>
             <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
               <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0"></span>
-              <span data-i18n="rule_3">Confirma mutaciones (Shiny, Golden, Void) y demanda antes de aceptar un trade parejo (FAIR).</span>
+              <span data-i18n="rule_3">Revisa el tamaño y mutaciones (Silver, Golden, Rainbow, Void) antes de aceptar un trade parejo (FAIR).</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Rift & Event Timing Guide -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Eternal Cycle</span>
-            <span class="font-mono text-[10px] text-amber-400">40m</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_eternal">Cambia de servidor 90 segundos antes del ciclo para evitar salas llenas.</p>
-        </div>
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Secret Waves</span>
-            <span class="font-mono text-[10px] text-violet-400">6m</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_secret">La mejor fuente constante para escalar valor hacia trades Eternal.</p>
-        </div>
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Rift Events</span>
-            <span class="font-mono text-[10px] text-rose-400">15m</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_rift">Entra por el borde del mapa con velocidad equipada para evitar emboscadas.</p>
-        </div>
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Server Hopping</span>
-            <span class="font-mono text-[10px] text-emerald-400">TIP</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_hop">Prioriza servidores con menos de 8 jugadores y ping menor a 90ms.</p>
-        </div>
-      </div>
-
-      <!-- Searchable Values & Demand Table -->
+      <!-- Searchable Values Table -->
       <div class="surface border rounded-lg overflow-hidden">
         <div class="px-4 py-3 border-b border-theme flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="values_title">Tabla de Valores y Demanda</h2>
-            <p class="text-xs text-muted" data-i18n="values_desc">Solo se muestran huevos cargados desde una fuente confirmada.</p>
+            <h2 class="text-sm font-semibold text-main" data-i18n="values_title">Índice de Huevos Reales</h2>
+            <p class="text-xs text-muted" data-i18n="values_desc">Referencias tomadas de IGN Wiki, Steal An Egg Wiki y StealAnEggDB.</p>
           </div>
           <input id="values-search" type="text" data-i18n-ph="ph_search_values" placeholder="Buscar huevo, rareza o bioma..." class="input-theme w-full sm:w-64 rounded-md px-3 py-1.5 text-xs" />
         </div>
@@ -522,9 +487,8 @@
                 <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
                 <th class="py-2.5 px-3" data-i18n="col_rarity">Rareza</th>
                 <th class="py-2.5 px-3" data-i18n="col_biome">Bioma</th>
-                <th class="py-2.5 px-3" data-i18n="col_demand">Demanda</th>
-                <th class="py-2.5 px-3" data-i18n="col_trend">Tendencia</th>
-                <th class="py-2.5 px-4 text-right" data-i18n="col_value">Valor Base</th>
+                <th class="py-2.5 px-3" data-i18n="col_guardian">Guardián / Nota</th>
+                <th class="py-2.5 px-4 text-right" data-i18n="col_value">Ingreso Ref.</th>
               </tr>
             </thead>
             <tbody id="values-tbody" class="divide-y" style="border-color: var(--border-soft);"></tbody>
@@ -600,11 +564,11 @@
       <div class="p-3 border-b border-soft">
         <input id="picker-search" type="text" data-i18n-ph="ph_search_values" placeholder="Buscar huevo, rareza o bioma..." class="input-theme w-full rounded-md px-3 py-2 text-xs" />
       </div>
-      <div id="picker-grid" class="p-3 grid grid-cols-2 sm:grid-cols-3 gap-2.5 overflow-y-auto"></div>
+      <div id="picker-grid" class="p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- Support Modal con Ko-fi bloqueado a segn32 -->
+  <!-- Support Modal (Ko-fi segn32, sin límite artificial) -->
   <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="surface anim-modal border rounded-xl w-full max-w-md overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
@@ -613,13 +577,8 @@
       </div>
       <div class="p-5 space-y-4">
         <p class="text-xs text-muted leading-relaxed" data-i18n="donate_desc">
-          Destino fijo en Ko-fi: segn32. Selecciona un monto para continuar.
+          Elige un monto o escribe el que prefieras para apoyar el proyecto en Ko-fi.
         </p>
-
-        <div class="rounded-md px-3 py-2 border border-theme elevated flex items-center justify-between">
-          <span class="text-[11px] text-subtle" data-i18n="kofi_user_lbl">Ko-fi</span>
-          <span class="font-mono text-xs font-semibold text-main">ko-fi.com/segn32</span>
-        </div>
 
         <div class="grid grid-cols-3 gap-2">
           <button type="button" data-amount="2" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold">$2</button>
@@ -628,15 +587,14 @@
         </div>
 
         <div class="space-y-1">
-          <label class="text-[11px] text-subtle" data-i18n="donate_custom">Monto (USD, máx. $500)</label>
+          <label class="text-[11px] text-subtle" data-i18n="donate_custom">Monto (USD)</label>
           <div class="relative">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-subtle">$</span>
-            <input id="donate-amount-input" type="number" min="1" max="500" step="1" value="5" class="input-theme w-full rounded-md pl-7 pr-3 py-2 font-mono text-xs" />
+            <input id="donate-amount-input" type="number" min="1" step="1" value="5" class="input-theme w-full rounded-md pl-7 pr-3 py-2 font-mono text-xs" />
           </div>
         </div>
 
-        <!-- Contenedor del widget embebido de Ko-fi para segn32 -->
-        <div id="kofi-inline-box" class="rounded-lg p-3 border border-soft flex flex-col items-center justify-center min-h-[76px]" style="background-color: var(--bg);"></div>
+        <div id="kofi-inline-box" class="rounded-lg p-3 border border-soft flex flex-col items-center justify-center min-h-[72px]" style="background-color: var(--bg);"></div>
       </div>
     </div>
   </div>
@@ -647,7 +605,7 @@
       <div class="flex items-center gap-2">
         <span>EggRadar <span class="font-mono">Alpha 0.1v</span></span>
         <span>•</span>
-        <span data-i18n="footer_tag">Steal An Egg • Community Radar</span>
+        <span data-i18n="footer_tag">Steal An Egg • Community Index</span>
       </div>
       <div class="flex items-center gap-2">
         <span data-i18n="footer_optional">100% gratis •</span>
@@ -664,7 +622,6 @@
     const FEEDBACK_EMAIL = 'seanshvzub2013@gmail.com';
     const KOFI_USERNAME = 'segn32';
     const FEEDBACK_COOLDOWN_MS = 10 * 60 * 1000;
-    const MAX_SUPPORT_USD = 500;
     const SPANISH_COUNTRIES = new Set([
       'EC','ES','MX','CO','AR','PE','CL','VE','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY','PR','GQ'
     ]);
@@ -686,7 +643,7 @@
 
     const I18N = {
       es: {
-        tab_servers: 'Servidores en Vivo',
+        tab_servers: 'Huevos y Biomas',
         tab_calc: 'Calculadora',
         tab_community: 'Comunidad',
         tab_roadmap: 'Roadmap',
@@ -697,30 +654,26 @@
         audio_test: 'Probar sonido',
         btn_support: 'Apoyar',
         btn_support_optional: 'Apoyar en Ko-fi',
-        wave_shop: 'Tienda',
+        wave_shop: 'Reset de Nidos',
         wave_secret: 'Secret',
         wave_eternal: 'Eternal',
-        wave_rift: 'Rift Event',
-        sources_title: 'Red de Nodos',
+        wave_rift: 'Void Rift',
+        sources_title: 'Fuentes Verificadas',
         btn_refresh: 'Actualizar',
         filter_all: 'Todos',
         all_biomes: 'Todos los biomas',
-        ph_search_server: 'Buscar huevo o bioma...',
+        ph_search_server: 'Buscar huevo, guardián o bioma...',
         ph_search_values: 'Buscar huevo, rareza o bioma...',
         ph_manual_item: 'Ajuste / ítem manual',
         col_egg: 'Huevo',
-        col_rarity: 'Rareza',
-        col_biome: 'Bioma',
-        col_region: 'Región',
-        col_ping: 'Ping Est.',
-        col_players: 'Jugadores',
-        col_action: 'Acción',
-        col_demand: 'Demanda',
-        col_trend: 'Tendencia',
-        col_value: 'Valor Base',
-        btn_join: 'Unirse',
+        col_rarity: 'Tipo / Rareza',
+        col_biome: 'Bioma / Origen',
+        col_guardian: 'Guardián / Requisito',
+        col_income: 'Ingreso Ref.',
+        col_source: 'Fuente',
+        col_value: 'Ingreso Ref.',
         calc_title: 'Evaluador de Trade',
-        calc_desc: 'Compara el valor y demanda de ambos lados antes de aceptar un intercambio.',
+        calc_desc: 'Compara el valor de ingreso base de ambos lados antes de aceptar un intercambio.',
         your_offer: 'Tu Oferta',
         their_offer: 'Su Oferta',
         btn_add_egg: '+ Huevo',
@@ -731,15 +684,11 @@
         btn_verify: 'Verificar',
         rules_title: 'Reglas W/F/L y Anti-Lure',
         rules_desc: 'Checklist rápida recomendada por jugadores de la comunidad.',
-        rule_1: 'Verifica el conteo de jugadores del servidor antes de entrar en oleadas Eternal (ideal <10/12).',
+        rule_1: 'Verifica la velocidad mínima requerida (por ejemplo, 20B+ en Angels & Demons) antes de entrar por un huevo raro.',
         rule_2: 'Nunca aceptes links acortados ni dominios falsos (r0blox, rblx, ro-blox).',
-        rule_3: 'Confirma mutaciones (Shiny, Golden, Void) y demanda antes de aceptar un trade parejo (FAIR).',
-        guide_eternal: 'Cambia de servidor 90 segundos antes del ciclo para evitar salas llenas.',
-        guide_secret: 'La mejor fuente constante para escalar valor hacia trades Eternal.',
-        guide_rift: 'Entra por el borde del mapa con velocidad equipada para evitar emboscadas.',
-        guide_hop: 'Prioriza servidores con menos de 8 jugadores y ping menor a 90ms.',
-        values_title: 'Tabla de Valores y Demanda',
-        values_desc: 'Solo se muestran huevos cargados desde una fuente confirmada.',
+        rule_3: 'Revisa el tamaño y mutaciones (Silver, Golden, Rainbow, Void) antes de aceptar un trade parejo (FAIR).',
+        values_title: 'Índice de Huevos Reales',
+        values_desc: 'Referencias tomadas de IGN Wiki, Steal An Egg Wiki y StealAnEggDB.',
         roadmap_title: 'Roadmap de Desarrollo',
         roadmap_desc: 'Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.',
         fb_title: 'Enviar Feedback / Reportar Bug',
@@ -759,17 +708,14 @@
         fb_err: 'No se pudo enviar el feedback.',
         fb_limit_note: 'Límite: 1 envío cada 10 minutos por persona.',
         donate_title: 'Apoyar en Ko-fi',
-        donate_desc: 'Destino fijo en Ko-fi: segn32. Selecciona un monto para continuar.',
-        kofi_user_lbl: 'Ko-fi',
-        donate_custom: 'Monto (USD, máx. $500)',
-        footer_tag: 'Steal An Egg • Community Radar',
+        donate_desc: 'Elige un monto o escribe el que prefieras para apoyar el proyecto en Ko-fi.',
+        donate_custom: 'Monto (USD)',
+        footer_tag: 'Steal An Egg • Community Index',
         footer_optional: '100% gratis •',
         empty_items: 'Sin ítems. Pulsa "+ Huevo" para añadir.',
-        synced: 'Sincronizado hace',
-        no_verified_eggs: 'Sin datos confirmados de huevos en esta sesión. Carga tu fuente verificada para listar huevos reales.',
       },
       en: {
-        tab_servers: 'Live Servers',
+        tab_servers: 'Eggs & Biomes',
         tab_calc: 'Calculator',
         tab_community: 'Community',
         tab_roadmap: 'Roadmap',
@@ -780,30 +726,26 @@
         audio_test: 'Test sound',
         btn_support: 'Support',
         btn_support_optional: 'Support on Ko-fi',
-        wave_shop: 'Shop',
+        wave_shop: 'Nest Reset',
         wave_secret: 'Secret',
         wave_eternal: 'Eternal',
-        wave_rift: 'Rift Event',
-        sources_title: 'Node Network',
+        wave_rift: 'Void Rift',
+        sources_title: 'Verified Sources',
         btn_refresh: 'Refresh',
         filter_all: 'All',
         all_biomes: 'All Biomes',
-        ph_search_server: 'Search egg or biome...',
+        ph_search_server: 'Search egg, guardian or biome...',
         ph_search_values: 'Search egg, rarity or biome...',
         ph_manual_item: 'Manual item / adjustment',
         col_egg: 'Egg',
-        col_rarity: 'Rarity',
-        col_biome: 'Biome',
-        col_region: 'Region',
-        col_ping: 'Est. Ping',
-        col_players: 'Players',
-        col_action: 'Action',
-        col_demand: 'Demand',
-        col_trend: 'Trend',
-        col_value: 'Base Value',
-        btn_join: 'Join',
+        col_rarity: 'Type / Rarity',
+        col_biome: 'Biome / Origin',
+        col_guardian: 'Guardian / Req.',
+        col_income: 'Ref. Income',
+        col_source: 'Source',
+        col_value: 'Ref. Income',
         calc_title: 'Trade Evaluator',
-        calc_desc: 'Compare value and demand on both sides before accepting a trade.',
+        calc_desc: 'Compare base income value on both sides before accepting a trade.',
         your_offer: 'Your Offer',
         their_offer: 'Their Offer',
         btn_add_egg: '+ Egg',
@@ -814,15 +756,11 @@
         btn_verify: 'Verify',
         rules_title: 'W/F/L Rules & Anti-Lure',
         rules_desc: 'Quick checklist recommended by community players.',
-        rule_1: 'Check server player count before joining Eternal waves (ideal <10/12).',
+        rule_1: 'Check required speed (e.g. 20B+ for Angels & Demons) before running for rare eggs.',
         rule_2: 'Never trust shortened links or fake domains (r0blox, rblx, ro-blox).',
-        rule_3: 'Verify mutations (Shiny, Golden, Void) and demand before accepting a FAIR trade.',
-        guide_eternal: 'Server-hop 90 seconds before the cycle resets to avoid full lobbies.',
-        guide_secret: 'Best consistent wave for building value toward Eternal trades.',
-        guide_rift: 'Enter from the edge of the map with speed gear equipped to avoid traps.',
-        guide_hop: 'Prioritize servers with under 8 players and ping under 90ms.',
-        values_title: 'Values & Demand Table',
-        values_desc: 'Only eggs loaded from a verified source are displayed.',
+        rule_3: 'Check size and mutations (Silver, Golden, Rainbow, Void) before accepting a FAIR trade.',
+        values_title: 'Verified Egg Index',
+        values_desc: 'References sourced from IGN Wiki, Steal An Egg Wiki, and StealAnEggDB.',
         roadmap_title: 'Development Roadmap',
         roadmap_desc: 'Vote for the features you want prioritized in upcoming EggRadar releases.',
         fb_title: 'Send Feedback / Report Bug',
@@ -842,14 +780,11 @@
         fb_err: 'Could not send feedback.',
         fb_limit_note: 'Limit: 1 submission every 10 minutes per user.',
         donate_title: 'Support on Ko-fi',
-        donate_desc: 'Fixed Ko-fi destination: segn32. Pick an amount to continue.',
-        kofi_user_lbl: 'Ko-fi',
-        donate_custom: 'Amount (USD, max. $500)',
-        footer_tag: 'Steal An Egg • Community Radar',
+        donate_desc: 'Choose an amount or enter your preferred amount to support the project on Ko-fi.',
+        donate_custom: 'Amount (USD)',
+        footer_tag: 'Steal An Egg • Community Index',
         footer_optional: '100% free •',
         empty_items: 'No items yet. Click "+ Egg" to add.',
-        synced: 'Synced',
-        no_verified_eggs: 'No verified egg data available in this session. Connect a verified source to display real eggs.',
       }
     };
 
@@ -873,31 +808,87 @@
     let activeRarity = 'ALL';
     let activeBiome = 'ALL';
     let pickerTargetSide = 'you';
-    let lastSyncTs = Date.now();
     const alertedCycles = { shop: -1, secret: -1, eternal: -1, rift: -1 };
     const tradeState = { you: [], them: [] };
 
-    // ==================== REGION, PING & AUTO-LANG BY IP ====================
-    const PING_MATRIX = {
-      'SA':      { 'SA': 34,  'US-East': 86,  'US-West': 116, 'EU': 152, 'Asia': 235 },
-      'US-East': { 'SA': 90,  'US-East': 24,  'US-West': 64,  'EU': 94,  'Asia': 182 },
-      'US-West': { 'SA': 122, 'US-East': 66,  'US-West': 22,  'EU': 142, 'Asia': 134 },
-      'EU':      { 'SA': 156, 'US-East': 96,  'US-West': 146, 'EU': 26,  'Asia': 176 },
-      'Asia':    { 'SA': 240, 'US-East': 185, 'US-West': 132, 'EU': 174, 'Asia': 28  },
+    // ==================== VERIFIED SOURCES & REAL EGG DATA ====================
+    const TRUSTED_SOURCES = [
+      { name: 'IGN Wiki — All Eggs', url: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs', tag: 'IGN' },
+      { name: 'Steal An Egg Wiki', url: 'https://steal-an-egg-roblox.wiki/', tag: 'WIKI' },
+      { name: 'StealAnEggDB', url: 'https://stealaneggdb.com/', tag: 'DB' },
+      { name: 'Fandom Pet Index', url: 'https://stealanegg.fandom.com/wiki/Special:GameUtility/StealAnEggPetIndex', tag: 'FANDOM' },
+    ];
+
+    const RARITY_BADGES = {
+      Divine: 'bg-rose-500/10 text-rose-400 border-rose-500/25',
+      Eternal: 'bg-amber-500/10 text-amber-400 border-amber-500/25',
+      Biome: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25',
+      Special: 'bg-violet-500/10 text-violet-400 border-violet-500/25',
     };
 
-    function estimatePing(serverRegion, jitter = 0) {
-      const row = PING_MATRIX[userRegion] || PING_MATRIX['SA'];
-      const base = row[serverRegion] ?? 95;
-      return Math.max(14, base + jitter);
-    }
+    // value está expresado en millones por segundo (M/s) para cálculos consistentes en la calculadora
+    const EGG_DATA = [
+      { id: 'aetheron', name: 'Aetheron Egg', rarity: 'Divine', biome: 'Angels & Demons', guardian: 'Requiere 20B+ velocidad', incomeLabel: '$6.9B/s', value: 6900, sourceName: 'Steal An Egg Wiki', sourceUrl: 'https://steal-an-egg-roblox.wiki/' },
+      { id: 'archangel', name: 'ArchAngel Egg', rarity: 'Divine', biome: 'Angels & Demons', guardian: 'Requiere 20B+ velocidad', incomeLabel: '$5B/s', value: 5000, sourceName: 'Steal An Egg Wiki', sourceUrl: 'https://steal-an-egg-roblox.wiki/' },
+      { id: 'world-burner', name: 'World Burner Egg', rarity: 'Divine', biome: 'Angels & Demons', guardian: 'Requiere 20B+ velocidad', incomeLabel: '$5B/s', value: 5000, sourceName: 'Steal An Egg Wiki', sourceUrl: 'https://steal-an-egg-roblox.wiki/' },
+      { id: 'nightflame', name: 'Nightflame Egg', rarity: 'Divine', biome: 'Titan Temple', guardian: 'Gorilla King Guardian', incomeLabel: '$3B/s', value: 3000, sourceName: 'Steal An Egg Wiki', sourceUrl: 'https://steal-an-egg-roblox.wiki/' },
+      { id: 'equinox', name: 'Equinox Egg', rarity: 'Eternal', biome: 'Angels & Demons', guardian: 'Requiere 20B+ velocidad', incomeLabel: '$1.8B/s', value: 1800, sourceName: 'Steal An Egg Wiki', sourceUrl: 'https://steal-an-egg-roblox.wiki/' },
+      { id: 'kitsune', name: 'Kitsune Egg', rarity: 'Divine', biome: 'Cherry Blossom', guardian: 'Oni Tiger Guardian', incomeLabel: '$1.8B/s', value: 1800, sourceName: 'Steal An Egg Wiki', sourceUrl: 'https://steal-an-egg-roblox.wiki/' },
+      { id: 'angel-egg', name: 'Angel Eggs', rarity: 'Special', biome: 'Angels & Demons', guardian: 'Requiere 20B+ velocidad', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'demon-egg', name: 'Demon Eggs', rarity: 'Special', biome: 'Angels & Demons', guardian: 'Requiere 20B+ velocidad', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'void-egg', name: 'Void Eggs', rarity: 'Special', biome: 'Rift', guardian: 'Sacrificar 3 pets (banner 3h)', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'monster-egg', name: 'Monster Egg', rarity: 'Special', biome: 'Tienda (Robux)', guardian: '99 Robux (1) / 3,499 (50)', incomeLabel: 'Hasta $4B/s', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'royal-egg', name: 'Royal Egg', rarity: 'Special', biome: 'Tienda (Robux)', guardian: '99 Robux (1) / 3,499 (50)', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'brainrot-egg', name: 'Brainrot Egg', rarity: 'Special', biome: 'Tienda (Robux)', guardian: 'Exclusivo de tienda', incomeLabel: 'Hasta $110M/s', value: 0, sourceName: 'StealAnEggDB', sourceUrl: 'https://stealaneggdb.com/' },
+      { id: 'forest-eggs', name: 'Forest Biome Eggs', rarity: 'Biome', biome: 'Forest', guardian: 'Chicken Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'lake-eggs', name: 'Lake Biome Eggs', rarity: 'Biome', biome: 'Lake', guardian: 'Swan Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'desert-eggs', name: 'Desert Biome Eggs', rarity: 'Biome', biome: 'Desert', guardian: 'Scorpion Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'jungle-eggs', name: 'Jungle Biome Eggs', rarity: 'Biome', biome: 'Jungle', guardian: 'Tiger Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'snow-eggs', name: 'Snow Biome Eggs', rarity: 'Biome', biome: 'Snow', guardian: 'Yeti Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'volcano-eggs', name: 'Volcano Biome Eggs', rarity: 'Biome', biome: 'Volcano', guardian: 'Cerberus Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'abyss-eggs', name: 'Abyss Ocean Biome Eggs', rarity: 'Biome', biome: 'Abyss Ocean', guardian: 'Beluga Whale Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'prehistoric-eggs', name: 'Prehistoric Biome Eggs', rarity: 'Biome', biome: 'Prehistoric', guardian: 'T-Rex Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'cosmic-eggs', name: 'Cosmic Biome Eggs', rarity: 'Biome', biome: 'Cosmic', guardian: 'Cosmic Skeleton King Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'cherry-eggs', name: 'Cherry Blossom Biome Eggs', rarity: 'Biome', biome: 'Cherry Blossom', guardian: 'Oni Tiger Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'titan-eggs', name: 'Titan Temple Biome Eggs', rarity: 'Biome', biome: 'Titan Temple', guardian: 'Gorilla King Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+      { id: 'enchanted-eggs', name: 'Enchanted Forest Eggs', rarity: 'Biome', biome: 'Enchanted Forest', guardian: 'Sunlion Guardian', incomeLabel: 'Variable', value: 0, sourceName: 'IGN Wiki', sourceUrl: 'https://www.ign.com/wikis/steal-an-egg-roblox/All_Eggs' },
+    ];
 
-    function pingColorClass(ms) {
-      if (ms < 85) return 'text-emerald-400';
-      if (ms <= 145) return 'text-amber-400';
-      return 'text-rose-400';
-    }
+    const ROADMAP_MILESTONES = [
+      {
+        version: 'Alpha 0.1v',
+        status: 'Current',
+        dot: 'bg-emerald-500',
+        items: [
+          { id: 'r1', text: 'Verified egg index from IGN & community wikis' },
+          { id: 'r2', text: 'Trade Calculator (W/F/L)' },
+          { id: 'r3', text: 'IP region detection & 0–200% alert sounds' },
+          { id: 'r4', text: 'Anti-Scam verifier, 10m Feedback & ES/EN' },
+        ]
+      },
+      {
+        version: 'Beta 0.5v',
+        status: 'In Progress',
+        dot: 'bg-amber-400',
+        items: [
+          { id: 'r5', text: 'Real-time WebSocket push alerts', votable: true, baseVotes: 164 },
+          { id: 'r6', text: 'Browser Push Notifications', votable: true, baseVotes: 118 },
+          { id: 'r7', text: 'Per-rarity custom alert rules', votable: true, baseVotes: 99 },
+        ]
+      },
+      {
+        version: 'v1.0',
+        status: 'Planned',
+        dot: 'bg-violet-400',
+        items: [
+          { id: 'r8', text: 'Mutation Multipliers (Rainbow, Aurora, Frostbite)', votable: true, baseVotes: 221 },
+          { id: 'r9', text: 'Weight Curve Income Estimator', votable: true, baseVotes: 192 },
+          { id: 'r10', text: 'Mobile PWA install support', votable: true, baseVotes: 135 },
+        ]
+      }
+    ];
 
+    // ==================== REGION & AUTO-LANG ====================
     function inferRegionFromTimezone() {
       const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
       if (tz.includes('guayaquil') || tz.includes('bogota') || tz.includes('lima') || tz.includes('santiago') || tz.includes('buenos_aires') || tz.includes('sao_paulo') || tz.includes('caracas') || tz.includes('montevideo')) return 'SA';
@@ -919,15 +910,12 @@
         const cc = (data.country_code || '').toUpperCase();
         const cont = (data.continent_code || '').toUpperCase();
         const lon = parseFloat(data.longitude || '0');
-
         if (cont === 'SA') userRegion = 'SA';
         else if (cont === 'EU' || cont === 'AF') userRegion = 'EU';
         else if (cont === 'AS' || cont === 'OC') userRegion = 'Asia';
         else if (cont === 'NA') userRegion = lon < -105 ? 'US-West' : 'US-East';
         else userRegion = inferRegionFromTimezone();
-
         pill.textContent = cc ? `Region: ${userRegion} · ${cc}` : `Region: ${userRegion}`;
-
         if (!localStorage.getItem('eggradar_lang') && cc) {
           const detectedLang = SPANISH_COUNTRIES.has(cc) ? 'es' : 'en';
           if (detectedLang !== currentLang) applyLang(detectedLang, false);
@@ -936,69 +924,7 @@
         userRegion = inferRegionFromTimezone();
         pill.textContent = `Region: ${userRegion}`;
       }
-      renderServers();
     }
-
-    // ==================== VERIFIED SOURCE LOADER ====================
-    // Sin datos inventados ni SVG decorativos. Poblar EGG_DATA / SERVERS desde una fuente verificada.
-    const RARITY_BADGES = {
-      Divine: 'bg-rose-500/10 text-rose-400 border-rose-500/25',
-      Eternal: 'bg-amber-500/10 text-amber-400 border-amber-500/25',
-      Secret: 'bg-violet-500/10 text-violet-400 border-violet-500/25',
-      Mythic: 'bg-sky-500/10 text-sky-400 border-sky-500/25',
-    };
-
-    let EGG_DATA = [];
-    let SERVERS = [];
-
-    const TELEMETRY_NODES = [
-      { name: 'Node α-01', status: 'online' },
-      { name: 'Node α-02', status: 'online' },
-      { name: 'Cluster SA-1', status: 'online' },
-      { name: 'Cluster SA-2', status: 'online' },
-      { name: 'Cluster NA-E', status: 'online' },
-      { name: 'Cluster NA-W', status: 'online' },
-      { name: 'Edge EU-1', status: 'online' },
-      { name: 'Edge EU-2', status: 'online' },
-      { name: 'Relay AP-1', status: 'online' },
-      { name: 'Sync Core', status: 'online' },
-      { name: 'Rift Guard', status: 'syncing' },
-      { name: 'Index Hub', status: 'online' },
-    ];
-
-    const ROADMAP_MILESTONES = [
-      {
-        version: 'Alpha 0.1v',
-        status: 'Current',
-        dot: 'bg-emerald-500',
-        items: [
-          { id: 'r1', text: 'Live multi-node radar & wave timers' },
-          { id: 'r2', text: 'Trade Calculator (W/F/L)' },
-          { id: 'r3', text: 'IP region detection & 0–200% alert sounds' },
-          { id: 'r4', text: 'Anti-Scam verifier, 10m Feedback & ES/EN' },
-        ]
-      },
-      {
-        version: 'Beta 0.5v',
-        status: 'In Progress',
-        dot: 'bg-amber-400',
-        items: [
-          { id: 'r5', text: 'Real-time WebSocket push alerts', votable: true, baseVotes: 164 },
-          { id: 'r6', text: 'Browser Push Notifications', votable: true, baseVotes: 118 },
-          { id: 'r7', text: 'Per-rarity custom alert rules', votable: true, baseVotes: 99 },
-        ]
-      },
-      {
-        version: 'v1.0',
-        status: 'Planned',
-        dot: 'bg-violet-400',
-        items: [
-          { id: 'r8', text: 'Historical Value Graphs (7d/30d)', votable: true, baseVotes: 192 },
-          { id: 'r9', text: 'Mutation Multipliers (Shiny/Golden/Void)', votable: true, baseVotes: 221 },
-          { id: 'r10', text: 'Mobile PWA install support', votable: true, baseVotes: 135 },
-        ]
-      }
-    ];
 
     // ==================== THEME & LANGUAGE ====================
     function applyTheme(theme) {
@@ -1183,40 +1109,34 @@
       } catch (e) {}
     }
 
-    // ==================== KO-FI WIDGET BLOQUEADO A segn32 ====================
+    // ==================== KO-FI (segn32, sin límite máximo) ====================
     const donateModal = document.getElementById('donate-modal');
     const donateInput = document.getElementById('donate-amount-input');
     const kofiInlineBox = document.getElementById('kofi-inline-box');
 
     function getSanitizedAmount() {
-      let val = parseInt(donateInput.value, 10);
-      if (isNaN(val) || val < 1) val = 1;
-      if (val > MAX_SUPPORT_USD) {
-        val = MAX_SUPPORT_USD;
-        donateInput.value = String(MAX_SUPPORT_USD);
-      }
-      return val;
+      const val = parseFloat(donateInput.value);
+      if (isNaN(val) || val < 1) return 1;
+      return Math.floor(val);
     }
 
     function renderKofiWidget() {
       if (!kofiInlineBox) return;
       const amt = getSanitizedAmount();
-      const user = KOFI_USERNAME;
-      const btnText = currentLang === 'es' ? `Ko-fi (${user}) · $${amt}` : `Ko-fi (${user}) · $${amt}`;
+      const btnText = currentLang === 'es' ? `Apoyar en Ko-fi · $${amt}` : `Support on Ko-fi · $${amt}`;
       const btnBg = currentTheme === 'dark' ? '#f4f4f5' : '#0f172a';
       const btnFg = currentTheme === 'dark' ? '#09090b' : '#ffffff';
 
       if (typeof window.kofiwidget2 !== 'undefined' && typeof window.kofiwidget2.getHTML === 'function') {
-        kofiInlineBox.innerHTML = window.kofiwidget2.getHTML(btnText, btnBg, user);
+        kofiInlineBox.innerHTML = window.kofiwidget2.getHTML(btnText, btnBg, KOFI_USERNAME);
         const anchor = kofiInlineBox.querySelector('a');
         if (anchor) {
           anchor.style.color = btnFg;
-          anchor.setAttribute('href', `https://ko-fi.com/${user}/${amt}`);
-          anchor.setAttribute('data-kofi-amount', String(amt));
+          anchor.setAttribute('href', `https://ko-fi.com/${KOFI_USERNAME}/${amt}`);
         }
       } else {
         kofiInlineBox.innerHTML = `
-          <a href="https://ko-fi.com/${user}/${amt}" target="_blank" rel="noopener noreferrer"
+          <a href="https://ko-fi.com/${KOFI_USERNAME}/${amt}" target="_blank" rel="noopener noreferrer"
              class="px-4 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-2"
              style="background-color:${btnBg};color:${btnFg};">
             <span>${btnText}</span>
@@ -1289,7 +1209,6 @@
     document.getElementById('feedback-form').addEventListener('submit', async e => {
       e.preventDefault();
       const banner = document.getElementById('fb-banner');
-
       if (getRemainingCooldownMs() > 0) {
         banner.classList.remove('hidden');
         banner.className = 'rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs';
@@ -1297,7 +1216,6 @@
         updateFeedbackCooldownUI();
         return;
       }
-
       const btn = document.getElementById('fb-submit');
       const category = document.getElementById('fb-category').value;
       const user = document.getElementById('fb-user').value.trim() || 'Anonymous';
@@ -1328,11 +1246,9 @@
         if (!res.ok || data.success === 'false' || data.success === false) {
           throw new Error(data.message || 'Submit failed');
         }
-
         localStorage.setItem(FB_LAST_KEY, String(Date.now()));
         banner.className = 'rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs font-medium';
         banner.textContent = I18N[currentLang].fb_sent;
-
         document.getElementById('fb-message').value = '';
         document.getElementById('fb-user').value = '';
         showToast(I18N[currentLang].fb_sent);
@@ -1373,7 +1289,11 @@
 
     // ==================== TIMERS ====================
     function fmtTime(sec) {
-      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function updateTimers() {
@@ -1382,7 +1302,7 @@
         { key: 'shop', period: 300, el: 'timer-shop', bar: 'bar-shop' },
         { key: 'secret', period: 360, el: 'timer-secret', bar: 'bar-secret' },
         { key: 'eternal', period: 2400, el: 'timer-eternal', bar: 'bar-eternal' },
-        { key: 'rift', period: 900, el: 'timer-rift', bar: 'bar-rift' },
+        { key: 'rift', period: 10800, el: 'timer-rift', bar: 'bar-rift' },
       ];
       defs.forEach(d => {
         const rem = d.period - (nowSec % d.period);
@@ -1399,36 +1319,33 @@
           showToast(`15s → ${d.key.toUpperCase()}`);
         }
       });
-      const diff = Math.floor((Date.now() - lastSyncTs) / 1000);
-      document.getElementById('last-sync-label').textContent = `${I18N[currentLang].synced} ${diff}s`;
       updateFeedbackCooldownUI();
     }
 
-    // ==================== NODES ====================
+    // ==================== TRUSTED SOURCES ====================
     function renderSources() {
       const grid = document.getElementById('sources-grid');
-      grid.innerHTML = TELEMETRY_NODES.map(s => {
-        const dot = s.status === 'online' ? 'bg-emerald-500' : 'bg-amber-400';
-        return `
-          <div class="rounded-md px-2.5 py-2 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
-            <div class="min-w-0 flex items-center gap-2">
-              <span class="w-1.5 h-1.5 rounded-full ${dot} shrink-0"></span>
-              <span class="font-mono text-[11px] font-medium text-main truncate">${s.name}</span>
-            </div>
-            <span class="font-mono text-[10px] text-subtle shrink-0">${s.status === 'online' ? 'OK' : '...'}</span>
-          </div>`;
-      }).join('');
+      grid.innerHTML = TRUSTED_SOURCES.map(s => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer"
+           class="rounded-md px-3 py-2 border border-soft row-hover flex items-center justify-between gap-2"
+           style="background-color: var(--bg);">
+          <div class="min-w-0 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="text-[11px] font-medium text-main truncate">${s.name}</span>
+          </div>
+          <span class="font-mono text-[10px] text-subtle shrink-0">${s.tag} ↗</span>
+        </a>
+      `).join('');
     }
 
     document.getElementById('btn-refresh-sources').addEventListener('click', () => {
-      lastSyncTs = Date.now();
-      SERVERS = SERVERS.map(s => ({ ...s, jitter: Math.floor(Math.random() * 11) - 5 }));
       renderServers();
+      renderValuesTable();
       updateTimers();
-      showToast(currentLang === 'es' ? 'Nodos sincronizados' : 'Nodes synced');
+      showToast(currentLang === 'es' ? 'Índice actualizado' : 'Index refreshed');
     });
 
-    // ==================== LIVE SERVERS ====================
+    // ==================== VERIFIED EGGS TABLE ====================
     function initBiomeFilter() {
       const biomes = [...new Set(EGG_DATA.map(e => e.biome))];
       const sel = document.getElementById('biome-filter');
@@ -1444,72 +1361,36 @@
       renderServers();
     });
 
-    function copyText(txt, label = 'JobId copied') {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast(label)).catch(() => fallbackCopy(txt, label));
-      } else {
-        fallbackCopy(txt, label);
-      }
-    }
-
-    function fallbackCopy(txt, label) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(label); } catch (e) {}
-      ta.remove();
-    }
-
-    function joinServer(jobId) {
-      window.location.href = `roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(jobId)}`;
-      showToast(currentLang === 'es' ? 'Abriendo experiencia...' : 'Launching experience...');
-    }
-
     function renderServers() {
       const q = document.getElementById('server-search').value.trim().toLowerCase();
       const tbody = document.getElementById('servers-tbody');
-      const rows = SERVERS.map(s => ({ ...s, egg: EGG_DATA.find(e => e.id === s.eggId) }))
-        .filter(s => s.egg)
-        .filter(s => activeRarity === 'ALL' || s.egg.rarity === activeRarity)
-        .filter(s => activeBiome === 'ALL' || s.egg.biome === activeBiome)
-        .filter(s => !q || s.egg.name.toLowerCase().includes(q) || s.egg.biome.toLowerCase().includes(q) || s.region.toLowerCase().includes(q));
+      const rows = EGG_DATA
+        .filter(e => activeRarity === 'ALL' || e.rarity === activeRarity)
+        .filter(e => activeBiome === 'ALL' || e.biome === activeBiome)
+        .filter(e => !q || e.name.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q) || e.guardian.toLowerCase().includes(q));
 
       if (rows.length === 0) {
-        const msg = EGG_DATA.length === 0 ? I18N[currentLang].no_verified_eggs : '—';
-        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-muted text-xs">${msg}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-muted text-xs">—</td></tr>`;
         return;
       }
 
       const frag = document.createDocumentFragment();
-      rows.forEach(s => {
+      rows.forEach(e => {
         const tr = document.createElement('tr');
         tr.className = 'row-hover';
-        const badge = RARITY_BADGES[s.egg.rarity] || 'bg-zinc-500/10 text-muted border-theme';
-        const shortId = `${s.jobId.slice(0, 8)}…${s.jobId.slice(-4)}`;
-        const pingMs = estimatePing(s.region, s.jitter);
-        const pColor = pingColorClass(pingMs);
+        const badge = RARITY_BADGES[e.rarity] || 'bg-zinc-500/10 text-muted border-theme';
         tr.innerHTML = `
-          <td class="py-2.5 px-4 whitespace-nowrap font-medium text-main">${s.egg.name}</td>
+          <td class="py-2.5 px-4 whitespace-nowrap font-medium text-main">${e.name}</td>
           <td class="py-2.5 px-3 whitespace-nowrap">
-            <span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${s.egg.rarity}</span>
+            <span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${e.rarity}</span>
           </td>
-          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${s.egg.biome}</td>
-          <td class="py-2.5 px-3 font-mono text-[11px] text-main whitespace-nowrap">${s.region}</td>
-          <td class="py-2.5 px-3 font-mono text-[11px] font-semibold ${pColor} whitespace-nowrap">${pingMs} ms</td>
-          <td class="py-2.5 px-3 font-mono text-muted whitespace-nowrap">${s.players}</td>
-          <td class="py-2.5 px-3 whitespace-nowrap">
-            <div class="inline-flex items-center gap-1.5">
-              <span class="font-mono text-[11px] text-muted">${shortId}</span>
-              <button onclick="copyText('${s.jobId}')" class="px-1.5 py-0.5 rounded border border-theme text-[10px] font-mono text-subtle hover:text-main">COPY</button>
-            </div>
-          </td>
+          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.biome}</td>
+          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.guardian}</td>
+          <td class="py-2.5 px-3 font-mono text-[11px] text-main whitespace-nowrap">${e.incomeLabel}</td>
           <td class="py-2.5 px-4 text-right whitespace-nowrap">
-            <button onclick="joinServer('${s.jobId}')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium">
-              ${I18N[currentLang].btn_join}
-            </button>
+            <a href="${e.sourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost px-2.5 py-1 rounded text-[11px] font-medium inline-flex items-center gap-1">
+              <span>${e.sourceName}</span>
+            </a>
           </td>`;
         frag.appendChild(tr);
       });
@@ -1549,14 +1430,10 @@
       const q = document.getElementById('picker-search').value.trim().toLowerCase();
       const grid = document.getElementById('picker-grid');
       const items = EGG_DATA.filter(e => !q || e.name.toLowerCase().includes(q) || e.rarity.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q));
-      if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-muted">${I18N[currentLang].no_verified_eggs}</div>`;
-        return;
-      }
       grid.innerHTML = items.map(e => `
         <button onclick="selectEggForTrade('${e.id}')" class="surface border rounded-lg p-2.5 text-left row-hover">
           <div class="text-xs font-medium text-main truncate">${e.name}</div>
-          <div class="text-[10px] text-subtle font-mono mt-0.5">${e.rarity} · ${e.biome} · ${Number(e.value || 0).toLocaleString()}</div>
+          <div class="text-[10px] text-subtle font-mono mt-0.5">${e.rarity} · ${e.biome} · ${e.incomeLabel}</div>
         </button>`).join('');
     }
     document.getElementById('picker-search').addEventListener('input', renderEggPicker);
@@ -1568,7 +1445,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        tradeState[pickerTargetSide].push({ uid: Date.now() + Math.random(), eggId: egg.id, name: egg.name, value: egg.value, qty: 1, demand: egg.demand, trend: egg.trend, manual: false });
+        tradeState[pickerTargetSide].push({ uid: Date.now() + Math.random(), eggId: egg.id, name: egg.name, value: egg.value, qty: 1, incomeLabel: egg.incomeLabel, manual: false });
       }
       closeEggPicker();
       renderTrade();
@@ -1577,9 +1454,9 @@
     function addManualToTrade(side) {
       const nameEl = document.getElementById(`manual-name-${side}`);
       const valEl = document.getElementById(`manual-val-${side}`);
-      const val = parseInt(valEl.value, 10);
+      const val = parseFloat(valEl.value);
       if (isNaN(val) || val === 0) return;
-      tradeState[side].push({ uid: Date.now() + Math.random(), name: nameEl.value.trim() || 'Manual Adjustment', value: val, qty: 1, demand: 'Custom', trend: 'Stable', manual: true });
+      tradeState[side].push({ uid: Date.now() + Math.random(), name: nameEl.value.trim() || 'Ajuste manual', value: val, qty: 1, incomeLabel: `${val} M/s`, manual: true });
       nameEl.value = '';
       valEl.value = '';
       renderTrade();
@@ -1598,29 +1475,31 @@
       renderTrade();
     }
 
+    function fmtVal(mPerSec) {
+      if (mPerSec >= 1000) return `$${(mPerSec / 1000).toFixed(2)}B/s`;
+      return `$${mPerSec.toLocaleString()}M/s`;
+    }
+
     function renderTrade() {
       ['you', 'them'].forEach(side => {
         const list = document.getElementById(`list-${side}`);
         if (tradeState[side].length === 0) {
           list.innerHTML = `<div class="border border-dashed border-theme rounded-md py-10 text-center text-xs text-subtle">${I18N[currentLang].empty_items}</div>`;
         } else {
-          list.innerHTML = tradeState[side].map(item => {
-            const trendClass = item.trend === 'Rising' ? 'text-emerald-400' : item.trend === 'Dropping' ? 'text-rose-400' : 'text-subtle';
-            return `
-              <div class="rounded-md p-2 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
-                <div class="min-w-0">
-                  <div class="text-xs font-medium text-main truncate">${item.name}</div>
-                  <div class="text-[10px] font-mono text-subtle">
-                    ${(item.value * item.qty).toLocaleString()} · <span class="${trendClass}">${item.demand}</span>
-                  </div>
+          list.innerHTML = tradeState[side].map(item => `
+            <div class="rounded-md p-2 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
+              <div class="min-w-0">
+                <div class="text-xs font-medium text-main truncate">${item.name}</div>
+                <div class="text-[10px] font-mono text-subtle">
+                  ${item.value > 0 ? fmtVal(item.value * item.qty) : item.incomeLabel}
                 </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="updateQty('${side}', ${item.uid}, -1)" class="w-6 h-6 rounded elevated border text-xs text-main hover:opacity-80">-</button>
-                  <span class="w-6 text-center font-mono text-xs text-main">${item.qty}</span>
-                  <button onclick="updateQty('${side}', ${item.uid}, 1)" class="w-6 h-6 rounded elevated border text-xs text-main hover:opacity-80">+</button>
-                </div>
-              </div>`;
-          }).join('');
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="updateQty('${side}', ${item.uid}, -1)" class="w-6 h-6 rounded elevated border text-xs text-main hover:opacity-80">-</button>
+                <span class="w-6 text-center font-mono text-xs text-main">${item.qty}</span>
+                <button onclick="updateQty('${side}', ${item.uid}, 1)" class="w-6 h-6 rounded elevated border text-xs text-main hover:opacity-80">+</button>
+              </div>
+            </div>`).join('');
         }
       });
 
@@ -1630,9 +1509,9 @@
       const diff = themTotal - youTotal;
       const pct = youTotal === 0 ? (themTotal > 0 ? 100 : 0) : Math.round((diff / Math.abs(youTotal)) * 100);
 
-      document.getElementById('your-total-val').textContent = youTotal.toLocaleString();
-      document.getElementById('their-total-val').textContent = themTotal.toLocaleString();
-      document.getElementById('trade-diff-label').textContent = `${diff > 0 ? '+' : ''}${diff.toLocaleString()} (${pct > 0 ? '+' : ''}${pct}%)`;
+      document.getElementById('your-total-val').textContent = youTotal > 0 ? fmtVal(youTotal) : '0';
+      document.getElementById('their-total-val').textContent = themTotal > 0 ? fmtVal(themTotal) : '0';
+      document.getElementById('trade-diff-label').textContent = `${diff > 0 ? '+' : ''}${fmtVal(diff)} (${pct > 0 ? '+' : ''}${pct}%)`;
 
       const youPct = sum === 0 ? 50 : Math.min(100, Math.max(0, (Math.max(0, youTotal) / (Math.max(0, youTotal) + Math.max(0, themTotal) || 1)) * 100));
       const bYou = document.getElementById('trade-bar-you');
@@ -1647,7 +1526,7 @@
         bYou.className = 'h-full bg-zinc-500';
         bThem.className = 'h-full bg-zinc-400';
       } else {
-        const tol = Math.max(40, sum * 0.04);
+        const tol = Math.max(50, sum * 0.04);
         if (diff > tol) {
           verdict.textContent = 'WIN';
           verdict.className = 'inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
@@ -1674,13 +1553,13 @@
       box.classList.remove('hidden');
       if (!raw) {
         box.className = 'rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs';
-        box.textContent = 'Paste a URL or JobId UUID.';
+        box.textContent = 'Pega una URL o JobId UUID.';
         return;
       }
       const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
       if (uuidRe.test(raw)) {
         box.className = 'rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs flex items-center justify-between gap-2';
-        box.innerHTML = `<span>Valid JobId UUID format.</span><a href="roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(raw)}" class="px-2.5 py-1 rounded bg-emerald-500 text-zinc-950 font-medium">Join</a>`;
+        box.innerHTML = `<span>Formato JobId UUID válido.</span><a href="roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(raw)}" class="px-2.5 py-1 rounded bg-emerald-500 text-zinc-950 font-medium">Unirse</a>`;
         return;
       }
       try {
@@ -1688,14 +1567,14 @@
         const h = u.hostname.toLowerCase();
         if (h === 'roblox.com' || h === 'www.roblox.com' || h === 'ro.blox.com') {
           box.className = 'rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs';
-          box.textContent = `Official domain verified: ${h}`;
+          box.textContent = `Dominio oficial verificado: ${h}`;
         } else {
           box.className = 'rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-400 p-3 text-xs';
-          box.textContent = `Phishing risk: "${h}" is not an official Roblox domain.`;
+          box.textContent = `Riesgo de phishing: "${h}" no es un dominio oficial de Roblox.`;
         }
       } catch (e) {
         box.className = 'rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs';
-        box.textContent = 'Unrecognized format.';
+        box.textContent = 'Formato no reconocido.';
       }
     });
 
@@ -1704,8 +1583,7 @@
       const tbody = document.getElementById('values-tbody');
       const items = EGG_DATA.filter(e => !q || e.name.toLowerCase().includes(q) || e.rarity.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q));
       if (items.length === 0) {
-        const msg = EGG_DATA.length === 0 ? I18N[currentLang].no_verified_eggs : '—';
-        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-muted text-xs">${msg}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-muted text-xs">—</td></tr>`;
         return;
       }
       const frag = document.createDocumentFragment();
@@ -1713,15 +1591,12 @@
         const tr = document.createElement('tr');
         tr.className = 'row-hover';
         const badge = RARITY_BADGES[e.rarity] || 'bg-zinc-500/10 text-muted border-theme';
-        const arrow = e.trend === 'Rising' ? '↑ Rising' : e.trend === 'Dropping' ? '↓ Dropping' : '→ Stable';
-        const tColor = e.trend === 'Rising' ? 'text-emerald-400' : e.trend === 'Dropping' ? 'text-rose-400' : 'text-muted';
         tr.innerHTML = `
           <td class="py-2.5 px-4 whitespace-nowrap font-medium text-main">${e.name}</td>
           <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${e.rarity}</span></td>
           <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.biome}</td>
-          <td class="py-2.5 px-3 font-mono text-main whitespace-nowrap">${e.demandScore ?? '—'}/10</td>
-          <td class="py-2.5 px-3 font-medium ${tColor} whitespace-nowrap">${arrow}</td>
-          <td class="py-2.5 px-4 text-right font-mono font-semibold text-main whitespace-nowrap">${Number(e.value || 0).toLocaleString()}</td>`;
+          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.guardian}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-semibold text-main whitespace-nowrap">${e.incomeLabel}</td>`;
         frag.appendChild(tr);
       });
       tbody.innerHTML = '';
@@ -1729,7 +1604,7 @@
     }
     document.getElementById('values-search').addEventListener('input', renderValuesTable);
 
-    // ==================== ROADMAP WITH LOCAL UPVOTING ====================
+    // ==================== ROADMAP ====================
     function getVotes() {
       try { return JSON.parse(localStorage.getItem('eggradar_votes') || '{}'); } catch (e) { return {}; }
     }
