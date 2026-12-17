@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EggRadar — Alpha 0.1v</title>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633825962443831"
-     crossorigin="anonymous"></script>
   <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -182,8 +180,6 @@
     <div class="max-w-5xl mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar">
       <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2" style="color: var(--text); border-color: var(--join-bg);" data-i18n="tab_servers">Spawns</button>
       <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_calc">Calculadora</button>
-      <button data-tab="community" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_community">Anti-Scam</button>
-      <button data-tab="roadmap" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_roadmap">Roadmap</button>
       <button data-tab="feedback" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_feedback">Feedback</button>
     </div>
   </header>
@@ -211,15 +207,6 @@
       </div>
 
       <div id="spawns-feed" class="space-y-2.5"></div>
-
-      <div class="panel-box rounded-lg p-2 flex flex-col items-center">
-        <span class="font-mono text-[9px] uppercase tracking-widest mb-1" style="color: var(--subtle);">AdSense</span>
-        <ins class="adsbygoogle"
-             style="display:block;width:100%"
-             data-ad-client="ca-pub-5633825962443831"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-      </div>
     </section>
 
     <!-- ==================== TAB 2: CALCULATOR ==================== -->
@@ -275,31 +262,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: ANTI-SCAM ==================== -->
-    <section id="tab-community" class="tab-panel anim-in hidden space-y-4">
-      <div class="panel-box rounded-lg p-4 space-y-3 max-w-2xl mx-auto">
-        <div>
-          <h2 class="text-sm font-semibold" data-i18n="scam_title">Anti-Scam</h2>
-          <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="scam_desc">Verifica un enlace de Roblox o un JobId UUID.</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="scam-input" type="text" placeholder="https://www.roblox.com/... / UUID" class="input-grey flex-1 font-mono rounded-md px-3 py-2 text-xs" />
-          <button id="btn-verify-link" class="join-btn px-4 py-2 rounded-md text-xs font-semibold whitespace-nowrap" data-i18n="btn_verify">Verificar</button>
-        </div>
-        <div id="scam-result" class="hidden rounded-md border p-3 text-xs space-y-2" style="border-color: var(--border);"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: ROADMAP ==================== -->
-    <section id="tab-roadmap" class="tab-panel anim-in hidden space-y-4">
-      <div class="panel-box rounded-lg p-4">
-        <h2 class="text-sm font-semibold" data-i18n="roadmap_title">Roadmap</h2>
-        <p class="text-xs mt-0.5" style="color: var(--muted);" data-i18n="roadmap_desc">Vota por las mejoras.</p>
-      </div>
-      <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- ==================== TAB 5: FEEDBACK ==================== -->
+    <!-- ==================== TAB 3: FEEDBACK ==================== -->
     <section id="tab-feedback" class="tab-panel anim-in hidden space-y-4">
       <div class="max-w-2xl mx-auto panel-box rounded-lg p-5 space-y-4">
         <div class="flex items-start justify-between gap-3">
@@ -380,7 +343,7 @@
 
   <script>
     const RELAY_BASE = "https://eggradar-relay.seanshvzub2013.workers.dev";
-    const SPAWN_TTL_MS = 10 * 60 * 1000; // 10 minutos
+    const SPAWN_TTL_MS = 7 * 60 * 1000; // 7 minutos
     const PLACE_ID = "107778070777162";
     const FEEDBACK_EMAIL = "seanshvzub2013@gmail.com";
     const KOFI_USERNAME = "segn32";
@@ -405,8 +368,6 @@
       es: {
         tab_servers: "Spawns",
         tab_calc: "Calculadora",
-        tab_community: "Anti-Scam",
-        tab_roadmap: "Roadmap",
         tab_feedback: "Feedback",
         audio_title: "Alertas de sonido",
         audio_sound: "Sonido",
@@ -427,11 +388,6 @@
         their_offer: "Su Oferta",
         btn_clear: "Limpiar",
         empty_items: "Sin ítems.",
-        scam_title: "Anti-Scam",
-        scam_desc: "Verifica un enlace de Roblox o un JobId UUID.",
-        btn_verify: "Verificar",
-        roadmap_title: "Roadmap",
-        roadmap_desc: "Vota por las mejoras.",
         fb_title: "Feedback",
         fb_desc: "Envía tus comentarios a seanshvzub2013@gmail.com.",
         fb_type: "Categoría",
@@ -454,8 +410,6 @@
       en: {
         tab_servers: "Spawns",
         tab_calc: "Calculator",
-        tab_community: "Anti-Scam",
-        tab_roadmap: "Roadmap",
         tab_feedback: "Feedback",
         audio_title: "Sound Alerts",
         audio_sound: "Sound",
@@ -476,11 +430,6 @@
         their_offer: "Their Offer",
         btn_clear: "Clear",
         empty_items: "No items.",
-        scam_title: "Anti-Scam",
-        scam_desc: "Verify a Roblox link or UUID JobId.",
-        btn_verify: "Verify",
-        roadmap_title: "Roadmap",
-        roadmap_desc: "Vote for improvements.",
         fb_title: "Feedback",
         fb_desc: "Send feedback to seanshvzub2013@gmail.com.",
         fb_type: "Category",
@@ -509,32 +458,6 @@
     let liveSpawns = [];
     let knownSpawnIds = new Set();
     const tradeState = { you: [], them: [] };
-
-    const ROADMAP_MILESTONES = [
-      {
-        version: "Alpha 0.1v",
-        status: "Live",
-        items: [
-          { id: "r1", text: "Shared 10-minute spawn feed" },
-          { id: "r2", text: "Instant delete & 0–200% audio alerts" },
-        ]
-      },
-      {
-        version: "Beta 0.5v",
-        status: "Next",
-        items: [
-          { id: "r4", text: "Money/s & Speed filters", votable: true, baseVotes: 142 },
-          { id: "r5", text: "Push notifications", votable: true, baseVotes: 118 },
-        ]
-      },
-      {
-        version: "v1.0",
-        status: "Planned",
-        items: [
-          { id: "r6", text: "Mobile layout improvements", votable: true, baseVotes: 94 },
-        ]
-      }
-    ];
 
     function populateSoundSelect(lang) {
       const sel = document.getElementById("sound-preset");
@@ -570,7 +493,6 @@
       applyLang(currentLang === "es" ? "en" : "es", true);
     });
 
-    // Audio
     const audioPopover = document.getElementById("audio-popover");
     const btnAudioMenu = document.getElementById("btn-audio-menu");
     const btnSoundToggle = document.getElementById("btn-sound-toggle");
@@ -697,7 +619,6 @@
       } catch (e) {}
     }
 
-    // Ko-fi (segn32)
     const donateModal = document.getElementById("donate-modal");
     const donateInput = document.getElementById("donate-amount-input");
     const kofiInlineBox = document.getElementById("kofi-inline-box");
@@ -757,7 +678,6 @@
       });
     });
 
-    // Feedback
     const FB_LAST_KEY = "eggradar_last_fb_ts";
     function getRemainingCooldownMs() {
       const last = parseInt(localStorage.getItem(FB_LAST_KEY) || "0", 10);
@@ -855,7 +775,6 @@
       });
     });
 
-    // ==================== SPAWNS (10 MIN TTL) ====================
     function pruneExpiredSpawns() {
       const now = Date.now();
       liveSpawns = liveSpawns.filter(item => item && now - Number(item.receivedAt || 0) < SPAWN_TTL_MS);
@@ -984,7 +903,6 @@
 
     document.getElementById("server-search").addEventListener("input", renderSpawnsFeed);
 
-    // Calculator
     function addManualToTrade(side) {
       const nameEl = document.getElementById(`manual-name-${side}`);
       const valEl = document.getElementById(`manual-val-${side}`);
@@ -1051,86 +969,15 @@
       else verdict.textContent = "FAIR";
     }
 
-    // Anti-Scam
-    document.getElementById("btn-verify-link").addEventListener("click", () => {
-      const raw = document.getElementById("scam-input").value.trim();
-      const box = document.getElementById("scam-result");
-      box.classList.remove("hidden");
-      if (!raw) {
-        box.textContent = "Pega una URL o JobId UUID.";
-        return;
-      }
-      const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-      if (uuidRe.test(raw)) {
-        box.innerHTML = `<div class="flex items-center justify-between gap-2"><span>UUID válido.</span><a href="roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(raw)}" class="join-btn px-3 py-1 rounded font-mono font-bold">▶ JOIN</a></div>`;
-        return;
-      }
-      try {
-        const u = new URL(raw);
-        const h = u.hostname.toLowerCase();
-        box.textContent = (h === "roblox.com" || h === "www.roblox.com" || h === "ro.blox.com")
-          ? `Dominio oficial: ${h}`
-          : `Dominio no oficial: ${h}`;
-      } catch (e) {
-        box.textContent = "Formato no válido.";
-      }
-    });
-
-    // Roadmap
-    function getVotes() {
-      try { return JSON.parse(localStorage.getItem("eggradar_votes") || "{}"); } catch (e) { return {}; }
-    }
-
-    function toggleVote(id) {
-      const votes = getVotes();
-      votes[id] = !votes[id];
-      localStorage.setItem("eggradar_votes", JSON.stringify(votes));
-      renderRoadmap();
-    }
-
-    function renderRoadmap() {
-      const votes = getVotes();
-      const grid = document.getElementById("roadmap-grid");
-      grid.innerHTML = ROADMAP_MILESTONES.map(m => `
-        <div class="panel-box rounded-lg p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border);">
-            <span class="font-mono text-sm font-semibold">${m.version}</span>
-            <span class="text-[10px] font-mono" style="color: var(--subtle);">${m.status}</span>
-          </div>
-          <div class="space-y-2">
-            ${m.items.map(it => {
-              const voted = !!votes[it.id];
-              const count = (it.baseVotes || 0) + (voted ? 1 : 0);
-              return `
-                <div class="rounded-md p-2.5 border flex items-center justify-between gap-2" style="background-color: var(--row); border-color: var(--border);">
-                  <span class="text-xs">${it.text}</span>
-                  ${it.votable ? `
-                    <button onclick="toggleVote('${it.id}')" class="px-2 py-1 rounded font-mono text-[10px] flex items-center gap-1 shrink-0 ${voted ? "join-btn" : "ghost-btn"}">
-                      <span>▲</span><span>${count}</span>
-                    </button>` : ""}
-                </div>`;
-            }).join("")}
-          </div>
-        </div>`).join("");
-    }
-
     window.onload = function () {
       syncSoundUI();
       applyLang(currentLang, false);
-      renderRoadmap();
       pollSpawns(false);
       setInterval(() => pollSpawns(true), 5000);
       setInterval(() => {
         renderSpawnsFeed();
         updateFeedbackCooldownUI();
       }, 1000);
-      try {
-        if (window.location.protocol.startsWith("http")) {
-          document.querySelectorAll("ins.adsbygoogle").forEach(() => {
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-          });
-        }
-      } catch (e) {}
     };
   </script>
 </body>
