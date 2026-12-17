@@ -63,8 +63,8 @@
     }
 
     .egg-thumb-box {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 10px;
       background-color: var(--chip);
       border: 1px solid var(--border);
@@ -212,10 +212,10 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="rarity-filters">
           <button type="button" data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-semibold join-btn whitespace-nowrap" data-i18n="filter_all">Todos</button>
-          <button type="button" data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Eternal</button>
-          <button type="button" data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Divine</button>
-          <button type="button" data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Secret</button>
-          <button type="button" data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Mythic</button>
+          <button type="button" data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap" data-i18n="rarity_eternal">Eterno</button>
+          <button type="button" data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap" data-i18n="rarity_divine">Divino</button>
+          <button type="button" data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap" data-i18n="rarity_secret">Secreto</button>
+          <button type="button" data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap" data-i18n="rarity_mythic">Mítico</button>
         </div>
 
         <div class="flex items-center gap-2">
@@ -305,7 +305,7 @@
             </div>
             <div class="space-y-1">
               <label class="text-[11px]" style="color: var(--muted);" data-i18n="fb_user">Usuario (opcional)</label>
-              <input id="fb-user" type="text" placeholder="@usuario" class="input-grey w-full rounded-md px-3 py-2 text-xs" />
+              <input id="fb-user" type="text" data-i18n-ph="ph_fb_user" placeholder="@usuario" class="input-grey w-full rounded-md px-3 py-2 text-xs" />
             </div>
           </div>
 
@@ -398,11 +398,20 @@
         btn_support_optional: "Apoyar en Ko-fi",
         btn_refresh: "Actualizar",
         filter_all: "Todos",
+        rarity_eternal: "Eterno",
+        rarity_divine: "Divino",
+        rarity_secret: "Secreto",
+        rarity_mythic: "Mítico",
         ph_search_server: "Buscar...",
         ph_manual_item: "Nombre",
-        btn_join: "▶ JOIN",
+        btn_join: "▶ UNIRSE",
         btn_delete: "Eliminar",
         empty_spawns: "Sin spawns activos.",
+        label_egg: "Egg:",
+        label_spawned: "Spawned:",
+        label_money: "Money:",
+        label_speed: "Speed:",
+        label_location: "Location:",
         calc_title: "Calculadora",
         calc_desc: "Compara valores en M/s.",
         your_offer: "Tu Oferta",
@@ -412,10 +421,11 @@
         fb_title: "Feedback",
         fb_desc: "Envía tus comentarios a seanshvzub2013@gmail.com.",
         fb_type: "Categoría",
-        fb_opt_bug: "Bug",
+        fb_opt_bug: "Error",
         fb_opt_sug: "Sugerencia",
         fb_opt_other: "Otro",
         fb_user: "Usuario (opcional)",
+        ph_fb_user: "@usuario",
         fb_msg: "Mensaje",
         ph_fb_msg: "Escribe tu mensaje...",
         fb_send: "Enviar",
@@ -424,6 +434,7 @@
         fb_cooldown_err: "1 envío cada 10 minutos.",
         fb_err: "Error al enviar.",
         fb_limit_note: "1 envío cada 10 minutos.",
+        fb_ready: "Listo",
         donate_title: "Apoyar en Ko-fi",
         donate_desc: "Elige un monto o escribe el que prefieras para apoyar en Ko-fi.",
         donate_custom: "Monto (USD)",
@@ -440,11 +451,20 @@
         btn_support_optional: "Support on Ko-fi",
         btn_refresh: "Refresh",
         filter_all: "All",
+        rarity_eternal: "Eternal",
+        rarity_divine: "Divine",
+        rarity_secret: "Secret",
+        rarity_mythic: "Mythic",
         ph_search_server: "Search...",
         ph_manual_item: "Name",
         btn_join: "▶ JOIN",
         btn_delete: "Delete",
         empty_spawns: "No active spawns.",
+        label_egg: "Egg:",
+        label_spawned: "Spawned:",
+        label_money: "Money:",
+        label_speed: "Speed:",
+        label_location: "Location:",
         calc_title: "Calculator",
         calc_desc: "Compare values in M/s.",
         your_offer: "Your Offer",
@@ -458,6 +478,7 @@
         fb_opt_sug: "Suggestion",
         fb_opt_other: "Other",
         fb_user: "Username (optional)",
+        ph_fb_user: "@username",
         fb_msg: "Message",
         ph_fb_msg: "Write your message...",
         fb_send: "Send",
@@ -466,9 +487,25 @@
         fb_cooldown_err: "1 submission every 10 minutes.",
         fb_err: "Failed to send.",
         fb_limit_note: "1 submission every 10 minutes.",
+        fb_ready: "Ready",
         donate_title: "Support on Ko-fi",
         donate_desc: "Choose an amount or enter your preferred amount to support on Ko-fi.",
         donate_custom: "Amount (USD)",
+      }
+    };
+
+    const RARITY_LABELS = {
+      es: {
+        Eternal: "Eterno",
+        Divine: "Divino",
+        Secret: "Secreto",
+        Mythic: "Mítico",
+      },
+      en: {
+        Eternal: "Eternal",
+        Divine: "Divine",
+        Secret: "Secret",
+        Mythic: "Mythic",
       }
     };
 
@@ -480,7 +517,7 @@
     let knownSpawnIds = new Set();
     const tradeState = { you: [], them: [] };
 
-    const WIKI_CACHE_KEY = "eggradar_wiki_imgs_v4";
+    const WIKI_CACHE_KEY = "eggradar_wiki_imgs_v5";
     let wikiImageCache = {};
     try { wikiImageCache = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}"); } catch (e) {}
     const pendingWikiLookups = new Set();
@@ -494,6 +531,25 @@
         .trim();
     }
 
+    function translateRarity(rarity) {
+      const r = cleanDisplay(rarity);
+      if (!r) return "";
+      const map = RARITY_LABELS[currentLang] || RARITY_LABELS.es;
+      return map[r] || r;
+    }
+
+    async function queryWikiTitleThumb(title) {
+      const url = `${WIKI_API}?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=200&format=json&origin=*`;
+      const res = await fetch(url);
+      if (!res.ok) return "";
+      const data = await res.json();
+      const pages = data?.query?.pages || {};
+      for (const page of Object.values(pages)) {
+        if (page?.thumbnail?.source) return page.thumbnail.source;
+      }
+      return "";
+    }
+
     async function fetchWikiEggImage(eggName) {
       const cleaned = cleanDisplay(eggName);
       if (!cleaned) return;
@@ -502,25 +558,40 @@
       if (pendingWikiLookups.has(key)) return;
       pendingWikiLookups.add(key);
 
-      const candidates = [cleaned, `${cleaned} Egg`];
-      for (const title of candidates) {
+      const directCandidates = [cleaned, `${cleaned} Egg`];
+      for (const title of directCandidates) {
         try {
-          const url = `${WIKI_API}?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=180&format=json&origin=*`;
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const pages = data?.query?.pages || {};
-          for (const page of Object.values(pages)) {
-            if (page?.thumbnail?.source) {
-              wikiImageCache[key] = page.thumbnail.source;
+          const thumb = await queryWikiTitleThumb(title);
+          if (thumb) {
+            wikiImageCache[key] = thumb;
+            localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiImageCache));
+            pendingWikiLookups.delete(key);
+            renderSpawnsFeed();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // Búsqueda en la wiki para nombres como Canefang
+      try {
+        const searchUrl = `${WIKI_API}?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&srlimit=3&format=json&origin=*`;
+        const sRes = await fetch(searchUrl);
+        if (sRes.ok) {
+          const sData = await sRes.json();
+          const hits = sData?.query?.search || [];
+          for (const hit of hits) {
+            if (!hit?.title) continue;
+            const thumb = await queryWikiTitleThumb(hit.title);
+            if (thumb) {
+              wikiImageCache[key] = thumb;
               localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiImageCache));
               pendingWikiLookups.delete(key);
               renderSpawnsFeed();
               return;
             }
           }
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
 
       wikiImageCache[key] = "";
       localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiImageCache));
@@ -644,7 +715,7 @@
             g.gain.linearRampToValueAtTime(amp, now + at + 0.004);
             g.gain.exponentialRampToValueAtTime(0.0001, now + at + decay);
             osc.connect(g);
-            osc.connect(master);
+            g.connect(master);
             osc.start(now + at);
             osc.stop(now + at + decay + 0.02);
           });
@@ -766,7 +837,7 @@
         btn.disabled = true;
         btn.classList.add("opacity-50", "cursor-not-allowed");
       } else {
-        badge.textContent = currentLang === "es" ? "Listo" : "Ready";
+        badge.textContent = I18N[currentLang].fb_ready;
         btn.disabled = false;
         btn.classList.remove("opacity-50", "cursor-not-allowed");
       }
@@ -846,9 +917,8 @@
     function getSpawnTimestamp(item) {
       const raw = Number(item?.spawnedAt || item?.receivedAt || 0);
       if (!raw) return Date.now();
-      // Corrige si el timestamp del embed apunta en el futuro por zona horaria
       if (raw - Date.now() > 5 * 60 * 1000) {
-        return raw - (raw - Date.now());
+        return Date.now();
       }
       return raw;
     }
@@ -891,7 +961,7 @@
             knownSpawnIds.add(item.id);
             hasNew = true;
           }
-          if (item?.egg && !item.imageUrl) {
+          if (item?.egg) {
             fetchWikiEggImage(item.egg);
           }
         }
@@ -926,12 +996,17 @@
       }
     }
 
+    function fallbackThumbSvg() {
+      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--muted);"><ellipse cx="12" cy="13" rx="6.5" ry="8.5"/><path d="M9.5 7.5c1-2.5 4-2.5 5 0"/></svg>`;
+    }
+
     function renderSpawnsFeed() {
       pruneExpiredSpawns();
       const q = document.getElementById("server-search").value.trim().toLowerCase();
       const feed = document.getElementById("spawns-feed");
       const countEl = document.getElementById("active-spawns-count");
       countEl.textContent = String(liveSpawns.length);
+      const dict = I18N[currentLang] || I18N.es;
 
       const rows = liveSpawns
         .filter(s => activeRarity === "ALL" || (s.rarity && s.rarity.toLowerCase() === activeRarity.toLowerCase()))
@@ -942,40 +1017,40 @@
         });
 
       if (rows.length === 0) {
-        feed.innerHTML = `<div class="panel-box rounded-lg py-10 text-center text-xs" style="color: var(--muted);">${I18N[currentLang].empty_spawns}</div>`;
+        feed.innerHTML = `<div class="panel-box rounded-lg py-10 text-center text-xs" style="color: var(--muted);">${dict.empty_spawns}</div>`;
         return;
       }
 
       feed.innerHTML = rows.map(s => {
         const eggName = cleanDisplay(s.egg);
-        const rarity = cleanDisplay(s.rarity);
+        const rarityText = translateRarity(s.rarity);
         const location = cleanDisplay(s.location) || "—";
         const money = cleanDisplay(s.moneyPerSec) || "—";
         const speed = cleanDisplay(s.speed) || "—";
         const spawnedText = fmtSpawnedDetail(s);
         const canJoin = Boolean(s.joinUrl || s.jobId);
-        const imgUrl = s.imageUrl || wikiImageCache[eggName.toLowerCase()] || "";
+        const imgUrl = wikiImageCache[eggName.toLowerCase()] || s.imageUrl || "";
 
         return `
           <div class="spawn-row rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
               <div class="egg-thumb-box">
                 ${imgUrl
-                  ? `<img src="${imgUrl}" alt="${eggName}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="font-mono text-xs font-bold hidden w-full h-full items-center justify-center" style="color: var(--muted);">${eggName.slice(0, 2).toUpperCase()}</span>`
-                  : `<span class="font-mono text-xs font-bold" style="color: var(--muted);">${eggName.slice(0, 2).toUpperCase()}</span>`}
+                  ? `<img src="${imgUrl}" alt="${eggName}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="hidden w-full h-full items-center justify-center">${fallbackThumbSvg()}</span>`
+                  : fallbackThumbSvg()}
               </div>
 
               <div class="space-y-1.5 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-mono uppercase" style="color: var(--subtle);">Egg:</span>
+                  <span class="text-xs font-mono font-semibold" style="color: var(--muted);">${dict.label_egg}</span>
                   <span class="text-sm font-semibold truncate" style="color: var(--text);">${eggName}</span>
-                  ${rarity ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${rarity}</span>` : ""}
+                  ${rarityText ? `<span class="font-mono text-[10px] px-2 py-0.5 rounded stat-pill" style="color: var(--muted);">${rarityText}</span>` : ""}
                 </div>
                 <div class="flex items-center gap-1.5 flex-wrap text-xs font-mono">
-                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">Spawned:</span> ${spawnedText}</span>
-                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">Money:</span> ${money}</span>
-                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">Speed:</span> ${speed}</span>
-                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">Location:</span> ${location}</span>
+                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">${dict.label_spawned}</span> ${spawnedText}</span>
+                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">${dict.label_money}</span> ${money}</span>
+                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">${dict.label_speed}</span> ${speed}</span>
+                  <span class="px-2 py-0.5 rounded stat-pill"><span style="color: var(--muted);">${dict.label_location}</span> ${location}</span>
                 </div>
               </div>
             </div>
@@ -985,9 +1060,9 @@
                 ${fmtRemaining(s)}
               </span>
               ${canJoin
-                ? `<button type="button" onclick="joinSpawn('${s.id}')" class="join-btn px-3.5 py-1.5 rounded-md font-mono text-xs font-bold">${I18N[currentLang].btn_join}</button>`
+                ? `<button type="button" onclick="joinSpawn('${s.id}')" class="join-btn px-3.5 py-1.5 rounded-md font-mono text-xs font-bold">${dict.btn_join}</button>`
                 : ""}
-              <button type="button" onclick="deleteSpawn('${s.id}')" class="ghost-btn px-2.5 py-1.5 rounded-md text-xs font-medium">${I18N[currentLang].btn_delete}</button>
+              <button type="button" onclick="deleteSpawn('${s.id}')" class="ghost-btn px-2.5 py-1.5 rounded-md text-xs font-medium">${dict.btn_delete}</button>
             </div>
           </div>`;
       }).join("");
