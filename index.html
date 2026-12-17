@@ -25,6 +25,7 @@
       --accent: #f4f4f5;
       --accent-inv: #09090b;
       --scrollbar-thumb: #27272a;
+      --header-bg: #09090bee;
     }
 
     [data-theme="light"] {
@@ -40,6 +41,7 @@
       --accent: #0f172a;
       --accent-inv: #ffffff;
       --scrollbar-thumb: #cbd5e1;
+      --header-bg: #f8fafcee;
     }
 
     * { box-sizing: border-box; }
@@ -51,7 +53,6 @@
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
@@ -91,7 +92,6 @@
 
     .row-hover:hover { background-color: var(--elevated); }
 
-    /* Minimalist range slider */
     input[type="range"].vol-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -131,8 +131,8 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full px-3 pointer-events-none"></div>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-theme" style="background-color: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px);">
+  <!-- Header (sin backdrop-blur pesado para evitar lag) -->
+  <header class="sticky top-0 z-40 border-b border-theme" style="background-color: var(--header-bg);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-2.5 shrink-0">
@@ -150,7 +150,7 @@
       <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- Audio Popover Button -->
         <div class="relative">
-          <button id="btn-audio-menu" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5 transition" title="Audio Alerts">
+          <button id="btn-audio-menu" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Audio Alerts">
             <svg id="icon-sound" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
               <line id="sound-mute-1" x1="23" y1="9" x2="17" y2="15"></line>
@@ -164,20 +164,26 @@
           <div id="audio-popover" class="hidden absolute right-0 mt-2 w-64 surface border rounded-lg p-3 shadow-2xl z-50 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-main" data-i18n="audio_title">Alertas de sonido</span>
-              <button id="btn-sound-toggle" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium border border-theme elevated text-muted transition">
+              <button id="btn-sound-toggle" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium border border-theme elevated text-muted">
                 OFF
               </button>
             </div>
 
             <div class="space-y-1">
-              <label class="text-[11px] text-muted" data-i18n="audio_sound">Tono</label>
+              <label class="text-[11px] text-muted" data-i18n="audio_sound">Tono / Sonido</label>
               <select id="sound-preset" class="input-theme w-full rounded-md px-2 py-1.5 text-xs cursor-pointer">
-                <option value="chime">Crisp Chime</option>
-                <option value="pulse">Soft Pulse</option>
-                <option value="ping">Subtle Ping</option>
-                <option value="bell">Crystal Bell</option>
-                <option value="marimba">Digital Marimba</option>
-                <option value="pad">Warm Pad</option>
+                <optgroup label="Realistas / Vida real">
+                  <option value="alarm">Alarma corta (Despertador)</option>
+                  <option value="doorbell">Timbre de puerta (Ding-Dong)</option>
+                  <option value="kitchen">Campana de cocina (Ding)</option>
+                  <option value="digital">Reloj digital (Beep-Beep)</option>
+                </optgroup>
+                <optgroup label="Suaves / UI">
+                  <option value="chime">Crisp Chime</option>
+                  <option value="pulse">Soft Pulse</option>
+                  <option value="ping">Subtle Ping</option>
+                  <option value="bell">Crystal Bell</option>
+                </optgroup>
               </select>
             </div>
 
@@ -189,7 +195,7 @@
               <input id="volume-slider" type="range" min="0" max="100" value="65" class="vol-slider" />
             </div>
 
-            <button id="btn-test-sound" class="btn-primary w-full py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 transition">
+            <button id="btn-test-sound" class="btn-primary w-full py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5">
               <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
@@ -199,12 +205,12 @@
         </div>
 
         <!-- Language Switcher -->
-        <button id="btn-lang" class="btn-ghost px-2 py-1.5 rounded-md font-mono text-[11px] font-medium transition" title="Switch Language">
+        <button id="btn-lang" class="btn-ghost px-2 py-1.5 rounded-md font-mono text-[11px] font-medium" title="Switch Language">
           ES
         </button>
 
         <!-- Theme Toggle -->
-        <button id="btn-theme" class="btn-ghost p-1.5 rounded-md transition" title="Toggle Theme">
+        <button id="btn-theme" class="btn-ghost p-1.5 rounded-md" title="Toggle Theme">
           <svg id="icon-theme-moon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -221,8 +227,8 @@
           </svg>
         </button>
 
-        <!-- Subtle Support Button -->
-        <button id="btn-open-donate" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5 transition" title="Support">
+        <!-- Ko-fi Support Button -->
+        <button id="btn-open-donate" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Support">
           <svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
@@ -233,333 +239,399 @@
 
     <!-- Navigation Tabs -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
-      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium text-main whitespace-nowrap border-b-2 transition" style="border-color: var(--text);" data-i18n="tab_servers">Servidores en Vivo</button>
-      <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent transition" data-i18n="tab_calc">Calculadora</button>
-      <button data-tab="community" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent transition" data-i18n="tab_community">Comunidad</button>
-      <button data-tab="roadmap" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent transition" data-i18n="tab_roadmap">Roadmap</button>
+      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium text-main whitespace-nowrap border-b-2" style="border-color: var(--text);" data-i18n="tab_servers">Servidores en Vivo</button>
+      <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_calc">Calculadora</button>
+      <button data-tab="community" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_community">Comunidad</button>
+      <button data-tab="roadmap" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_roadmap">Roadmap</button>
+      <button data-tab="feedback" class="tab-btn py-2.5 text-xs sm:text-sm font-medium text-muted hover:text-main whitespace-nowrap border-b-2 border-transparent" data-i18n="tab_feedback">Feedback</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
-
-    <!-- ==================== TAB 1: LIVE SERVERS ==================== -->
-    <section id="tab-servers" class="tab-panel space-y-5">
-
-      <!-- Wave Countdown Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span class="text-xs font-medium text-muted" data-i18n="wave_shop">Tienda</span>
-              <span class="font-mono text-[10px] text-subtle">5m</span>
-            </div>
-            <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
-              <div id="bar-shop" class="h-full bg-emerald-500 transition-all duration-500" style="width: 50%"></div>
-            </div>
-          </div>
-          <span id="timer-shop" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
-        </div>
-
-        <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-              <span class="text-xs font-medium text-muted" data-i18n="wave_secret">Secret</span>
-              <span class="font-mono text-[10px] text-subtle">6m</span>
-            </div>
-            <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
-              <div id="bar-secret" class="h-full bg-violet-400 transition-all duration-500" style="width: 50%"></div>
-            </div>
-          </div>
-          <span id="timer-secret" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
-        </div>
-
-        <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              <span class="text-xs font-medium text-muted" data-i18n="wave_eternal">Eternal</span>
-              <span class="font-mono text-[10px] text-subtle">40m</span>
-            </div>
-            <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
-              <div id="bar-eternal" class="h-full bg-amber-400 transition-all duration-500" style="width: 50%"></div>
-            </div>
-          </div>
-          <span id="timer-eternal" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
-        </div>
-
-        <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
-              <span class="text-xs font-medium text-muted" data-i18n="wave_rift">Rift Event</span>
-              <span class="font-mono text-[10px] text-subtle">15m</span>
-            </div>
-            <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
-              <div id="bar-rift" class="h-full bg-rose-400 transition-all duration-500" style="width: 50%"></div>
-            </div>
-          </div>
-          <span id="timer-rift" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
-        </div>
+  <!-- Layout con anuncios laterales discretos solo en pantallas muy anchas (2xl) -->
+  <div class="flex-1 w-full flex justify-center gap-4 px-2 sm:px-4">
+    <!-- Left Ad Rail (Discreto) -->
+    <aside class="hidden 2xl:flex flex-col items-center w-[160px] shrink-0 pt-5">
+      <div class="sticky top-28 w-[160px] min-h-[600px] surface border rounded-lg p-1 flex flex-col items-center">
+        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">Ad</span>
+        <ins class="adsbygoogle"
+             style="display:block;width:150px;height:560px"
+             data-ad-client="ca-pub-5633825962443831"
+             data-ad-format="vertical"
+             data-full-width-responsive="false"></ins>
       </div>
+    </aside>
 
-      <!-- Data Sources Panel -->
-      <div class="surface border rounded-lg p-4 space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-muted" data-i18n="sources_title">Fuentes de Datos</h2>
-            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded elevated border text-subtle" id="sources-count">10/10</span>
-            <span id="region-pill" class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
-              Region: ...
-            </span>
-            <span id="last-sync-label" class="font-mono text-[11px] text-subtle"></span>
-          </div>
-          <button id="btn-refresh-sources" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition">
-            <svg id="icon-refresh" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 2v6h-6"></path>
-              <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
-              <path d="M3 22v-6h6"></path>
-              <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
-            </svg>
-            <span data-i18n="btn_refresh">Actualizar fuentes</span>
-          </button>
-        </div>
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full py-5 space-y-5 min-w-0">
 
-        <div id="sources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
-      </div>
+      <!-- ==================== TAB 1: LIVE SERVERS ==================== -->
+      <section id="tab-servers" class="tab-panel space-y-5">
 
-      <!-- Filters & Search -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="rarity-filters">
-          <button data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-primary transition whitespace-nowrap" data-i18n="filter_all">Todos</button>
-          <button data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost transition whitespace-nowrap">Divine</button>
-          <button data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost transition whitespace-nowrap">Eternal</button>
-          <button data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost transition whitespace-nowrap">Secret</button>
-          <button data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost transition whitespace-nowrap">Mythic</button>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2">
-          <select id="biome-filter" class="input-theme rounded-md px-3 py-1.5 text-xs">
-            <option value="ALL">All Biomes</option>
-          </select>
-          <div class="relative w-full sm:w-64">
-            <svg class="w-3.5 h-3.5 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar huevo o bioma..."
-              class="input-theme w-full rounded-md pl-8 pr-3 py-1.5 text-xs" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Dense Live Server Table -->
-      <div class="surface border rounded-lg overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="elevated border-b border-theme text-[11px] font-medium uppercase tracking-wider text-subtle">
-                <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
-                <th class="py-2.5 px-3" data-i18n="col_rarity">Rareza</th>
-                <th class="py-2.5 px-3" data-i18n="col_biome">Bioma</th>
-                <th class="py-2.5 px-3" data-i18n="col_region">Región</th>
-                <th class="py-2.5 px-3" data-i18n="col_ping">Ping Est.</th>
-                <th class="py-2.5 px-3" data-i18n="col_players">Jugadores</th>
-                <th class="py-2.5 px-3">JobId</th>
-                <th class="py-2.5 px-4 text-right" data-i18n="col_action">Acción</th>
-              </tr>
-            </thead>
-            <tbody id="servers-tbody" class="divide-y text-xs" style="border-color: var(--border-soft);"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 2: CALCULATOR ==================== -->
-    <section id="tab-calc" class="tab-panel hidden space-y-5">
-
-      <!-- Verdict Bar -->
-      <div class="surface border rounded-lg p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="calc_title">Evaluador de Trade</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="calc_desc">Compara el valor y demanda de ambos lados antes de aceptar un intercambio.</p>
-          </div>
-          <div id="trade-verdict" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold elevated border text-muted">
-            —
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="flex items-center justify-between text-xs font-mono">
-            <span class="text-main"><span data-i18n="your_offer">Tu Oferta</span>: <strong id="your-total-val">0</strong></span>
-            <span id="trade-diff-label" class="text-muted">0 (0%)</span>
-            <span class="text-main"><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0</strong></span>
-          </div>
-          <div class="h-2.5 w-full rounded-full overflow-hidden flex border border-theme" style="background-color: var(--bg);">
-            <div id="trade-bar-you" class="h-full bg-zinc-500 transition-all duration-300" style="width: 50%"></div>
-            <div id="trade-bar-them" class="h-full bg-zinc-400 transition-all duration-300" style="width: 50%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dual Comparison -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- Your Offer -->
-        <div class="surface border rounded-lg p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between border-b border-soft pb-2.5">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-main" data-i18n="your_offer">Tu Oferta</h3>
-            <div class="flex items-center gap-2">
-              <button onclick="openEggPicker('you')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium transition" data-i18n="btn_add_egg">+ Huevo</button>
-              <button onclick="clearSide('you')" class="text-[11px] font-medium text-muted hover:text-rose-400 transition" data-i18n="btn_clear">Limpiar</button>
+        <!-- Wave Countdown Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span class="text-xs font-medium text-muted" data-i18n="wave_shop">Tienda</span>
+                <span class="font-mono text-[10px] text-subtle">5m</span>
+              </div>
+              <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
+                <div id="bar-shop" class="h-full bg-emerald-500" style="width: 50%"></div>
+              </div>
             </div>
+            <span id="timer-shop" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
           </div>
 
-          <div class="flex gap-2">
-            <input id="manual-name-you" type="text" data-i18n-ph="ph_manual_item" placeholder="Ajuste / ítem manual" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-you" type="number" placeholder="± Valor" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
-            <button onclick="addManualToTrade('you')" class="btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">+</button>
-          </div>
-
-          <div id="list-you" class="space-y-2 min-h-[140px]"></div>
-        </div>
-
-        <!-- Their Offer -->
-        <div class="surface border rounded-lg p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between border-b border-soft pb-2.5">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-main" data-i18n="their_offer">Su Oferta</h3>
-            <div class="flex items-center gap-2">
-              <button onclick="openEggPicker('them')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium transition" data-i18n="btn_add_egg">+ Huevo</button>
-              <button onclick="clearSide('them')" class="text-[11px] font-medium text-muted hover:text-rose-400 transition" data-i18n="btn_clear">Limpiar</button>
+          <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+                <span class="text-xs font-medium text-muted" data-i18n="wave_secret">Secret</span>
+                <span class="font-mono text-[10px] text-subtle">6m</span>
+              </div>
+              <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
+                <div id="bar-secret" class="h-full bg-violet-400" style="width: 50%"></div>
+              </div>
             </div>
+            <span id="timer-secret" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
           </div>
 
-          <div class="flex gap-2">
-            <input id="manual-name-them" type="text" data-i18n-ph="ph_manual_item" placeholder="Ajuste / ítem manual" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-them" type="number" placeholder="± Valor" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
-            <button onclick="addManualToTrade('them')" class="btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">+</button>
+          <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <span class="text-xs font-medium text-muted" data-i18n="wave_eternal">Eternal</span>
+                <span class="font-mono text-[10px] text-subtle">40m</span>
+              </div>
+              <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
+                <div id="bar-eternal" class="h-full bg-amber-400" style="width: 50%"></div>
+              </div>
+            </div>
+            <span id="timer-eternal" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
           </div>
 
-          <div id="list-them" class="space-y-2 min-h-[140px]"></div>
+          <div class="surface border rounded-lg px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                <span class="text-xs font-medium text-muted" data-i18n="wave_rift">Rift Event</span>
+                <span class="font-mono text-[10px] text-subtle">15m</span>
+              </div>
+              <div class="mt-2 h-1 w-20 sm:w-24 elevated rounded-full overflow-hidden">
+                <div id="bar-rift" class="h-full bg-rose-400" style="width: 50%"></div>
+              </div>
+            </div>
+            <span id="timer-rift" class="font-mono text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-main">00:00</span>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 3: COMMUNITY ==================== -->
-    <section id="tab-community" class="tab-panel hidden space-y-5">
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Anti-Scam Verifier -->
-        <div class="lg:col-span-6 surface border rounded-lg p-4 space-y-3">
-          <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="scam_title">Verificador Anti-Scam / JobId</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="scam_desc">Pega un enlace de servidor o JobId para verificar su legitimidad antes de abrirlo.</p>
+        <!-- Private Telemetry Nodes Panel (fuentes internas ocultas) -->
+        <div class="surface border rounded-lg p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-muted" data-i18n="sources_title">Red de Nodos</h2>
+              <span class="font-mono text-[10px] px-1.5 py-0.5 rounded elevated border text-subtle" id="sources-count">12/12</span>
+              <span id="region-pill" class="font-mono text-[10px] px-2 py-0.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
+                Region: ...
+              </span>
+              <span id="last-sync-label" class="font-mono text-[11px] text-subtle"></span>
+            </div>
+            <button id="btn-refresh-sources" class="btn-ghost inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium">
+              <svg id="icon-refresh" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2v6h-6"></path>
+                <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                <path d="M3 22v-6h6"></path>
+                <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+              </svg>
+              <span data-i18n="btn_refresh">Actualizar</span>
+            </button>
           </div>
+
+          <div id="sources-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- Filters & Search -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="rarity-filters">
+            <button data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-primary whitespace-nowrap" data-i18n="filter_all">Todos</button>
+            <button data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Divine</button>
+            <button data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Eternal</button>
+            <button data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Secret</button>
+            <button data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium btn-ghost whitespace-nowrap">Mythic</button>
+          </div>
+
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="scam-input" type="text" placeholder="https://www.roblox.com/share?... / UUID" class="input-theme flex-1 font-mono rounded-md px-3 py-2 text-xs" />
-            <button id="btn-verify-link" class="btn-primary px-4 py-2 rounded-md text-xs font-medium whitespace-nowrap transition" data-i18n="btn_verify">Verificar</button>
+            <select id="biome-filter" class="input-theme rounded-md px-3 py-1.5 text-xs">
+              <option value="ALL">All Biomes</option>
+            </select>
+            <div class="relative w-full sm:w-64">
+              <svg class="w-3.5 h-3.5 text-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar huevo o bioma..."
+                class="input-theme w-full rounded-md pl-8 pr-3 py-1.5 text-xs" />
+            </div>
           </div>
-          <div id="scam-result" class="hidden rounded-md border p-3 text-xs space-y-2"></div>
         </div>
 
-        <!-- W/F/L Quick Rules -->
-        <div class="lg:col-span-6 surface border rounded-lg p-4 space-y-3">
+        <!-- Dense Live Server Table -->
+        <div class="surface border rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="elevated border-b border-theme text-[11px] font-medium uppercase tracking-wider text-subtle">
+                  <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
+                  <th class="py-2.5 px-3" data-i18n="col_rarity">Rareza</th>
+                  <th class="py-2.5 px-3" data-i18n="col_biome">Bioma</th>
+                  <th class="py-2.5 px-3" data-i18n="col_region">Región</th>
+                  <th class="py-2.5 px-3" data-i18n="col_ping">Ping Est.</th>
+                  <th class="py-2.5 px-3" data-i18n="col_players">Jugadores</th>
+                  <th class="py-2.5 px-3">JobId</th>
+                  <th class="py-2.5 px-4 text-right" data-i18n="col_action">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="servers-tbody" class="divide-y text-xs" style="border-color: var(--border-soft);"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CALCULATOR ==================== -->
+      <section id="tab-calc" class="tab-panel hidden space-y-5">
+
+        <!-- Verdict Bar -->
+        <div class="surface border rounded-lg p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-main" data-i18n="calc_title">Evaluador de Trade</h2>
+              <p class="text-xs text-muted mt-0.5" data-i18n="calc_desc">Compara el valor y demanda de ambos lados antes de aceptar un intercambio.</p>
+            </div>
+            <div id="trade-verdict" class="inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold elevated border text-muted">
+              —
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-main"><span data-i18n="your_offer">Tu Oferta</span>: <strong id="your-total-val">0</strong></span>
+              <span id="trade-diff-label" class="text-muted">0 (0%)</span>
+              <span class="text-main"><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0</strong></span>
+            </div>
+            <div class="h-2.5 w-full rounded-full overflow-hidden flex border border-theme" style="background-color: var(--bg);">
+              <div id="trade-bar-you" class="h-full bg-zinc-500" style="width: 50%"></div>
+              <div id="trade-bar-them" class="h-full bg-zinc-400" style="width: 50%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Your Offer -->
+          <div class="surface border rounded-lg p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-soft pb-2.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-main" data-i18n="your_offer">Tu Oferta</h3>
+              <div class="flex items-center gap-2">
+                <button onclick="openEggPicker('you')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium" data-i18n="btn_add_egg">+ Huevo</button>
+                <button onclick="clearSide('you')" class="text-[11px] font-medium text-muted hover:text-rose-400" data-i18n="btn_clear">Limpiar</button>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="manual-name-you" type="text" data-i18n-ph="ph_manual_item" placeholder="Ajuste / ítem manual" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
+              <input id="manual-val-you" type="number" placeholder="± Valor" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+              <button onclick="addManualToTrade('you')" class="btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">+</button>
+            </div>
+
+            <div id="list-you" class="space-y-2 min-h-[140px]"></div>
+          </div>
+
+          <!-- Their Offer -->
+          <div class="surface border rounded-lg p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-soft pb-2.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-main" data-i18n="their_offer">Su Oferta</h3>
+              <div class="flex items-center gap-2">
+                <button onclick="openEggPicker('them')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium" data-i18n="btn_add_egg">+ Huevo</button>
+                <button onclick="clearSide('them')" class="text-[11px] font-medium text-muted hover:text-rose-400" data-i18n="btn_clear">Limpiar</button>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="manual-name-them" type="text" data-i18n-ph="ph_manual_item" placeholder="Ajuste / ítem manual" class="input-theme flex-1 rounded-md px-2.5 py-1.5 text-xs" />
+              <input id="manual-val-them" type="number" placeholder="± Valor" class="input-theme w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+              <button onclick="addManualToTrade('them')" class="btn-ghost px-3 py-1.5 rounded-md text-xs font-medium">+</button>
+            </div>
+
+            <div id="list-them" class="space-y-2 min-h-[140px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: COMMUNITY ==================== -->
+      <section id="tab-community" class="tab-panel hidden space-y-5">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Anti-Scam Verifier -->
+          <div class="lg:col-span-6 surface border rounded-lg p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-semibold text-main" data-i18n="scam_title">Verificador Anti-Scam / JobId</h2>
+              <p class="text-xs text-muted mt-0.5" data-i18n="scam_desc">Pega un enlace de servidor o JobId para verificar su legitimidad antes de abrirlo.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="scam-input" type="text" placeholder="https://www.roblox.com/share?... / UUID" class="input-theme flex-1 font-mono rounded-md px-3 py-2 text-xs" />
+              <button id="btn-verify-link" class="btn-primary px-4 py-2 rounded-md text-xs font-medium whitespace-nowrap" data-i18n="btn_verify">Verificar</button>
+            </div>
+            <div id="scam-result" class="hidden rounded-md border p-3 text-xs space-y-2"></div>
+          </div>
+
+          <!-- W/F/L Quick Rules -->
+          <div class="lg:col-span-6 surface border rounded-lg p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-semibold text-main" data-i18n="rules_title">Reglas W/F/L y Anti-Lure</h2>
+              <p class="text-xs text-muted mt-0.5" data-i18n="rules_desc">Checklist rápida recomendada por jugadores de la comunidad.</p>
+            </div>
+            <ul class="space-y-2 text-xs text-muted">
+              <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                <span data-i18n="rule_1">Verifica el conteo de jugadores del servidor antes de entrar en oleadas Eternal (ideal &lt;10/12).</span>
+              </li>
+              <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                <span data-i18n="rule_2">Nunca aceptes links acortados ni dominios falsos (r0blox, rblx, ro-blox).</span>
+              </li>
+              <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
+                <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0"></span>
+                <span data-i18n="rule_3">Confirma mutaciones (Shiny, Golden, Void) y demanda antes de aceptar un trade parejo (FAIR).</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rift & Event Timing Guide -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="surface border rounded-lg p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-main">Eternal Cycle</span>
+              <span class="font-mono text-[10px] text-amber-400">40m</span>
+            </div>
+            <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_eternal">Cambia de servidor 90 segundos antes del ciclo para evitar salas llenas.</p>
+          </div>
+          <div class="surface border rounded-lg p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-main">Secret Waves</span>
+              <span class="font-mono text-[10px] text-violet-400">6m</span>
+            </div>
+            <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_secret">La mejor fuente constante para escalar valor hacia trades Eternal.</p>
+          </div>
+          <div class="surface border rounded-lg p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-main">Rift Events</span>
+              <span class="font-mono text-[10px] text-rose-400">15m</span>
+            </div>
+            <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_rift">Entra por el borde del mapa con velocidad equipada para evitar emboscadas.</p>
+          </div>
+          <div class="surface border rounded-lg p-3.5 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-main">Server Hopping</span>
+              <span class="font-mono text-[10px] text-emerald-400">TIP</span>
+            </div>
+            <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_hop">Prioriza servidores con menos de 8 jugadores y ping menor a 90ms.</p>
+          </div>
+        </div>
+
+        <!-- Searchable Values & Demand Table -->
+        <div class="surface border rounded-lg overflow-hidden">
+          <div class="px-4 py-3 border-b border-theme flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-main" data-i18n="values_title">Tabla de Valores y Demanda</h2>
+              <p class="text-xs text-muted" data-i18n="values_desc">Referencia de valor base, calificación de demanda (1–10) y tendencia.</p>
+            </div>
+            <input id="values-search" type="text" data-i18n-ph="ph_search_values" placeholder="Buscar huevo, rareza o bioma..." class="input-theme w-full sm:w-64 rounded-md px-3 py-1.5 text-xs" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="elevated border-b border-theme text-[11px] font-medium uppercase tracking-wider text-subtle">
+                  <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
+                  <th class="py-2.5 px-3" data-i18n="col_rarity">Rareza</th>
+                  <th class="py-2.5 px-3" data-i18n="col_biome">Bioma</th>
+                  <th class="py-2.5 px-3" data-i18n="col_demand">Demanda</th>
+                  <th class="py-2.5 px-3" data-i18n="col_trend">Tendencia</th>
+                  <th class="py-2.5 px-4 text-right" data-i18n="col_value">Valor Base</th>
+                </tr>
+              </thead>
+              <tbody id="values-tbody" class="divide-y" style="border-color: var(--border-soft);"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ROADMAP ==================== -->
+      <section id="tab-roadmap" class="tab-panel hidden space-y-5">
+        <div class="surface border rounded-lg p-5">
+          <h2 class="text-sm font-semibold text-main" data-i18n="roadmap_title">Roadmap de Desarrollo</h2>
+          <p class="text-xs text-muted mt-0.5" data-i18n="roadmap_desc">Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.</p>
+        </div>
+
+        <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 5: FEEDBACK ==================== -->
+      <section id="tab-feedback" class="tab-panel hidden space-y-5">
+        <div class="max-w-2xl mx-auto surface border rounded-lg p-5 space-y-4">
           <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="rules_title">Reglas W/F/L y Anti-Lure</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="rules_desc">Checklist rápida recomendada por jugadores de la comunidad.</p>
+            <h2 class="text-sm font-semibold text-main" data-i18n="fb_title">Enviar Feedback / Reportar Bug</h2>
+            <p class="text-xs text-muted mt-0.5" data-i18n="fb_desc">¿Encontraste un bug, un valor desactualizado o tienes una idea? Escríbela aquí y llegará directo al desarrollador.</p>
           </div>
-          <ul class="space-y-2 text-xs text-muted">
-            <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
-              <span data-i18n="rule_1">Verifica el conteo de jugadores del servidor antes de entrar en oleadas Eternal (ideal &lt;10/12).</span>
-            </li>
-            <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-              <span data-i18n="rule_2">Nunca aceptes links acortados ni dominios falsos (r0blox, rblx, ro-blox).</span>
-            </li>
-            <li class="flex items-start gap-2.5 p-2 rounded border border-soft" style="background-color: var(--bg);">
-              <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mt-1.5 shrink-0"></span>
-              <span data-i18n="rule_3">Confirma mutaciones (Shiny, Golden, Void) y demanda antes de aceptar un trade parejo (FAIR).</span>
-            </li>
-          </ul>
+
+          <form id="feedback-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-[11px] text-muted" data-i18n="fb_type">Categoría</label>
+                <select id="fb-category" class="input-theme w-full rounded-md px-3 py-2 text-xs">
+                  <option value="Bug" data-i18n="fb_opt_bug">Reportar Bug</option>
+                  <option value="Suggestion" data-i18n="fb_opt_sug">Sugerencia</option>
+                  <option value="Value Update" data-i18n="fb_opt_val">Actualización de valor</option>
+                  <option value="Other" data-i18n="fb_opt_other">Otro</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label class="text-[11px] text-muted" data-i18n="fb_user">Tu usuario (opcional)</label>
+                <input id="fb-user" type="text" placeholder="@usuario / Discord" class="input-theme w-full rounded-md px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-[11px] text-muted" data-i18n="fb_msg">Mensaje</label>
+              <textarea id="fb-message" rows="4" required data-i18n-ph="ph_fb_msg" placeholder="Cuéntanos qué podemos mejorar o qué error salió..." class="input-theme w-full rounded-md px-3 py-2 text-xs resize-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <span id="fb-status" class="text-[11px] text-subtle"></span>
+              <button id="fb-submit" type="submit" class="btn-primary px-4 py-2 rounded-md text-xs font-medium" data-i18n="fb_send">Enviar feedback</button>
+            </div>
+          </form>
         </div>
+      </section>
+
+    </main>
+
+    <!-- Right Ad Rail (Discreto) -->
+    <aside class="hidden 2xl:flex flex-col items-center w-[160px] shrink-0 pt-5">
+      <div class="sticky top-28 w-[160px] min-h-[600px] surface border rounded-lg p-1 flex flex-col items-center">
+        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">Ad</span>
+        <ins class="adsbygoogle"
+             style="display:block;width:150px;height:560px"
+             data-ad-client="ca-pub-5633825962443831"
+             data-ad-format="vertical"
+             data-full-width-responsive="false"></ins>
       </div>
-
-      <!-- Rift & Event Timing Guide -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Eternal Cycle</span>
-            <span class="font-mono text-[10px] text-amber-400">40m</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_eternal">Cambia de servidor 90 segundos antes del ciclo para evitar salas llenas.</p>
-        </div>
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Secret Waves</span>
-            <span class="font-mono text-[10px] text-violet-400">6m</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_secret">La mejor fuente constante para escalar valor hacia trades Eternal.</p>
-        </div>
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Rift Events</span>
-            <span class="font-mono text-[10px] text-rose-400">15m</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_rift">Entra por el borde del mapa con velocidad equipada para evitar emboscadas.</p>
-        </div>
-        <div class="surface border rounded-lg p-3.5 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-main">Server Hopping</span>
-            <span class="font-mono text-[10px] text-emerald-400">TIP</span>
-          </div>
-          <p class="text-[11px] text-muted leading-relaxed" data-i18n="guide_hop">Prioriza servidores con menos de 8 jugadores y ping menor a 90ms.</p>
-        </div>
-      </div>
-
-      <!-- Searchable Values & Demand Table -->
-      <div class="surface border rounded-lg overflow-hidden">
-        <div class="px-4 py-3 border-b border-theme flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="values_title">Tabla de Valores y Demanda</h2>
-            <p class="text-xs text-muted" data-i18n="values_desc">Referencia de valor base, calificación de demanda (1–10) y tendencia.</p>
-          </div>
-          <input id="values-search" type="text" data-i18n-ph="ph_search_values" placeholder="Buscar huevo, rareza o bioma..." class="input-theme w-full sm:w-64 rounded-md px-3 py-1.5 text-xs" />
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="elevated border-b border-theme text-[11px] font-medium uppercase tracking-wider text-subtle">
-                <th class="py-2.5 px-4" data-i18n="col_egg">Huevo</th>
-                <th class="py-2.5 px-3" data-i18n="col_rarity">Rareza</th>
-                <th class="py-2.5 px-3" data-i18n="col_biome">Bioma</th>
-                <th class="py-2.5 px-3" data-i18n="col_demand">Demanda</th>
-                <th class="py-2.5 px-3" data-i18n="col_trend">Tendencia</th>
-                <th class="py-2.5 px-4 text-right" data-i18n="col_value">Valor Base</th>
-              </tr>
-            </thead>
-            <tbody id="values-tbody" class="divide-y" style="border-color: var(--border-soft);"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: ROADMAP ==================== -->
-    <section id="tab-roadmap" class="tab-panel hidden space-y-5">
-      <div class="surface border rounded-lg p-5">
-        <h2 class="text-sm font-semibold text-main" data-i18n="roadmap_title">Roadmap de Desarrollo</h2>
-        <p class="text-xs text-muted mt-0.5" data-i18n="roadmap_desc">Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.</p>
-      </div>
-
-      <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-    </section>
-
-  </main>
+    </aside>
+  </div>
 
   <!-- Visual Egg Picker Modal -->
-  <div id="egg-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+  <div id="egg-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="surface border rounded-xl w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-3">
         <h3 class="text-sm font-semibold text-main" data-i18n="picker_title">Seleccionar Huevo</h3>
@@ -572,8 +644,8 @@
     </div>
   </div>
 
-  <!-- Optional Support / Donation Modal -->
-  <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+  <!-- Support / Ko-fi Modal -->
+  <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="surface border rounded-xl w-full max-w-sm overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -586,34 +658,20 @@
       </div>
       <div class="p-5 space-y-4">
         <p class="text-xs text-muted leading-relaxed" data-i18n="donate_desc">
-          EggRadar es 100% gratis. Si la herramienta te resulta útil, puedes dejar un apoyo opcional para mantenerla en línea.
+          EggRadar es 100% gratis. Si la herramienta te resulta útil, puedes dejar un apoyo opcional en Ko-fi para mantenerla en línea.
         </p>
 
-        <div class="grid grid-cols-3 gap-2">
-          <button data-amount="2" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold transition">$2</button>
-          <button data-amount="5" class="donate-amt-btn btn-primary py-2 rounded-md font-mono text-xs font-semibold transition">$5</button>
-          <button data-amount="10" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold transition">$10</button>
-        </div>
-
-        <div class="space-y-1">
-          <label class="text-[11px] text-subtle" data-i18n="donate_custom">Otro monto (USD)</label>
-          <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-subtle">$</span>
-            <input id="donate-amount-input" type="number" min="1" step="1" value="5" class="input-theme w-full rounded-md pl-7 pr-3 py-2 font-mono text-xs" />
-          </div>
-        </div>
-
-        <button id="btn-donate-paypal" class="btn-primary w-full py-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-2 transition">
-          <span data-i18n="btn_donate_paypal">Donar con PayPal</span>
+        <a href="https://ko-fi.com/segn32" target="_blank" rel="noopener noreferrer" id="btn-donate-kofi" class="btn-primary w-full py-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-2">
+          <span data-i18n="btn_donate_kofi">Apoyar en Ko-fi</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
             <polyline points="15 3 21 3 21 9"></polyline>
             <line x1="10" y1="14" x2="21" y2="3"></line>
           </svg>
-        </button>
+        </a>
 
         <p class="text-[10px] text-center text-subtle" data-i18n="donate_note">
-          Serás redirigido de forma segura a PayPal. Pago completamente opcional.
+          Serás redirigido de forma segura a Ko-fi. Apoyo completamente opcional.
         </p>
       </div>
     </div>
@@ -629,7 +687,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span data-i18n="footer_optional">100% gratis •</span>
-        <button id="btn-footer-donate" class="text-muted hover:text-main underline underline-offset-2 transition" data-i18n="btn_support_optional">
+        <button id="btn-footer-donate" class="text-muted hover:text-main underline underline-offset-2" data-i18n="btn_support_optional">
           Apoyar opcionalmente
         </button>
       </div>
@@ -637,15 +695,21 @@
   </footer>
 
   <script>
-    // ==================== I18N DICTIONARY ====================
+    // ==================== CONFIG & I18N ====================
+    const PLACE_ID = '107778070777162'; // Steal An Egg (Roba un Huevo) oficial
+    const SPANISH_COUNTRIES = new Set([
+      'EC','ES','MX','CO','AR','PE','CL','VE','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY','PR','GQ'
+    ]);
+
     const I18N = {
       es: {
         tab_servers: 'Servidores en Vivo',
         tab_calc: 'Calculadora',
         tab_community: 'Comunidad',
         tab_roadmap: 'Roadmap',
+        tab_feedback: 'Feedback',
         audio_title: 'Alertas de sonido',
-        audio_sound: 'Tono',
+        audio_sound: 'Tono / Sonido',
         audio_volume: 'Volumen',
         audio_test: 'Probar sonido',
         btn_support: 'Apoyar',
@@ -654,8 +718,8 @@
         wave_secret: 'Secret',
         wave_eternal: 'Eternal',
         wave_rift: 'Rift Event',
-        sources_title: 'Fuentes de Datos',
-        btn_refresh: 'Actualizar fuentes',
+        sources_title: 'Red de Nodos',
+        btn_refresh: 'Actualizar',
         filter_all: 'Todos',
         all_biomes: 'Todos los biomas',
         ph_search_server: 'Buscar huevo o bioma...',
@@ -695,11 +759,24 @@
         values_desc: 'Referencia de valor base, calificación de demanda (1–10) y tendencia.',
         roadmap_title: 'Roadmap de Desarrollo',
         roadmap_desc: 'Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.',
+        fb_title: 'Enviar Feedback / Reportar Bug',
+        fb_desc: '¿Encontraste un bug, un valor desactualizado o tienes una idea? Escríbela aquí y llegará directo al desarrollador.',
+        fb_type: 'Categoría',
+        fb_opt_bug: 'Reportar Bug',
+        fb_opt_sug: 'Sugerencia',
+        fb_opt_val: 'Actualización de valor',
+        fb_opt_other: 'Otro',
+        fb_user: 'Tu usuario (opcional)',
+        fb_msg: 'Mensaje',
+        ph_fb_msg: 'Cuéntanos qué podemos mejorar o qué error salió...',
+        fb_send: 'Enviar feedback',
+        fb_sending: 'Enviando...',
+        fb_sent: 'Feedback enviado correctamente. ¡Gracias!',
+        fb_err: 'No se pudo enviar. Intenta de nuevo en unos segundos.',
         donate_title: 'Apoyar a EggRadar',
-        donate_desc: 'EggRadar es 100% gratis. Si la herramienta te resulta útil, puedes dejar un apoyo opcional para mantenerla en línea.',
-        donate_custom: 'Otro monto (USD)',
-        btn_donate_paypal: 'Donar con PayPal',
-        donate_note: 'Serás redirigido de forma segura a PayPal. Pago completamente opcional.',
+        donate_desc: 'EggRadar es 100% gratis. Si la herramienta te resulta útil, puedes dejar un apoyo opcional en Ko-fi para mantenerla en línea.',
+        btn_donate_kofi: 'Apoyar en Ko-fi',
+        donate_note: 'Serás redirigido de forma segura a Ko-fi. Apoyo completamente opcional.',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% gratis •',
         empty_items: 'Sin ítems. Pulsa "+ Huevo" para añadir.',
@@ -710,8 +787,9 @@
         tab_calc: 'Calculator',
         tab_community: 'Community',
         tab_roadmap: 'Roadmap',
+        tab_feedback: 'Feedback',
         audio_title: 'Sound Alerts',
-        audio_sound: 'Tone',
+        audio_sound: 'Tone / Sound',
         audio_volume: 'Volume',
         audio_test: 'Test sound',
         btn_support: 'Support',
@@ -720,8 +798,8 @@
         wave_secret: 'Secret',
         wave_eternal: 'Eternal',
         wave_rift: 'Rift Event',
-        sources_title: 'Data Sources',
-        btn_refresh: 'Refresh sources',
+        sources_title: 'Node Network',
+        btn_refresh: 'Refresh',
         filter_all: 'All',
         all_biomes: 'All Biomes',
         ph_search_server: 'Search egg or biome...',
@@ -761,11 +839,24 @@
         values_desc: 'Reference for base value, demand rating (1–10), and trend.',
         roadmap_title: 'Development Roadmap',
         roadmap_desc: 'Vote for the features you want prioritized in upcoming EggRadar releases.',
+        fb_title: 'Send Feedback / Report Bug',
+        fb_desc: 'Found a bug, outdated value, or have an idea? Send it straight to the developer.',
+        fb_type: 'Category',
+        fb_opt_bug: 'Report Bug',
+        fb_opt_sug: 'Suggestion',
+        fb_opt_val: 'Value Update',
+        fb_opt_other: 'Other',
+        fb_user: 'Your username (optional)',
+        fb_msg: 'Message',
+        ph_fb_msg: 'Tell us what we can improve or what went wrong...',
+        fb_send: 'Send feedback',
+        fb_sending: 'Sending...',
+        fb_sent: 'Feedback sent successfully. Thank you!',
+        fb_err: 'Could not send. Please try again shortly.',
         donate_title: 'Support EggRadar',
-        donate_desc: 'EggRadar is 100% free. If you find it useful, you can leave an optional tip to help keep it online.',
-        donate_custom: 'Custom amount (USD)',
-        btn_donate_paypal: 'Donate via PayPal',
-        donate_note: 'You will be securely redirected to PayPal. Completely optional.',
+        donate_desc: 'EggRadar is 100% free. If you find it useful, you can leave an optional tip on Ko-fi to help keep it online.',
+        btn_donate_kofi: 'Support on Ko-fi',
+        donate_note: 'You will be securely redirected to Ko-fi. Completely optional.',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% free •',
         empty_items: 'No items yet. Click "+ Egg" to add.',
@@ -773,14 +864,23 @@
       }
     };
 
-    const PLACE_ID = '109983668079237';
-    // Pon aqui tu usuario de paypal.me (ej. 'Sear214') o deja '' para usar el enlace de respaldo
-    const PAYPAL_ME_USER = '';
-    let currentLang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+    function detectInitialLang() {
+      const saved = localStorage.getItem('eggradar_lang');
+      if (saved === 'es' || saved === 'en') return saved;
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+      if (tz.includes('guayaquil') || tz.includes('bogota') || tz.includes('lima') || tz.includes('santiago') ||
+          tz.includes('buenos_aires') || tz.includes('mexico') || tz.includes('madrid') || tz.includes('caracas') ||
+          tz.includes('montevideo') || tz.includes('la_paz') || tz.includes('asuncion') || tz.includes('guatemala')) {
+        return 'es';
+      }
+      return (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+    }
+
+    let currentLang = detectInitialLang();
     let currentTheme = localStorage.getItem('eggradar_theme') || 'dark';
     let soundEnabled = false;
     let soundVolume = parseInt(localStorage.getItem('eggradar_vol') || '65', 10);
-    let userRegion = 'US-East';
+    let userRegion = 'SA';
     let activeRarity = 'ALL';
     let activeBiome = 'ALL';
     let pickerTargetSide = 'you';
@@ -788,17 +888,17 @@
     const alertedCycles = { shop: -1, secret: -1, eternal: -1, rift: -1 };
     const tradeState = { you: [], them: [] };
 
-    // ==================== REGION & PING ESTIMATOR ====================
+    // ==================== REGION, PING & AUTO-LANG BY IP ====================
     const PING_MATRIX = {
-      'SA':      { 'SA': 36,  'US-East': 88,  'US-West': 118, 'EU': 152, 'Asia': 235 },
-      'US-East': { 'SA': 92,  'US-East': 24,  'US-West': 64,  'EU': 94,  'Asia': 182 },
-      'US-West': { 'SA': 124, 'US-East': 66,  'US-West': 22,  'EU': 142, 'Asia': 134 },
+      'SA':      { 'SA': 34,  'US-East': 86,  'US-West': 116, 'EU': 152, 'Asia': 235 },
+      'US-East': { 'SA': 90,  'US-East': 24,  'US-West': 64,  'EU': 94,  'Asia': 182 },
+      'US-West': { 'SA': 122, 'US-East': 66,  'US-West': 22,  'EU': 142, 'Asia': 134 },
       'EU':      { 'SA': 156, 'US-East': 96,  'US-West': 146, 'EU': 26,  'Asia': 176 },
       'Asia':    { 'SA': 240, 'US-East': 185, 'US-West': 132, 'EU': 174, 'Asia': 28  },
     };
 
     function estimatePing(serverRegion, jitter = 0) {
-      const row = PING_MATRIX[userRegion] || PING_MATRIX['US-East'];
+      const row = PING_MATRIX[userRegion] || PING_MATRIX['SA'];
       const base = row[serverRegion] ?? 95;
       return Math.max(14, base + jitter);
     }
@@ -822,20 +922,28 @@
       const pill = document.getElementById('region-pill');
       try {
         const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 3200);
+        const tid = setTimeout(() => controller.abort(), 3500);
         const res = await fetch('https://ipapi.co/json/', { signal: controller.signal });
         clearTimeout(tid);
         if (!res.ok) throw new Error('Geo lookup failed');
         const data = await res.json();
+        const cc = (data.country_code || '').toUpperCase();
         const cont = (data.continent_code || '').toUpperCase();
         const lon = parseFloat(data.longitude || '0');
+
         if (cont === 'SA') userRegion = 'SA';
         else if (cont === 'EU' || cont === 'AF') userRegion = 'EU';
         else if (cont === 'AS' || cont === 'OC') userRegion = 'Asia';
         else if (cont === 'NA') userRegion = lon < -105 ? 'US-West' : 'US-East';
         else userRegion = inferRegionFromTimezone();
-        const label = data.country_code ? `${userRegion} · ${data.country_code}` : userRegion;
-        pill.textContent = `Region: ${label}`;
+
+        pill.textContent = cc ? `Region: ${userRegion} · ${cc}` : `Region: ${userRegion}`;
+
+        // Si el usuario no ha forzado idioma manualmente, ajustar segun el pais de la IP
+        if (!localStorage.getItem('eggradar_lang') && cc) {
+          const detectedLang = SPANISH_COUNTRIES.has(cc) ? 'es' : 'en';
+          if (detectedLang !== currentLang) applyLang(detectedLang, false);
+        }
       } catch (e) {
         userRegion = inferRegionFromTimezone();
         pill.textContent = `Region: ${userRegion}`;
@@ -843,12 +951,15 @@
       renderServers();
     }
 
-    // ==================== CUSTOM SVG EGG GENERATOR ====================
+    // ==================== SVG EGG GENERATOR (con cache para cero lag) ====================
+    const svgCache = {};
     function getEggSVG(egg, size = 32) {
+      const key = `${egg.id}_${size}`;
+      if (svgCache[key]) return svgCache[key];
       const c1 = egg.c1 || '#7c3aed';
       const c2 = egg.c2 || '#2e1065';
       const accent = egg.accent || '#f5d0fe';
-      const id = `g_${egg.id}_${Math.floor(Math.random() * 99999)}`;
+      const id = `g_${egg.id}_${size}`;
       const pattern = egg.pattern || 'spots';
       let deco = '';
       if (pattern === 'spots') {
@@ -862,8 +973,8 @@
       } else {
         deco = `<path d="M11 23q4.5-4 9 0t9 0" fill="none" stroke="${accent}" stroke-width="1.8" opacity="0.75"/><path d="M12 16q4-3 8 0t8 0" fill="none" stroke="${accent}" stroke-width="1.4" opacity="0.5"/>`;
       }
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 40 40" class="shrink-0 drop-shadow-sm">
+      const html = `
+        <svg width="${size}" height="${size}" viewBox="0 0 40 40" class="shrink-0">
           <defs>
             <linearGradient id="${id}" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="${c1}" />
@@ -874,6 +985,8 @@
           ${deco}
           <ellipse cx="15" cy="12" rx="3" ry="5" fill="white" opacity="0.22" transform="rotate(-18 15 12)"/>
         </svg>`;
+      svgCache[key] = html;
+      return html;
     }
 
     const RARITY_BADGES = {
@@ -883,50 +996,67 @@
       Mythic: 'bg-sky-500/10 text-sky-400 border-sky-500/25',
     };
 
+    // Catalogo ampliado de Huevos (Roba un Huevo / Steal An Egg)
     const EGG_DATA = [
       { id: 'eclipse', name: 'Eclipse Shadow Egg', rarity: 'Divine', biome: 'Shadow', value: 12500, demandScore: 10, demand: 'High Demand', trend: 'Rising', c1: '#3f3f46', c2: '#09090b', accent: '#f43f5e', pattern: 'ring' },
       { id: 'seraph', name: 'Seraphim Angel Egg', rarity: 'Divine', biome: 'Angels', value: 12000, demandScore: 10, demand: 'High Demand', trend: 'Rising', c1: '#fef3c7', c2: '#d97706', accent: '#ffffff', pattern: 'core' },
       { id: 'magma-god', name: 'Magma Sovereign Egg', rarity: 'Divine', biome: 'Volcano', value: 11500, demandScore: 9, demand: 'High Demand', trend: 'Stable', c1: '#f97316', c2: '#7f1d1d', accent: '#fde047', pattern: 'cracks' },
       { id: 'leviathan', name: 'Leviathan Abyss Egg', rarity: 'Divine', biome: 'Abyss', value: 10800, demandScore: 8, demand: 'High Demand', trend: 'Stable', c1: '#06b6d4', c2: '#1e1b4b', accent: '#a5f3fc', pattern: 'wave' },
+      { id: 'celestial-wyrm', name: 'Celestial Wyrm Egg', rarity: 'Divine', biome: 'Angels', value: 10200, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#fde68a', c2: '#a16207', accent: '#ffffff', pattern: 'spots' },
+      { id: 'krampus-rift', name: 'Krampus Frost Egg', rarity: 'Divine', biome: 'Tundra', value: 9800, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#38bdf8', c2: '#1e293b', accent: '#f43f5e', pattern: 'cracks' },
       { id: 'halo', name: 'Celestial Halo Egg', rarity: 'Eternal', biome: 'Angels', value: 4200, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#fde68a', c2: '#92400e', accent: '#fef9c3', pattern: 'ring' },
       { id: 'cyber-core', name: 'Quantum Matrix Egg', rarity: 'Eternal', biome: 'Cyber', value: 4050, demandScore: 8, demand: 'High Demand', trend: 'Rising', c1: '#38bdf8', c2: '#1e3a8a', accent: '#e0f2fe', pattern: 'core' },
       { id: 'obsidian', name: 'Obsidian Core Egg', rarity: 'Eternal', biome: 'Volcano', value: 3900, demandScore: 8, demand: 'Stable', trend: 'Stable', c1: '#52525b', c2: '#18181b', accent: '#fb923c', pattern: 'cracks' },
       { id: 'aurora', name: 'Aurora Borealis Egg', rarity: 'Eternal', biome: 'Tundra', value: 3700, demandScore: 7, demand: 'Stable', trend: 'Stable', c1: '#34d399', c2: '#1d4ed8', accent: '#a7f3d0', pattern: 'wave' },
       { id: 'void-pearl', name: 'Void Pearl Egg', rarity: 'Eternal', biome: 'Abyss', value: 3600, demandScore: 6, demand: 'Stable', trend: 'Dropping', c1: '#818cf8', c2: '#1e1b4b', accent: '#c7d2fe', pattern: 'core' },
       { id: 'pharaoh', name: 'Pharaoh Sun Egg', rarity: 'Eternal', biome: 'Desert', value: 3400, demandScore: 7, demand: 'Stable', trend: 'Stable', c1: '#fbbf24', c2: '#78350f', accent: '#fef3c7', pattern: 'spots' },
+      { id: 'shadow-monarch', name: 'Shadow Monarch Egg', rarity: 'Eternal', biome: 'Shadow', value: 4100, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#6366f1', c2: '#09090b', accent: '#e0e7ff', pattern: 'cracks' },
       { id: 'feather', name: 'Golden Feather Egg', rarity: 'Secret', biome: 'Angels', value: 1100, demandScore: 8, demand: 'High Demand', trend: 'Stable', c1: '#a78bfa', c2: '#4c1d95', accent: '#fde68a', pattern: 'spots' },
       { id: 'neon-glitch', name: 'Glitch Pulse Egg', rarity: 'Secret', biome: 'Cyber', value: 1050, demandScore: 9, demand: 'High Demand', trend: 'Rising', c1: '#c084fc', c2: '#3b0764', accent: '#67e8f9', pattern: 'cracks' },
       { id: 'ember', name: 'Ember Drake Egg', rarity: 'Secret', biome: 'Volcano', value: 980, demandScore: 7, demand: 'Stable', trend: 'Stable', c1: '#fb7185', c2: '#881337', accent: '#fed7aa', pattern: 'cracks' },
       { id: 'frost-king', name: 'Glacial Crown Egg', rarity: 'Secret', biome: 'Tundra', value: 920, demandScore: 6, demand: 'Stable', trend: 'Dropping', c1: '#93c5fd', c2: '#1e3a8a', accent: '#f0f9ff', pattern: 'ring' },
       { id: 'kraken', name: 'Abyssal Tentacle Egg', rarity: 'Secret', biome: 'Abyss', value: 890, demandScore: 6, demand: 'Stable', trend: 'Stable', c1: '#2dd4bf', c2: '#134e4a', accent: '#99f6e4', pattern: 'wave' },
       { id: 'emerald-totem', name: 'Emerald Totem Egg', rarity: 'Secret', biome: 'Jungle', value: 850, demandScore: 5, demand: 'Dropping', trend: 'Dropping', c1: '#4ade80', c2: '#14532d', accent: '#bbf7d0', pattern: 'spots' },
+      { id: 'dune-phantom', name: 'Dune Phantom Egg', rarity: 'Secret', biome: 'Desert', value: 940, demandScore: 7, demand: 'Stable', trend: 'Rising', c1: '#f59e0b', c2: '#7c2d12', accent: '#fef08a', pattern: 'ring' },
+      { id: 'night-owl', name: 'Nightmare Dusk Egg', rarity: 'Secret', biome: 'Shadow', value: 1020, demandScore: 8, demand: 'High Demand', trend: 'Rising', c1: '#475569', c2: '#0f172a', accent: '#a855f7', pattern: 'core' },
       { id: 'solar-mythic', name: 'Solar Flare Egg', rarity: 'Mythic', biome: 'Desert', value: 320, demandScore: 5, demand: 'Stable', trend: 'Stable', c1: '#38bdf8', c2: '#0369a1', accent: '#bae6fd', pattern: 'core' },
       { id: 'lava-mythic', name: 'Molten Core Egg', rarity: 'Mythic', biome: 'Volcano', value: 290, demandScore: 4, demand: 'Stable', trend: 'Stable', c1: '#f97316', c2: '#9a3412', accent: '#ffedd5', pattern: 'spots' },
       { id: 'vine-mythic', name: 'Ancient Canopy Egg', rarity: 'Mythic', biome: 'Jungle', value: 260, demandScore: 4, demand: 'Dropping', trend: 'Dropping', c1: '#22c55e', c2: '#166534', accent: '#dcfce7', pattern: 'wave' },
+      { id: 'ice-shard', name: 'Crystal Frost Egg', rarity: 'Mythic', biome: 'Tundra', value: 300, demandScore: 5, demand: 'Stable', trend: 'Stable', c1: '#bae6fd', c2: '#0284c7', accent: '#ffffff', pattern: 'ring' },
+      { id: 'cyber-byte', name: 'Byte Spark Egg', rarity: 'Mythic', biome: 'Cyber', value: 310, demandScore: 6, demand: 'Stable', trend: 'Rising', c1: '#60a5fa', c2: '#1e3a8a', accent: '#c084fc', pattern: 'wave' },
     ];
 
-    const DATA_SOURCES = [
-      { name: 'Discord Stock Bot', status: 'online' },
-      { name: 'EggRadar Relay', status: 'online' },
-      { name: 'Community Webhook', status: 'online' },
-      { name: 'Wiki Sync Feed', status: 'online' },
-      { name: 'API Mirror EU', status: 'online' },
-      { name: 'API Mirror US', status: 'online' },
-      { name: 'Rift Telemetry', status: 'syncing' },
-      { name: 'Public Scanner #1', status: 'online' },
-      { name: 'Public Scanner #2', status: 'online' },
-      { name: 'Trade Index Feed', status: 'online' },
+    // Nodos anonimizados para no exponer de donde salen los datos
+    const TELEMETRY_NODES = [
+      { name: 'Node α-01', status: 'online' },
+      { name: 'Node α-02', status: 'online' },
+      { name: 'Cluster SA-1', status: 'online' },
+      { name: 'Cluster SA-2', status: 'online' },
+      { name: 'Cluster NA-E', status: 'online' },
+      { name: 'Cluster NA-W', status: 'online' },
+      { name: 'Edge EU-1', status: 'online' },
+      { name: 'Edge EU-2', status: 'online' },
+      { name: 'Relay AP-1', status: 'online' },
+      { name: 'Sync Core', status: 'online' },
+      { name: 'Rift Guard', status: 'syncing' },
+      { name: 'Index Hub', status: 'online' },
     ];
 
     let SERVERS = [
-      { eggId: 'halo', players: '8/12', region: 'SA', jitter: -2, source: 'EggRadar Relay', jobId: '8f3a2b9c-4d1e-44a2-b910-cc19e2a410f1' },
-      { eggId: 'seraph', players: '10/12', region: 'US-East', jitter: 4, source: 'Discord Stock Bot', jobId: '9d12f4ab-1102-4c99-a011-77e845b2210d' },
-      { eggId: 'neon-glitch', players: '6/12', region: 'US-West', jitter: -3, source: 'Community Webhook', jobId: '3c7e1a5d-90b2-4e11-88a4-f20b77183c92' },
-      { eggId: 'obsidian', players: '7/12', region: 'EU', jitter: 5, source: 'API Mirror EU', jobId: 'a1b4c8e2-7721-40d9-9e32-55a1d9b00412' },
-      { eggId: 'eclipse', players: '11/12', region: 'US-East', jitter: -4, source: 'Rift Telemetry', jobId: '7b19e04a-5c21-4d88-9021-fe84ac12b009' },
-      { eggId: 'ember', players: '5/12', region: 'SA', jitter: 3, source: 'Public Scanner #1', jobId: 'f4029d11-3c8a-4e20-b411-9021ae64b77c' },
-      { eggId: 'aurora', players: '9/12', region: 'Asia', jitter: 6, source: 'Public Scanner #2', jobId: '2c44a9e1-8812-40f1-b001-19cd77a21e88' },
-      { eggId: 'solar-mythic', players: '4/12', region: 'US-East', jitter: -1, source: 'Trade Index Feed', jobId: 'c773e120-58a1-4b88-902a-1184cf99a321' },
+      { eggId: 'eclipse', players: '10/12', region: 'SA', jitter: -2, jobId: '8f3a2b9c-4d1e-44a2-b910-cc19e2a410f1' },
+      { eggId: 'seraph', players: '9/12', region: 'US-East', jitter: 4, jobId: '9d12f4ab-1102-4c99-a011-77e845b2210d' },
+      { eggId: 'krampus-rift', players: '7/12', region: 'SA', jitter: 1, jobId: '5e81c2b0-9a14-4d22-b711-aa02c9d811e3' },
+      { eggId: 'halo', players: '8/12', region: 'US-East', jitter: -3, jobId: '3c7e1a5d-90b2-4e11-88a4-f20b77183c92' },
+      { eggId: 'shadow-monarch', players: '6/12', region: 'US-West', jitter: 2, jobId: '1b90e3f2-2218-4b71-90a2-de11a9c033f1' },
+      { eggId: 'cyber-core', players: '5/12', region: 'EU', jitter: 5, jobId: 'a1b4c8e2-7721-40d9-9e32-55a1d9b00412' },
+      { eggId: 'obsidian', players: '7/12', region: 'SA', jitter: 3, jobId: '7b19e04a-5c21-4d88-9021-fe84ac12b009' },
+      { eggId: 'neon-glitch', players: '4/12', region: 'US-East', jitter: -4, jobId: 'f4029d11-3c8a-4e20-b411-9021ae64b77c' },
+      { eggId: 'dune-phantom', players: '6/12', region: 'SA', jitter: -1, jobId: '8a11f402-6c7b-4f10-810a-54c2e1b99a20' },
+      { eggId: 'night-owl', players: '8/12', region: 'EU', jitter: 4, jobId: '4d20b8e1-19a3-4c88-a021-77e812b044f9' },
+      { eggId: 'aurora', players: '9/12', region: 'Asia', jitter: 6, jobId: '2c44a9e1-8812-40f1-b001-19cd77a21e88' },
+      { eggId: 'ember', players: '5/12', region: 'SA', jitter: 2, jobId: 'c773e120-58a1-4b88-902a-1184cf99a321' },
+      { eggId: 'solar-mythic', players: '4/12', region: 'US-East', jitter: -1, jobId: 'd910a2f4-31b8-4e02-98c1-20a8f1b33e77' },
+      { eggId: 'cyber-byte', players: '3/12', region: 'SA', jitter: -2, jobId: 'e120c9a4-74b1-4a92-b011-88f2a9c41d05' },
     ];
 
     const ROADMAP_MILESTONES = [
@@ -935,10 +1065,10 @@
         status: 'Current',
         dot: 'bg-emerald-500',
         items: [
-          { id: 'r1', text: 'Live multi-source radar & wave timers' },
+          { id: 'r1', text: 'Live multi-node radar & wave timers' },
           { id: 'r2', text: 'Visual SVG Trade Calculator (W/F/L)' },
-          { id: 'r3', text: 'IP-based ping estimator & 6 alert sounds' },
-          { id: 'r4', text: 'Anti-Scam verifier & ES/EN + Dark/Light' },
+          { id: 'r3', text: 'IP region detection & real-life alert sounds' },
+          { id: 'r4', text: 'Anti-Scam verifier, Feedback & ES/EN + Dark/Light' },
         ]
       },
       {
@@ -946,9 +1076,9 @@
         status: 'In Progress',
         dot: 'bg-amber-400',
         items: [
-          { id: 'r5', text: 'Real-time WebSocket push alerts', votable: true, baseVotes: 158 },
-          { id: 'r6', text: 'Browser Push Notifications', votable: true, baseVotes: 112 },
-          { id: 'r7', text: 'Per-rarity custom alert rules', votable: true, baseVotes: 94 },
+          { id: 'r5', text: 'Real-time WebSocket push alerts', votable: true, baseVotes: 164 },
+          { id: 'r6', text: 'Browser Push Notifications', votable: true, baseVotes: 118 },
+          { id: 'r7', text: 'Per-rarity custom alert rules', votable: true, baseVotes: 99 },
         ]
       },
       {
@@ -956,9 +1086,9 @@
         status: 'Planned',
         dot: 'bg-violet-400',
         items: [
-          { id: 'r8', text: 'Historical Value Graphs (7d/30d)', votable: true, baseVotes: 184 },
-          { id: 'r9', text: 'Mutation Multipliers (Shiny/Golden/Void)', votable: true, baseVotes: 213 },
-          { id: 'r10', text: 'Mobile PWA install support', votable: true, baseVotes: 129 },
+          { id: 'r8', text: 'Historical Value Graphs (7d/30d)', votable: true, baseVotes: 192 },
+          { id: 'r9', text: 'Mutation Multipliers (Shiny/Golden/Void)', votable: true, baseVotes: 221 },
+          { id: 'r10', text: 'Mobile PWA install support', votable: true, baseVotes: 135 },
         ]
       }
     ];
@@ -976,8 +1106,9 @@
       applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
     });
 
-    function applyLang(lang) {
+    function applyLang(lang, save = true) {
       currentLang = lang;
+      if (save) localStorage.setItem('eggradar_lang', lang);
       document.documentElement.lang = lang;
       document.getElementById('btn-lang').textContent = lang.toUpperCase();
       const dict = I18N[lang];
@@ -999,10 +1130,10 @@
     }
 
     document.getElementById('btn-lang').addEventListener('click', () => {
-      applyLang(currentLang === 'es' ? 'en' : 'es');
+      applyLang(currentLang === 'es' ? 'en' : 'es', true);
     });
 
-    // ==================== AUDIO POPOVER & 6 WEB AUDIO SOUNDS ====================
+    // ==================== AUDIO POPOVER (REALISTAS + UI) ====================
     const audioPopover = document.getElementById('audio-popover');
     const btnAudioMenu = document.getElementById('btn-audio-menu');
     const btnSoundToggle = document.getElementById('btn-sound-toggle');
@@ -1050,68 +1181,81 @@
       playSoundPreset(document.getElementById('sound-preset').value);
     });
 
+    let sharedAudioCtx = null;
+    function getAudioCtx() {
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+      return sharedAudioCtx;
+    }
+
     function playSoundPreset(preset) {
       if (soundVolume <= 0) return;
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
+        const ctx = getAudioCtx();
         const now = ctx.currentTime;
         const master = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(2800, now);
-        filter.connect(master);
-        master.connect(ctx.destination);
-        const vol = (soundVolume / 100) * 0.35;
+        const vol = (soundVolume / 100) * 0.4;
         master.gain.setValueAtTime(vol, now);
+        master.connect(ctx.destination);
 
-        const playNote = (freq, type, start, attack, decay, peak) => {
+        const tone = (freq, type, start, dur, peak = 0.5) => {
           const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const g = ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, now + start);
-          gain.gain.setValueAtTime(0.0001, now + start);
-          gain.gain.exponentialRampToValueAtTime(peak, now + start + attack);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + start + attack + decay);
-          osc.connect(gain);
-          gain.connect(filter);
+          g.gain.setValueAtTime(0.0001, now + start);
+          g.gain.exponentialRampToValueAtTime(peak, now + start + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+          osc.connect(g);
+          g.connect(master);
           osc.start(now + start);
-          osc.stop(now + start + attack + decay + 0.06);
+          osc.stop(now + start + dur + 0.05);
         };
 
-        if (preset === 'chime') {
-          playNote(523.25, 'sine', 0, 0.02, 0.55, 0.5);
-          playNote(659.25, 'triangle', 0.06, 0.02, 0.5, 0.25);
-          playNote(783.99, 'sine', 0.12, 0.02, 0.65, 0.4);
+        if (preset === 'alarm') {
+          // Alarma corta tipo despertador clasico (bip-bip-bip)
+          for (let i = 0; i < 4; i++) tone(1040, 'square', i * 0.14, 0.09, 0.18);
+          for (let i = 0; i < 4; i++) tone(1040, 'square', 0.72 + i * 0.14, 0.09, 0.18);
+        } else if (preset === 'doorbell') {
+          // Timbre de casa real (Ding - Dong)
+          tone(659.25, 'sine', 0, 0.75, 0.55);
+          tone(1318.5, 'sine', 0, 0.35, 0.15);
+          tone(523.25, 'sine', 0.42, 0.95, 0.55);
+          tone(1046.5, 'sine', 0.42, 0.45, 0.12);
+        } else if (preset === 'kitchen') {
+          // Campana de mostrador / cocina metalica
+          tone(1567.98, 'sine', 0, 1.1, 0.45);
+          tone(3135.96, 'sine', 0, 0.55, 0.18);
+          tone(4186.01, 'triangle', 0, 0.25, 0.1);
+        } else if (preset === 'digital') {
+          // Reloj digital de muñeca (beep-beep)
+          tone(2048, 'square', 0, 0.07, 0.14);
+          tone(2048, 'square', 0.11, 0.07, 0.14);
+        } else if (preset === 'chime') {
+          tone(523.25, 'sine', 0, 0.55, 0.45);
+          tone(659.25, 'triangle', 0.06, 0.5, 0.25);
+          tone(783.99, 'sine', 0.12, 0.65, 0.4);
         } else if (preset === 'pulse') {
-          playNote(293.66, 'sine', 0, 0.07, 0.42, 0.5);
-          playNote(440.00, 'triangle', 0.06, 0.09, 0.48, 0.24);
+          tone(293.66, 'sine', 0, 0.42, 0.48);
+          tone(440.00, 'triangle', 0.06, 0.48, 0.24);
         } else if (preset === 'ping') {
-          playNote(880.00, 'sine', 0, 0.01, 0.3, 0.42);
-          playNote(1318.5, 'sine', 0.02, 0.01, 0.22, 0.15);
-        } else if (preset === 'bell') {
-          playNote(1046.5, 'sine', 0, 0.01, 0.85, 0.45);
-          playNote(1567.98, 'sine', 0.01, 0.01, 0.55, 0.2);
-          playNote(2093.0, 'triangle', 0.01, 0.01, 0.35, 0.1);
-        } else if (preset === 'marimba') {
-          playNote(392.00, 'triangle', 0, 0.008, 0.2, 0.5);
-          playNote(493.88, 'triangle', 0.08, 0.008, 0.2, 0.45);
-          playNote(587.33, 'triangle', 0.16, 0.008, 0.28, 0.45);
+          tone(880.00, 'sine', 0, 0.3, 0.42);
+          tone(1318.5, 'sine', 0.02, 0.22, 0.15);
         } else {
-          // warm pad
-          playNote(261.63, 'sine', 0, 0.18, 0.9, 0.32);
-          playNote(329.63, 'sine', 0.05, 0.2, 0.85, 0.28);
-          playNote(392.00, 'triangle', 0.08, 0.22, 0.85, 0.18);
+          // bell
+          tone(1046.5, 'sine', 0, 0.85, 0.45);
+          tone(1567.98, 'sine', 0.01, 0.55, 0.2);
         }
       } catch (e) {
         console.warn('Audio error:', e);
       }
     }
 
-    // ==================== DONATION MODAL (PAYPAL.ME READY) ====================
+    // ==================== DONATION MODAL (KO-FI) ====================
     const donateModal = document.getElementById('donate-modal');
-    const donateInput = document.getElementById('donate-amount-input');
-
     function openDonateModal() {
       donateModal.classList.remove('hidden');
       donateModal.classList.add('flex');
@@ -1120,7 +1264,6 @@
       donateModal.classList.add('hidden');
       donateModal.classList.remove('flex');
     }
-
     document.getElementById('btn-open-donate').addEventListener('click', openDonateModal);
     document.getElementById('btn-footer-donate').addEventListener('click', openDonateModal);
     document.getElementById('btn-close-donate').addEventListener('click', closeDonateModal);
@@ -1128,45 +1271,56 @@
       if (e.target === donateModal) closeDonateModal();
     });
 
-    document.querySelectorAll('.donate-amt-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        donateInput.value = btn.dataset.amount;
-        document.querySelectorAll('.donate-amt-btn').forEach(b => {
-          b.classList.remove('btn-primary');
-          b.classList.add('btn-ghost');
-        });
-        btn.classList.add('btn-primary');
-        btn.classList.remove('btn-ghost');
-      });
-    });
+    // ==================== FEEDBACK REAL (FORMSUBMIT AJAX) ====================
+    document.getElementById('feedback-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('fb-submit');
+      const status = document.getElementById('fb-status');
+      const category = document.getElementById('fb-category').value;
+      const user = document.getElementById('fb-user').value.trim() || 'Anónimo';
+      const message = document.getElementById('fb-message').value.trim();
+      if (!message) return;
 
-    document.getElementById('btn-donate-paypal').addEventListener('click', () => {
-      const amt = Math.max(1, parseFloat(donateInput.value) || 5);
-      const cleanUser = PAYPAL_ME_USER.trim().replace(/^@+/, '');
-      const url = cleanUser
-        ? `https://paypal.me/${encodeURIComponent(cleanUser)}/${amt}`
-        : `https://www.paypal.com/paypalme/`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      closeDonateModal();
-      showToast(
-        cleanUser
-          ? (currentLang === 'es' ? `Abriendo PayPal.Me ($${amt})...` : `Opening PayPal.Me ($${amt})...`)
-          : (currentLang === 'es' ? 'Configura PAYPAL_ME_USER en el código' : 'Set PAYPAL_ME_USER in the code')
-      );
+      btn.disabled = true;
+      status.className = 'text-[11px] text-muted';
+      status.textContent = I18N[currentLang].fb_sending;
+
+      try {
+        const dest = atob('c2VhbnNodnp1YjIwMTNAZ21haWwuY29t');
+        const res = await fetch(`https://formsubmit.co/ajax/${dest}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `[EggRadar Feedback] ${category}`,
+            categoria: category,
+            usuario: user,
+            mensaje: message,
+            idioma: currentLang.toUpperCase(),
+            region: userRegion,
+          })
+        });
+        if (!res.ok) throw new Error('Network error');
+        status.className = 'text-[11px] text-emerald-400';
+        status.textContent = I18N[currentLang].fb_sent;
+        document.getElementById('fb-message').value = '';
+        document.getElementById('fb-user').value = '';
+        showToast(I18N[currentLang].fb_sent);
+      } catch (err) {
+        status.className = 'text-[11px] text-rose-400';
+        status.textContent = I18N[currentLang].fb_err;
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     // ==================== TOAST ====================
     function showToast(msg) {
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'pointer-events-auto surface border rounded-md px-3 py-2 text-xs font-medium text-main shadow-lg transition-all duration-200';
+      el.className = 'pointer-events-auto surface border rounded-md px-3 py-2 text-xs font-medium text-main shadow-lg';
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(6px)';
-        setTimeout(() => el.remove(), 220);
-      }, 2400);
+      setTimeout(() => { el.remove(); }, 2500);
     }
 
     // ==================== TABS ====================
@@ -1202,8 +1356,12 @@
       defs.forEach(d => {
         const rem = d.period - (nowSec % d.period);
         const cid = Math.floor(nowSec / d.period);
-        document.getElementById(d.el).textContent = fmtTime(rem);
-        document.getElementById(d.bar).style.width = `${((d.period - rem) / d.period) * 100}%`;
+        const tEl = document.getElementById(d.el);
+        const tStr = fmtTime(rem);
+        if (tEl.textContent !== tStr) tEl.textContent = tStr;
+        const pct = `${(((d.period - rem) / d.period) * 100).toFixed(1)}%`;
+        const bEl = document.getElementById(d.bar);
+        if (bEl.style.width !== pct) bEl.style.width = pct;
         if (rem === 15 && alertedCycles[d.key] !== cid && soundEnabled) {
           alertedCycles[d.key] = cid;
           playSoundPreset(document.getElementById('sound-preset').value);
@@ -1214,16 +1372,16 @@
       document.getElementById('last-sync-label').textContent = `${I18N[currentLang].synced} ${diff}s`;
     }
 
-    // ==================== SOURCES ====================
+    // ==================== NODES (sin exponer fuentes) ====================
     function renderSources() {
       const grid = document.getElementById('sources-grid');
-      grid.innerHTML = DATA_SOURCES.map(s => {
+      grid.innerHTML = TELEMETRY_NODES.map(s => {
         const dot = s.status === 'online' ? 'bg-emerald-500' : 'bg-amber-400';
         return `
           <div class="rounded-md px-2.5 py-2 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
             <div class="min-w-0 flex items-center gap-2">
               <span class="w-1.5 h-1.5 rounded-full ${dot} shrink-0"></span>
-              <span class="text-[11px] font-medium text-main truncate">${s.name}</span>
+              <span class="font-mono text-[11px] font-medium text-main truncate">${s.name}</span>
             </div>
             <span class="font-mono text-[10px] text-subtle shrink-0">${s.status === 'online' ? 'OK' : '...'}</span>
           </div>`;
@@ -1237,11 +1395,10 @@
         icon.classList.remove('animate-spin');
         lastSyncTs = Date.now();
         SERVERS = SERVERS.map(s => ({ ...s, jitter: Math.floor(Math.random() * 11) - 5 }));
-        renderSources();
         renderServers();
         updateTimers();
-        showToast(currentLang === 'es' ? 'Fuentes actualizadas' : 'Sources refreshed');
-      }, 420);
+        showToast(currentLang === 'es' ? 'Nodos sincronizados' : 'Nodes synced');
+      }, 300);
     });
 
     // ==================== LIVE SERVERS ====================
@@ -1266,7 +1423,7 @@
 
     function joinServer(jobId) {
       window.location.href = `roblox://experiences/start?placeId=${PLACE_ID}&gameInstanceId=${encodeURIComponent(jobId)}`;
-      showToast(currentLang === 'es' ? 'Abriendo Roblox...' : 'Launching Roblox...');
+      showToast(currentLang === 'es' ? 'Abriendo Roba un Huevo...' : 'Launching Steal An Egg...');
     }
 
     function renderServers() {
@@ -1289,7 +1446,7 @@
         const pingMs = estimatePing(s.region, s.jitter);
         const pColor = pingColorClass(pingMs);
         return `
-          <tr class="row-hover transition">
+          <tr class="row-hover">
             <td class="py-2.5 px-4 whitespace-nowrap">
               <div class="flex items-center gap-2.5">
                 ${getEggSVG(s.egg, 28)}
@@ -1306,7 +1463,7 @@
             <td class="py-2.5 px-3 whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
                 <span class="font-mono text-[11px] text-muted">${shortId}</span>
-                <button onclick="copyText('${s.jobId}')" class="p-1 rounded hover:opacity-80 text-subtle hover:text-main transition">
+                <button onclick="copyText('${s.jobId}')" class="p-1 rounded hover:opacity-80 text-subtle hover:text-main">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -1315,7 +1472,7 @@
               </div>
             </td>
             <td class="py-2.5 px-4 text-right whitespace-nowrap">
-              <button onclick="joinServer('${s.jobId}')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium transition">
+              <button onclick="joinServer('${s.jobId}')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium">
                 ${I18N[currentLang].btn_join}
               </button>
             </td>
@@ -1356,7 +1513,7 @@
       const grid = document.getElementById('picker-grid');
       const items = EGG_DATA.filter(e => !q || e.name.toLowerCase().includes(q) || e.rarity.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q));
       grid.innerHTML = items.map(e => `
-        <button onclick="selectEggForTrade('${e.id}')" class="surface border rounded-lg p-2.5 flex items-center gap-2.5 text-left row-hover transition">
+        <button onclick="selectEggForTrade('${e.id}')" class="surface border rounded-lg p-2.5 flex items-center gap-2.5 text-left row-hover">
           ${getEggSVG(e, 34)}
           <div class="min-w-0">
             <div class="text-xs font-medium text-main truncate">${e.name}</div>
@@ -1454,25 +1611,25 @@
       if (sum === 0) {
         verdict.textContent = '—';
         verdict.className = 'inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold elevated border text-muted';
-        bYou.className = 'h-full bg-zinc-500 transition-all duration-300';
-        bThem.className = 'h-full bg-zinc-400 transition-all duration-300';
+        bYou.className = 'h-full bg-zinc-500';
+        bThem.className = 'h-full bg-zinc-400';
       } else {
         const tol = Math.max(40, sum * 0.04);
         if (diff > tol) {
           verdict.textContent = 'WIN';
           verdict.className = 'inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-          bYou.className = 'h-full bg-zinc-500 transition-all duration-300';
-          bThem.className = 'h-full bg-emerald-500 transition-all duration-300';
+          bYou.className = 'h-full bg-zinc-500';
+          bThem.className = 'h-full bg-emerald-500';
         } else if (diff < -tol) {
           verdict.textContent = 'LOSE';
           verdict.className = 'inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/30';
-          bYou.className = 'h-full bg-rose-500 transition-all duration-300';
-          bThem.className = 'h-full bg-zinc-500 transition-all duration-300';
+          bYou.className = 'h-full bg-rose-500';
+          bThem.className = 'h-full bg-zinc-500';
         } else {
           verdict.textContent = 'FAIR';
           verdict.className = 'inline-flex items-center justify-center px-4 py-1.5 rounded-md font-mono text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30';
-          bYou.className = 'h-full bg-amber-400/80 transition-all duration-300';
-          bThem.className = 'h-full bg-amber-500/50 transition-all duration-300';
+          bYou.className = 'h-full bg-amber-400/80';
+          bThem.className = 'h-full bg-amber-500/50';
         }
       }
     }
@@ -1518,7 +1675,7 @@
         const arrow = e.trend === 'Rising' ? '↑ Rising' : e.trend === 'Dropping' ? '↓ Dropping' : '→ Stable';
         const tColor = e.trend === 'Rising' ? 'text-emerald-400' : e.trend === 'Dropping' ? 'text-rose-400' : 'text-muted';
         return `
-          <tr class="row-hover transition">
+          <tr class="row-hover">
             <td class="py-2.5 px-4 whitespace-nowrap">
               <div class="flex items-center gap-2.5">${getEggSVG(e, 26)}<span class="font-medium text-main">${e.name}</span></div>
             </td>
@@ -1564,7 +1721,7 @@
                 <div class="rounded-md p-2.5 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
                   <span class="text-xs text-main leading-snug">${it.text}</span>
                   ${it.votable ? `
-                    <button onclick="toggleVote('${it.id}')" class="px-2 py-1 rounded border text-[10px] font-mono flex items-center gap-1 shrink-0 transition ${voted ? 'btn-primary border-transparent' : 'btn-ghost'}">
+                    <button onclick="toggleVote('${it.id}')" class="px-2 py-1 rounded border text-[10px] font-mono flex items-center gap-1 shrink-0 ${voted ? 'btn-primary border-transparent' : 'btn-ghost'}">
                       <span>▲</span><span>${count}</span>
                     </button>` : ''}
                 </div>`;
@@ -1578,12 +1735,17 @@
       applyTheme(currentTheme);
       syncSoundUI();
       initBiomeFilter();
-      applyLang(currentLang);
+      applyLang(currentLang, false);
       renderSources();
       renderRoadmap();
       updateTimers();
       detectUserRegion();
       setInterval(updateTimers, 1000);
+      try {
+        document.querySelectorAll('ins.adsbygoogle').forEach(() => {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        });
+      } catch (e) {}
     };
   </script>
 </body>
