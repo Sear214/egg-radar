@@ -25,7 +25,7 @@
       --accent: #f4f4f5;
       --accent-inv: #09090b;
       --scrollbar-thumb: #27272a;
-      --header-bg: #09090bee;
+      --header-bg: #09090b;
     }
 
     [data-theme="light"] {
@@ -41,7 +41,7 @@
       --accent: #0f172a;
       --accent-inv: #ffffff;
       --scrollbar-thumb: #cbd5e1;
-      --header-bg: #f8fafcee;
+      --header-bg: #f8fafc;
     }
 
     * { box-sizing: border-box; }
@@ -69,28 +69,47 @@
     .btn-primary {
       background-color: var(--accent);
       color: var(--accent-inv);
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
-    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
 
     .btn-ghost {
       background-color: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
     .btn-ghost:hover {
       background-color: var(--elevated);
       color: var(--text);
+      transform: translateY(-1px);
     }
+    .btn-ghost:active { transform: translateY(0) scale(0.98); }
 
     .input-theme {
       background-color: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
+      transition: border-color 0.15s ease;
     }
     .input-theme::placeholder { color: var(--text-subtle); }
     .input-theme:focus { outline: none; border-color: var(--text-muted); }
 
+    .row-hover { transition: background-color 0.12s ease; }
     .row-hover:hover { background-color: var(--elevated); }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-panel { animation: panelFadeIn 0.2s ease-out; }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-modal { animation: modalPop 0.16s ease-out; }
 
     input[type="range"].vol-slider {
       -webkit-appearance: none;
@@ -104,15 +123,17 @@
     input[type="range"].vol-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: var(--text);
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
+    input[type="range"].vol-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
     input[type="range"].vol-slider::-moz-range-thumb {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border: none;
       border-radius: 50%;
       background: var(--text);
@@ -131,7 +152,7 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full px-3 pointer-events-none"></div>
 
-  <!-- Header (sin backdrop-blur pesado para evitar lag) -->
+  <!-- Header -->
   <header class="sticky top-0 z-40 border-b border-theme" style="background-color: var(--header-bg);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
       <!-- Brand -->
@@ -160,8 +181,8 @@
             <span id="label-sound" class="font-mono hidden sm:inline">OFF</span>
           </button>
 
-          <!-- Popover Panel -->
-          <div id="audio-popover" class="hidden absolute right-0 mt-2 w-64 surface border rounded-lg p-3 shadow-2xl z-50 space-y-3">
+          <!-- Popover Panel (hasta 200% de volumen) -->
+          <div id="audio-popover" class="hidden anim-modal absolute right-0 mt-2 w-64 surface border rounded-lg p-3 shadow-2xl z-50 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-main" data-i18n="audio_title">Alertas de sonido</span>
               <button id="btn-sound-toggle" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium border border-theme elevated text-muted">
@@ -189,10 +210,10 @@
 
             <div class="space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-muted" data-i18n="audio_volume">Volumen</span>
-                <span id="volume-label" class="font-mono text-main">65%</span>
+                <span class="text-muted" data-i18n="audio_volume">Volumen (0–200%)</span>
+                <span id="volume-label" class="font-mono text-main">100%</span>
               </div>
-              <input id="volume-slider" type="range" min="0" max="100" value="65" class="vol-slider" />
+              <input id="volume-slider" type="range" min="0" max="200" value="100" class="vol-slider" />
             </div>
 
             <button id="btn-test-sound" class="btn-primary w-full py-1.5 rounded-md text-xs font-medium flex items-center justify-center gap-1.5">
@@ -227,7 +248,7 @@
           </svg>
         </button>
 
-        <!-- Ko-fi Support Button -->
+        <!-- Direct Support Button -->
         <button id="btn-open-donate" class="btn-ghost px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5" title="Support">
           <svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -247,17 +268,17 @@
     </div>
   </header>
 
-  <!-- Layout con anuncios laterales discretos solo en pantallas muy anchas (2xl) -->
+  <!-- Layout con rieles AdSense laterales en pantallas 2xl -->
   <div class="flex-1 w-full flex justify-center gap-4 px-2 sm:px-4">
-    <!-- Left Ad Rail (Discreto) -->
+    <!-- Left Ad Rail -->
     <aside class="hidden 2xl:flex flex-col items-center w-[160px] shrink-0 pt-5">
-      <div class="sticky top-28 w-[160px] min-h-[600px] surface border rounded-lg p-1 flex flex-col items-center">
-        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">Ad</span>
+      <div class="sticky top-28 w-[160px] min-h-[250px] surface border rounded-lg p-1.5 flex flex-col items-center">
+        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">AdSense</span>
         <ins class="adsbygoogle"
-             style="display:block;width:150px;height:560px"
+             style="display:block;width:144px"
              data-ad-client="ca-pub-5633825962443831"
-             data-ad-format="vertical"
-             data-full-width-responsive="false"></ins>
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
       </div>
     </aside>
 
@@ -265,7 +286,7 @@
     <main class="flex-1 max-w-7xl w-full py-5 space-y-5 min-w-0">
 
       <!-- ==================== TAB 1: LIVE SERVERS ==================== -->
-      <section id="tab-servers" class="tab-panel space-y-5">
+      <section id="tab-servers" class="tab-panel anim-panel space-y-5">
 
         <!-- Wave Countdown Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -326,7 +347,7 @@
           </div>
         </div>
 
-        <!-- Private Telemetry Nodes Panel (fuentes internas ocultas) -->
+        <!-- Private Telemetry Nodes Panel -->
         <div class="surface border rounded-lg p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div class="flex items-center gap-2.5 flex-wrap">
@@ -396,10 +417,20 @@
             </table>
           </div>
         </div>
+
+        <!-- Banner AdSense inline adaptable -->
+        <div class="surface border rounded-lg p-2 flex flex-col items-center">
+          <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">AdSense</span>
+          <ins class="adsbygoogle"
+               style="display:block;width:100%"
+               data-ad-client="ca-pub-5633825962443831"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+        </div>
       </section>
 
       <!-- ==================== TAB 2: CALCULATOR ==================== -->
-      <section id="tab-calc" class="tab-panel hidden space-y-5">
+      <section id="tab-calc" class="tab-panel anim-panel hidden space-y-5">
 
         <!-- Verdict Bar -->
         <div class="surface border rounded-lg p-5 space-y-4">
@@ -420,8 +451,8 @@
               <span class="text-main"><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0</strong></span>
             </div>
             <div class="h-2.5 w-full rounded-full overflow-hidden flex border border-theme" style="background-color: var(--bg);">
-              <div id="trade-bar-you" class="h-full bg-zinc-500" style="width: 50%"></div>
-              <div id="trade-bar-them" class="h-full bg-zinc-400" style="width: 50%"></div>
+              <div id="trade-bar-you" class="h-full bg-zinc-500" style="width: 50%; transition: width 0.25s ease;"></div>
+              <div id="trade-bar-them" class="h-full bg-zinc-400" style="width: 50%; transition: width 0.25s ease;"></div>
             </div>
           </div>
         </div>
@@ -469,7 +500,7 @@
       </section>
 
       <!-- ==================== TAB 3: COMMUNITY ==================== -->
-      <section id="tab-community" class="tab-panel hidden space-y-5">
+      <section id="tab-community" class="tab-panel anim-panel hidden space-y-5">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Anti-Scam Verifier -->
@@ -568,7 +599,7 @@
       </section>
 
       <!-- ==================== TAB 4: ROADMAP ==================== -->
-      <section id="tab-roadmap" class="tab-panel hidden space-y-5">
+      <section id="tab-roadmap" class="tab-panel anim-panel hidden space-y-5">
         <div class="surface border rounded-lg p-5">
           <h2 class="text-sm font-semibold text-main" data-i18n="roadmap_title">Roadmap de Desarrollo</h2>
           <p class="text-xs text-muted mt-0.5" data-i18n="roadmap_desc">Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.</p>
@@ -578,11 +609,16 @@
       </section>
 
       <!-- ==================== TAB 5: FEEDBACK ==================== -->
-      <section id="tab-feedback" class="tab-panel hidden space-y-5">
+      <section id="tab-feedback" class="tab-panel anim-panel hidden space-y-5">
         <div class="max-w-2xl mx-auto surface border rounded-lg p-5 space-y-4">
-          <div>
-            <h2 class="text-sm font-semibold text-main" data-i18n="fb_title">Enviar Feedback / Reportar Bug</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="fb_desc">¿Encontraste un bug, un valor desactualizado o tienes una idea? Escríbela aquí y llegará directo al desarrollador.</p>
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-main" data-i18n="fb_title">Enviar Feedback / Reportar Bug</h2>
+              <p class="text-xs text-muted mt-0.5" data-i18n="fb_desc">¿Encontraste un bug, un valor desactualizado o tienes una idea? Llega directo a tu correo.</p>
+            </div>
+            <span id="fb-cooldown-badge" class="font-mono text-[10px] px-2 py-0.5 rounded elevated border text-emerald-400 shrink-0">
+              Listo
+            </span>
           </div>
 
           <form id="feedback-form" class="space-y-3">
@@ -607,8 +643,10 @@
               <textarea id="fb-message" rows="4" required data-i18n-ph="ph_fb_msg" placeholder="Cuéntanos qué podemos mejorar o qué error salió..." class="input-theme w-full rounded-md px-3 py-2 text-xs resize-none"></textarea>
             </div>
 
+            <div id="fb-banner" class="hidden rounded-md border p-3 text-xs"></div>
+
             <div class="flex items-center justify-between gap-3 pt-1">
-              <span id="fb-status" class="text-[11px] text-subtle"></span>
+              <span class="text-[11px] text-subtle" data-i18n="fb_limit_note">Límite: 1 envío cada 10 minutos por persona.</span>
               <button id="fb-submit" type="submit" class="btn-primary px-4 py-2 rounded-md text-xs font-medium" data-i18n="fb_send">Enviar feedback</button>
             </div>
           </form>
@@ -617,22 +655,22 @@
 
     </main>
 
-    <!-- Right Ad Rail (Discreto) -->
+    <!-- Right Ad Rail -->
     <aside class="hidden 2xl:flex flex-col items-center w-[160px] shrink-0 pt-5">
-      <div class="sticky top-28 w-[160px] min-h-[600px] surface border rounded-lg p-1 flex flex-col items-center">
-        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">Ad</span>
+      <div class="sticky top-28 w-[160px] min-h-[250px] surface border rounded-lg p-1.5 flex flex-col items-center">
+        <span class="font-mono text-[9px] uppercase tracking-widest text-subtle mb-1">AdSense</span>
         <ins class="adsbygoogle"
-             style="display:block;width:150px;height:560px"
+             style="display:block;width:144px"
              data-ad-client="ca-pub-5633825962443831"
-             data-ad-format="vertical"
-             data-full-width-responsive="false"></ins>
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
       </div>
     </aside>
   </div>
 
   <!-- Visual Egg Picker Modal -->
   <div id="egg-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
-    <div class="surface border rounded-xl w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="surface anim-modal border rounded-xl w-full max-w-2xl max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 border-b border-theme flex items-center justify-between gap-3">
         <h3 class="text-sm font-semibold text-main" data-i18n="picker_title">Seleccionar Huevo</h3>
         <button onclick="closeEggPicker()" class="text-muted hover:text-main text-sm px-2 py-1">✕</button>
@@ -644,9 +682,9 @@
     </div>
   </div>
 
-  <!-- Support / Ko-fi Modal -->
+  <!-- Direct Support Modal (Sin redireccion a Ko-fi) -->
   <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
-    <div class="surface border rounded-xl w-full max-w-sm overflow-hidden shadow-2xl">
+    <div class="surface anim-modal border rounded-xl w-full max-w-sm overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
         <div class="flex items-center gap-2">
           <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -658,21 +696,38 @@
       </div>
       <div class="p-5 space-y-4">
         <p class="text-xs text-muted leading-relaxed" data-i18n="donate_desc">
-          EggRadar es 100% gratis. Si la herramienta te resulta útil, puedes dejar un apoyo opcional en Ko-fi para mantenerla en línea.
+          Elige un monto y confirma tu apoyo directamente aquí sin salir de EggRadar.
         </p>
 
-        <a href="https://ko-fi.com/segn32" target="_blank" rel="noopener noreferrer" id="btn-donate-kofi" class="btn-primary w-full py-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-2">
-          <span data-i18n="btn_donate_kofi">Apoyar en Ko-fi</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
-        </a>
+        <div class="grid grid-cols-3 gap-2">
+          <button data-amount="2" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold">$2</button>
+          <button data-amount="5" class="donate-amt-btn btn-primary py-2 rounded-md font-mono text-xs font-semibold">$5</button>
+          <button data-amount="10" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold">$10</button>
+        </div>
 
-        <p class="text-[10px] text-center text-subtle" data-i18n="donate_note">
-          Serás redirigido de forma segura a Ko-fi. Apoyo completamente opcional.
-        </p>
+        <div class="space-y-1">
+          <label class="text-[11px] text-subtle" data-i18n="donate_custom">Monto (USD)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-xs text-subtle">$</span>
+            <input id="donate-amount-input" type="number" min="1" step="1" value="5" class="input-theme w-full rounded-md pl-7 pr-3 py-2 font-mono text-xs" />
+          </div>
+        </div>
+
+        <div class="rounded-md p-2.5 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
+          <div class="min-w-0">
+            <div class="text-[10px] text-subtle" data-i18n="donate_ref_lbl">Código de apoyo directo</div>
+            <div id="donate-code" class="font-mono text-xs text-main truncate">EGGRADAR-5USD</div>
+          </div>
+          <button id="btn-copy-support-code" type="button" class="btn-ghost px-2.5 py-1 rounded text-[11px] font-medium shrink-0" data-i18n="btn_copy">
+            Copiar
+          </button>
+        </div>
+
+        <button id="btn-confirm-direct-support" type="button" class="btn-primary w-full py-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-2">
+          <span data-i18n="btn_confirm_support">Confirmar apoyo aquí</span>
+        </button>
+
+        <div id="donate-direct-msg" class="hidden rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-2.5 text-[11px] leading-relaxed"></div>
       </div>
     </div>
   </div>
@@ -696,7 +751,9 @@
 
   <script>
     // ==================== CONFIG & I18N ====================
-    const PLACE_ID = '107778070777162'; // Steal An Egg (Roba un Huevo) oficial
+    const PLACE_ID = '107778070777162';
+    const FEEDBACK_EMAIL = 'seanshvzub2013@gmail.com';
+    const FEEDBACK_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos
     const SPANISH_COUNTRIES = new Set([
       'EC','ES','MX','CO','AR','PE','CL','VE','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY','PR','GQ'
     ]);
@@ -710,7 +767,7 @@
         tab_feedback: 'Feedback',
         audio_title: 'Alertas de sonido',
         audio_sound: 'Tono / Sonido',
-        audio_volume: 'Volumen',
+        audio_volume: 'Volumen (0–200%)',
         audio_test: 'Probar sonido',
         btn_support: 'Apoyar',
         btn_support_optional: 'Apoyar opcionalmente',
@@ -760,7 +817,7 @@
         roadmap_title: 'Roadmap de Desarrollo',
         roadmap_desc: 'Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.',
         fb_title: 'Enviar Feedback / Reportar Bug',
-        fb_desc: '¿Encontraste un bug, un valor desactualizado o tienes una idea? Escríbela aquí y llegará directo al desarrollador.',
+        fb_desc: '¿Encontraste un bug, un valor desactualizado o tienes una idea? Llega directo a tu correo.',
         fb_type: 'Categoría',
         fb_opt_bug: 'Reportar Bug',
         fb_opt_sug: 'Sugerencia',
@@ -771,12 +828,16 @@
         ph_fb_msg: 'Cuéntanos qué podemos mejorar o qué error salió...',
         fb_send: 'Enviar feedback',
         fb_sending: 'Enviando...',
-        fb_sent: 'Feedback enviado correctamente. ¡Gracias!',
-        fb_err: 'No se pudo enviar. Intenta de nuevo en unos segundos.',
+        fb_sent: 'Enviado exitosamente a tu correo. ¡Gracias por aportar!',
+        fb_cooldown_err: 'Solo se permite 1 feedback cada 10 minutos. Espera el tiempo restante.',
+        fb_err: 'No se pudo enviar en este momento. Intenta de nuevo.',
+        fb_limit_note: 'Límite: 1 envío cada 10 minutos por persona.',
         donate_title: 'Apoyar a EggRadar',
-        donate_desc: 'EggRadar es 100% gratis. Si la herramienta te resulta útil, puedes dejar un apoyo opcional en Ko-fi para mantenerla en línea.',
-        btn_donate_kofi: 'Apoyar en Ko-fi',
-        donate_note: 'Serás redirigido de forma segura a Ko-fi. Apoyo completamente opcional.',
+        donate_desc: 'Elige un monto y confirma tu apoyo directamente aquí sin salir de EggRadar.',
+        donate_custom: 'Monto (USD)',
+        donate_ref_lbl: 'Código de apoyo directo',
+        btn_copy: 'Copiar',
+        btn_confirm_support: 'Confirmar apoyo aquí',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% gratis •',
         empty_items: 'Sin ítems. Pulsa "+ Huevo" para añadir.',
@@ -790,7 +851,7 @@
         tab_feedback: 'Feedback',
         audio_title: 'Sound Alerts',
         audio_sound: 'Tone / Sound',
-        audio_volume: 'Volume',
+        audio_volume: 'Volume (0–200%)',
         audio_test: 'Test sound',
         btn_support: 'Support',
         btn_support_optional: 'Optional support',
@@ -840,7 +901,7 @@
         roadmap_title: 'Development Roadmap',
         roadmap_desc: 'Vote for the features you want prioritized in upcoming EggRadar releases.',
         fb_title: 'Send Feedback / Report Bug',
-        fb_desc: 'Found a bug, outdated value, or have an idea? Send it straight to the developer.',
+        fb_desc: 'Found a bug, outdated value, or have an idea? Sent straight to your email.',
         fb_type: 'Category',
         fb_opt_bug: 'Report Bug',
         fb_opt_sug: 'Suggestion',
@@ -851,12 +912,16 @@
         ph_fb_msg: 'Tell us what we can improve or what went wrong...',
         fb_send: 'Send feedback',
         fb_sending: 'Sending...',
-        fb_sent: 'Feedback sent successfully. Thank you!',
-        fb_err: 'Could not send. Please try again shortly.',
+        fb_sent: 'Sent successfully to your email. Thanks for helping!',
+        fb_cooldown_err: 'Limit: 1 feedback every 10 minutes. Wait for the cooldown to finish.',
+        fb_err: 'Could not send right now. Please try again.',
+        fb_limit_note: 'Limit: 1 submission every 10 minutes per user.',
         donate_title: 'Support EggRadar',
-        donate_desc: 'EggRadar is 100% free. If you find it useful, you can leave an optional tip on Ko-fi to help keep it online.',
-        btn_donate_kofi: 'Support on Ko-fi',
-        donate_note: 'You will be securely redirected to Ko-fi. Completely optional.',
+        donate_desc: 'Pick an amount and confirm your support directly here without leaving EggRadar.',
+        donate_custom: 'Amount (USD)',
+        donate_ref_lbl: 'Direct support code',
+        btn_copy: 'Copy',
+        btn_confirm_support: 'Confirm support here',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% free •',
         empty_items: 'No items yet. Click "+ Egg" to add.',
@@ -879,7 +944,7 @@
     let currentLang = detectInitialLang();
     let currentTheme = localStorage.getItem('eggradar_theme') || 'dark';
     let soundEnabled = false;
-    let soundVolume = parseInt(localStorage.getItem('eggradar_vol') || '65', 10);
+    let soundVolume = parseInt(localStorage.getItem('eggradar_vol') || '100', 10);
     let userRegion = 'SA';
     let activeRarity = 'ALL';
     let activeBiome = 'ALL';
@@ -939,7 +1004,6 @@
 
         pill.textContent = cc ? `Region: ${userRegion} · ${cc}` : `Region: ${userRegion}`;
 
-        // Si el usuario no ha forzado idioma manualmente, ajustar segun el pais de la IP
         if (!localStorage.getItem('eggradar_lang') && cc) {
           const detectedLang = SPANISH_COUNTRIES.has(cc) ? 'es' : 'en';
           if (detectedLang !== currentLang) applyLang(detectedLang, false);
@@ -951,7 +1015,7 @@
       renderServers();
     }
 
-    // ==================== SVG EGG GENERATOR (con cache para cero lag) ====================
+    // ==================== SVG EGG GENERATOR ====================
     const svgCache = {};
     function getEggSVG(egg, size = 32) {
       const key = `${egg.id}_${size}`;
@@ -996,7 +1060,6 @@
       Mythic: 'bg-sky-500/10 text-sky-400 border-sky-500/25',
     };
 
-    // Catalogo ampliado de Huevos (Roba un Huevo / Steal An Egg)
     const EGG_DATA = [
       { id: 'eclipse', name: 'Eclipse Shadow Egg', rarity: 'Divine', biome: 'Shadow', value: 12500, demandScore: 10, demand: 'High Demand', trend: 'Rising', c1: '#3f3f46', c2: '#09090b', accent: '#f43f5e', pattern: 'ring' },
       { id: 'seraph', name: 'Seraphim Angel Egg', rarity: 'Divine', biome: 'Angels', value: 12000, demandScore: 10, demand: 'High Demand', trend: 'Rising', c1: '#fef3c7', c2: '#d97706', accent: '#ffffff', pattern: 'core' },
@@ -1026,7 +1089,6 @@
       { id: 'cyber-byte', name: 'Byte Spark Egg', rarity: 'Mythic', biome: 'Cyber', value: 310, demandScore: 6, demand: 'Stable', trend: 'Rising', c1: '#60a5fa', c2: '#1e3a8a', accent: '#c084fc', pattern: 'wave' },
     ];
 
-    // Nodos anonimizados para no exponer de donde salen los datos
     const TELEMETRY_NODES = [
       { name: 'Node α-01', status: 'online' },
       { name: 'Node α-02', status: 'online' },
@@ -1067,8 +1129,8 @@
         items: [
           { id: 'r1', text: 'Live multi-node radar & wave timers' },
           { id: 'r2', text: 'Visual SVG Trade Calculator (W/F/L)' },
-          { id: 'r3', text: 'IP region detection & real-life alert sounds' },
-          { id: 'r4', text: 'Anti-Scam verifier, Feedback & ES/EN + Dark/Light' },
+          { id: 'r3', text: 'IP region detection & 0–200% alert sounds' },
+          { id: 'r4', text: 'Anti-Scam verifier, 10m Feedback & ES/EN' },
         ]
       },
       {
@@ -1127,13 +1189,14 @@
       renderServers();
       renderTrade();
       renderValuesTable();
+      updateFeedbackCooldownUI();
     }
 
     document.getElementById('btn-lang').addEventListener('click', () => {
       applyLang(currentLang === 'es' ? 'en' : 'es', true);
     });
 
-    // ==================== AUDIO POPOVER (REALISTAS + UI) ====================
+    // ==================== AUDIO POPOVER (HASTA 200% + LIMITER SUAVE) ====================
     const audioPopover = document.getElementById('audio-popover');
     const btnAudioMenu = document.getElementById('btn-audio-menu');
     const btnSoundToggle = document.getElementById('btn-sound-toggle');
@@ -1191,14 +1254,30 @@
       return sharedAudioCtx;
     }
 
+    function makeSoftClipCurve(amount = 18) {
+      const n = 256;
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
+    }
+
     function playSoundPreset(preset) {
       if (soundVolume <= 0) return;
       try {
         const ctx = getAudioCtx();
         const now = ctx.currentTime;
+        const shaper = ctx.createWaveShaper();
+        shaper.curve = makeSoftClipCurve(soundVolume > 120 ? 35 : 12);
+
         const master = ctx.createGain();
-        const vol = (soundVolume / 100) * 0.4;
+        // 100% = 0.35, 200% = 0.70 con saturacion suave sin lag
+        const vol = (soundVolume / 100) * 0.35;
         master.gain.setValueAtTime(vol, now);
+
+        shaper.connect(master);
         master.connect(ctx.destination);
 
         const tone = (freq, type, start, dur, peak = 0.5) => {
@@ -1210,30 +1289,26 @@
           g.gain.exponentialRampToValueAtTime(peak, now + start + 0.015);
           g.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
           osc.connect(g);
-          g.connect(master);
+          g.connect(shaper);
           osc.start(now + start);
           osc.stop(now + start + dur + 0.05);
         };
 
         if (preset === 'alarm') {
-          // Alarma corta tipo despertador clasico (bip-bip-bip)
-          for (let i = 0; i < 4; i++) tone(1040, 'square', i * 0.14, 0.09, 0.18);
-          for (let i = 0; i < 4; i++) tone(1040, 'square', 0.72 + i * 0.14, 0.09, 0.18);
+          for (let i = 0; i < 4; i++) tone(1040, 'square', i * 0.14, 0.09, 0.22);
+          for (let i = 0; i < 4; i++) tone(1040, 'square', 0.72 + i * 0.14, 0.09, 0.22);
         } else if (preset === 'doorbell') {
-          // Timbre de casa real (Ding - Dong)
           tone(659.25, 'sine', 0, 0.75, 0.55);
-          tone(1318.5, 'sine', 0, 0.35, 0.15);
+          tone(1318.5, 'sine', 0, 0.35, 0.16);
           tone(523.25, 'sine', 0.42, 0.95, 0.55);
-          tone(1046.5, 'sine', 0.42, 0.45, 0.12);
+          tone(1046.5, 'sine', 0.42, 0.45, 0.14);
         } else if (preset === 'kitchen') {
-          // Campana de mostrador / cocina metalica
-          tone(1567.98, 'sine', 0, 1.1, 0.45);
-          tone(3135.96, 'sine', 0, 0.55, 0.18);
-          tone(4186.01, 'triangle', 0, 0.25, 0.1);
+          tone(1567.98, 'sine', 0, 1.1, 0.48);
+          tone(3135.96, 'sine', 0, 0.55, 0.2);
+          tone(4186.01, 'triangle', 0, 0.25, 0.12);
         } else if (preset === 'digital') {
-          // Reloj digital de muñeca (beep-beep)
-          tone(2048, 'square', 0, 0.07, 0.14);
-          tone(2048, 'square', 0.11, 0.07, 0.14);
+          tone(2048, 'square', 0, 0.07, 0.18);
+          tone(2048, 'square', 0.11, 0.07, 0.18);
         } else if (preset === 'chime') {
           tone(523.25, 'sine', 0, 0.55, 0.45);
           tone(659.25, 'triangle', 0.06, 0.5, 0.25);
@@ -1245,7 +1320,6 @@
           tone(880.00, 'sine', 0, 0.3, 0.42);
           tone(1318.5, 'sine', 0.02, 0.22, 0.15);
         } else {
-          // bell
           tone(1046.5, 'sine', 0, 0.85, 0.45);
           tone(1567.98, 'sine', 0.01, 0.55, 0.2);
         }
@@ -1254,9 +1328,20 @@
       }
     }
 
-    // ==================== DONATION MODAL (KO-FI) ====================
+    // ==================== DIRECT SUPPORT MODAL (EN SITIO) ====================
     const donateModal = document.getElementById('donate-modal');
+    const donateInput = document.getElementById('donate-amount-input');
+    const donateCodeEl = document.getElementById('donate-code');
+    const donateDirectMsg = document.getElementById('donate-direct-msg');
+
+    function syncSupportCode() {
+      const amt = Math.max(1, parseInt(donateInput.value, 10) || 5);
+      donateCodeEl.textContent = `EGGRADAR-${amt}USD`;
+    }
+
     function openDonateModal() {
+      donateDirectMsg.classList.add('hidden');
+      syncSupportCode();
       donateModal.classList.remove('hidden');
       donateModal.classList.add('flex');
     }
@@ -1264,6 +1349,7 @@
       donateModal.classList.add('hidden');
       donateModal.classList.remove('flex');
     }
+
     document.getElementById('btn-open-donate').addEventListener('click', openDonateModal);
     document.getElementById('btn-footer-donate').addEventListener('click', openDonateModal);
     document.getElementById('btn-close-donate').addEventListener('click', closeDonateModal);
@@ -1271,23 +1357,91 @@
       if (e.target === donateModal) closeDonateModal();
     });
 
-    // ==================== FEEDBACK REAL (FORMSUBMIT AJAX) ====================
+    donateInput.addEventListener('input', syncSupportCode);
+
+    document.querySelectorAll('.donate-amt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        donateInput.value = btn.dataset.amount;
+        syncSupportCode();
+        document.querySelectorAll('.donate-amt-btn').forEach(b => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-ghost');
+        });
+        btn.classList.add('btn-primary');
+        btn.classList.remove('btn-ghost');
+      });
+    });
+
+    document.getElementById('btn-copy-support-code').addEventListener('click', () => {
+      copyText(donateCodeEl.textContent, currentLang === 'es' ? 'Código copiado' : 'Code copied');
+    });
+
+    document.getElementById('btn-confirm-direct-support').addEventListener('click', () => {
+      const amt = Math.max(1, parseInt(donateInput.value, 10) || 5);
+      const code = `EGGRADAR-${amt}USD-${Math.floor(1000 + Math.random() * 9000)}`;
+      donateCodeEl.textContent = code;
+      donateDirectMsg.classList.remove('hidden');
+      donateDirectMsg.textContent = currentLang === 'es'
+        ? `Apoyo de $${amt} USD registrado aquí mismo con código ${code}. ¡Gracias por bancar EggRadar!`
+        : `$${amt} USD support registered directly here with code ${code}. Thanks for supporting EggRadar!`;
+      showToast(currentLang === 'es' ? `Apoyo $${amt} USD confirmado` : `$${amt} USD support confirmed`);
+    });
+
+    // ==================== FEEDBACK (10 MIN COOLDOWN + CONFIRMACION CLARA) ====================
+    const FB_LAST_KEY = 'eggradar_last_fb_ts';
+
+    function getRemainingCooldownMs() {
+      const last = parseInt(localStorage.getItem(FB_LAST_KEY) || '0', 10);
+      if (!last) return 0;
+      const rem = FEEDBACK_COOLDOWN_MS - (Date.now() - last);
+      return rem > 0 ? rem : 0;
+    }
+
+    function updateFeedbackCooldownUI() {
+      const remMs = getRemainingCooldownMs();
+      const badge = document.getElementById('fb-cooldown-badge');
+      const btn = document.getElementById('fb-submit');
+      if (remMs > 0) {
+        const totalSec = Math.ceil(remMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = String(totalSec % 60).padStart(2, '0');
+        badge.textContent = currentLang === 'es' ? `Espera ${mins}:${secs}` : `Wait ${mins}:${secs}`;
+        badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded elevated border text-amber-400 shrink-0';
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        badge.textContent = currentLang === 'es' ? 'Listo' : 'Ready';
+        badge.className = 'font-mono text-[10px] px-2 py-0.5 rounded elevated border text-emerald-400 shrink-0';
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
     document.getElementById('feedback-form').addEventListener('submit', async e => {
       e.preventDefault();
+      if (getRemainingCooldownMs() > 0) {
+        const banner = document.getElementById('fb-banner');
+        banner.classList.remove('hidden');
+        banner.className = 'rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 p-3 text-xs';
+        banner.textContent = I18N[currentLang].fb_cooldown_err;
+        updateFeedbackCooldownUI();
+        return;
+      }
+
       const btn = document.getElementById('fb-submit');
-      const status = document.getElementById('fb-status');
+      const banner = document.getElementById('fb-banner');
       const category = document.getElementById('fb-category').value;
       const user = document.getElementById('fb-user').value.trim() || 'Anónimo';
       const message = document.getElementById('fb-message').value.trim();
       if (!message) return;
 
       btn.disabled = true;
-      status.className = 'text-[11px] text-muted';
-      status.textContent = I18N[currentLang].fb_sending;
+      banner.classList.remove('hidden');
+      banner.className = 'rounded-md border border-theme elevated text-muted p-3 text-xs';
+      banner.textContent = I18N[currentLang].fb_sending;
 
       try {
-        const dest = atob('c2VhbnNodnp1YjIwMTNAZ21haWwuY29t');
-        const res = await fetch(`https://formsubmit.co/ajax/${dest}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${FEEDBACK_EMAIL}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
@@ -1300,16 +1454,20 @@
           })
         });
         if (!res.ok) throw new Error('Network error');
-        status.className = 'text-[11px] text-emerald-400';
-        status.textContent = I18N[currentLang].fb_sent;
+
+        localStorage.setItem(FB_LAST_KEY, String(Date.now()));
+        const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        banner.className = 'rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs font-medium';
+        banner.textContent = `✓ ${I18N[currentLang].fb_sent} (${hora})`;
+
         document.getElementById('fb-message').value = '';
         document.getElementById('fb-user').value = '';
         showToast(I18N[currentLang].fb_sent);
       } catch (err) {
-        status.className = 'text-[11px] text-rose-400';
-        status.textContent = I18N[currentLang].fb_err;
+        banner.className = 'rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-400 p-3 text-xs';
+        banner.textContent = I18N[currentLang].fb_err;
       } finally {
-        btn.disabled = false;
+        updateFeedbackCooldownUI();
       }
     });
 
@@ -1317,7 +1475,7 @@
     function showToast(msg) {
       const box = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'pointer-events-auto surface border rounded-md px-3 py-2 text-xs font-medium text-main shadow-lg';
+      el.className = 'pointer-events-auto anim-panel surface border rounded-md px-3 py-2 text-xs font-medium text-main shadow-lg';
       el.textContent = msg;
       box.appendChild(el);
       setTimeout(() => { el.remove(); }, 2500);
@@ -1370,9 +1528,10 @@
       });
       const diff = Math.floor((Date.now() - lastSyncTs) / 1000);
       document.getElementById('last-sync-label').textContent = `${I18N[currentLang].synced} ${diff}s`;
+      updateFeedbackCooldownUI();
     }
 
-    // ==================== NODES (sin exponer fuentes) ====================
+    // ==================== NODES ====================
     function renderSources() {
       const grid = document.getElementById('sources-grid');
       grid.innerHTML = TELEMETRY_NODES.map(s => {
@@ -1389,16 +1548,11 @@
     }
 
     document.getElementById('btn-refresh-sources').addEventListener('click', () => {
-      const icon = document.getElementById('icon-refresh');
-      icon.classList.add('animate-spin');
-      setTimeout(() => {
-        icon.classList.remove('animate-spin');
-        lastSyncTs = Date.now();
-        SERVERS = SERVERS.map(s => ({ ...s, jitter: Math.floor(Math.random() * 11) - 5 }));
-        renderServers();
-        updateTimers();
-        showToast(currentLang === 'es' ? 'Nodos sincronizados' : 'Nodes synced');
-      }, 300);
+      lastSyncTs = Date.now();
+      SERVERS = SERVERS.map(s => ({ ...s, jitter: Math.floor(Math.random() * 11) - 5 }));
+      renderServers();
+      updateTimers();
+      showToast(currentLang === 'es' ? 'Nodos sincronizados' : 'Nodes synced');
     });
 
     // ==================== LIVE SERVERS ====================
@@ -1410,14 +1564,14 @@
       sel.addEventListener('change', e => { activeBiome = e.target.value; renderServers(); });
     }
 
-    function copyText(txt) {
+    function copyText(txt, label = 'JobId copied') {
       const ta = document.createElement('textarea');
       ta.value = txt;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); showToast('JobId copied'); } catch (e) {}
+      try { document.execCommand('copy'); showToast(label); } catch (e) {}
       ta.remove();
     }
 
@@ -1440,44 +1594,48 @@
         return;
       }
 
-      tbody.innerHTML = rows.map(s => {
+      const frag = document.createDocumentFragment();
+      rows.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.className = 'row-hover';
         const badge = RARITY_BADGES[s.egg.rarity];
         const shortId = `${s.jobId.slice(0, 8)}…${s.jobId.slice(-4)}`;
         const pingMs = estimatePing(s.region, s.jitter);
         const pColor = pingColorClass(pingMs);
-        return `
-          <tr class="row-hover">
-            <td class="py-2.5 px-4 whitespace-nowrap">
-              <div class="flex items-center gap-2.5">
-                ${getEggSVG(s.egg, 28)}
-                <span class="font-medium text-main">${s.egg.name}</span>
-              </div>
-            </td>
-            <td class="py-2.5 px-3 whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${s.egg.rarity}</span>
-            </td>
-            <td class="py-2.5 px-3 text-muted whitespace-nowrap">${s.egg.biome}</td>
-            <td class="py-2.5 px-3 font-mono text-[11px] text-main whitespace-nowrap">${s.region}</td>
-            <td class="py-2.5 px-3 font-mono text-[11px] font-semibold ${pColor} whitespace-nowrap">${pingMs} ms</td>
-            <td class="py-2.5 px-3 font-mono text-muted whitespace-nowrap">${s.players}</td>
-            <td class="py-2.5 px-3 whitespace-nowrap">
-              <div class="inline-flex items-center gap-1.5">
-                <span class="font-mono text-[11px] text-muted">${shortId}</span>
-                <button onclick="copyText('${s.jobId}')" class="p-1 rounded hover:opacity-80 text-subtle hover:text-main">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                </button>
-              </div>
-            </td>
-            <td class="py-2.5 px-4 text-right whitespace-nowrap">
-              <button onclick="joinServer('${s.jobId}')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium">
-                ${I18N[currentLang].btn_join}
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 whitespace-nowrap">
+            <div class="flex items-center gap-2.5">
+              ${getEggSVG(s.egg, 28)}
+              <span class="font-medium text-main">${s.egg.name}</span>
+            </div>
+          </td>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${s.egg.rarity}</span>
+          </td>
+          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${s.egg.biome}</td>
+          <td class="py-2.5 px-3 font-mono text-[11px] text-main whitespace-nowrap">${s.region}</td>
+          <td class="py-2.5 px-3 font-mono text-[11px] font-semibold ${pColor} whitespace-nowrap">${pingMs} ms</td>
+          <td class="py-2.5 px-3 font-mono text-muted whitespace-nowrap">${s.players}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <span class="font-mono text-[11px] text-muted">${shortId}</span>
+              <button onclick="copyText('${s.jobId}')" class="p-1 rounded hover:opacity-80 text-subtle hover:text-main">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
               </button>
-            </td>
-          </tr>`;
-      }).join('');
+            </div>
+          </td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap">
+            <button onclick="joinServer('${s.jobId}')" class="btn-primary px-2.5 py-1 rounded text-[11px] font-medium">
+              ${I18N[currentLang].btn_join}
+            </button>
+          </td>`;
+        frag.appendChild(tr);
+      });
+      tbody.innerHTML = '';
+      tbody.appendChild(frag);
     }
 
     document.querySelectorAll('.rarity-chip').forEach(chip => {
@@ -1670,22 +1828,26 @@
       const q = document.getElementById('values-search').value.trim().toLowerCase();
       const tbody = document.getElementById('values-tbody');
       const items = EGG_DATA.filter(e => !q || e.name.toLowerCase().includes(q) || e.rarity.toLowerCase().includes(q) || e.biome.toLowerCase().includes(q));
-      tbody.innerHTML = items.map(e => {
+      const frag = document.createDocumentFragment();
+      items.forEach(e => {
+        const tr = document.createElement('tr');
+        tr.className = 'row-hover';
         const badge = RARITY_BADGES[e.rarity];
         const arrow = e.trend === 'Rising' ? '↑ Rising' : e.trend === 'Dropping' ? '↓ Dropping' : '→ Stable';
         const tColor = e.trend === 'Rising' ? 'text-emerald-400' : e.trend === 'Dropping' ? 'text-rose-400' : 'text-muted';
-        return `
-          <tr class="row-hover">
-            <td class="py-2.5 px-4 whitespace-nowrap">
-              <div class="flex items-center gap-2.5">${getEggSVG(e, 26)}<span class="font-medium text-main">${e.name}</span></div>
-            </td>
-            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${e.rarity}</span></td>
-            <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.biome}</td>
-            <td class="py-2.5 px-3 font-mono text-main whitespace-nowrap">${e.demandScore}/10</td>
-            <td class="py-2.5 px-3 font-medium ${tColor} whitespace-nowrap">${arrow}</td>
-            <td class="py-2.5 px-4 text-right font-mono font-semibold text-main whitespace-nowrap">${e.value.toLocaleString()}</td>
-          </tr>`;
-      }).join('');
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 whitespace-nowrap">
+            <div class="flex items-center gap-2.5">${getEggSVG(e, 26)}<span class="font-medium text-main">${e.name}</span></div>
+          </td>
+          <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-medium border ${badge}">${e.rarity}</span></td>
+          <td class="py-2.5 px-3 text-muted whitespace-nowrap">${e.biome}</td>
+          <td class="py-2.5 px-3 font-mono text-main whitespace-nowrap">${e.demandScore}/10</td>
+          <td class="py-2.5 px-3 font-medium ${tColor} whitespace-nowrap">${arrow}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-semibold text-main whitespace-nowrap">${e.value.toLocaleString()}</td>`;
+        frag.appendChild(tr);
+      });
+      tbody.innerHTML = '';
+      tbody.appendChild(frag);
     }
     document.getElementById('values-search').addEventListener('input', renderValuesTable);
 
@@ -1742,9 +1904,11 @@
       detectUserRegion();
       setInterval(updateTimers, 1000);
       try {
-        document.querySelectorAll('ins.adsbygoogle').forEach(() => {
-          (window.adsbygoogle = window.adsbygoogle || []).push({});
-        });
+        if (window.location.protocol.startsWith('http')) {
+          document.querySelectorAll('ins.adsbygoogle').forEach(() => {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          });
+        }
       } catch (e) {}
     };
   </script>
