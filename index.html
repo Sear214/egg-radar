@@ -63,8 +63,8 @@
     }
 
     .egg-thumb-box {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       border-radius: 10px;
       background-color: var(--chip);
       border: 1px solid var(--border);
@@ -165,14 +165,14 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2">
         <div class="relative">
-          <button id="btn-audio-menu" class="ghost-btn px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5">
+          <button id="btn-audio-menu" type="button" class="ghost-btn px-2.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1.5">
             <span id="label-sound" class="font-mono">OFF</span>
           </button>
 
           <div id="audio-popover" class="hidden anim-in absolute right-0 mt-2 w-64 panel-box rounded-lg p-3 z-50 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold" data-i18n="audio_title">Alertas de sonido</span>
-              <button id="btn-sound-toggle" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium ghost-btn">OFF</button>
+              <button id="btn-sound-toggle" type="button" class="px-2 py-0.5 rounded font-mono text-[10px] font-medium ghost-btn">OFF</button>
             </div>
 
             <div class="space-y-1">
@@ -188,19 +188,19 @@
               <input id="volume-slider" type="range" min="0" max="200" value="100" class="vol-slider" />
             </div>
 
-            <button id="btn-test-sound" class="join-btn w-full py-1.5 rounded-md text-xs font-semibold" data-i18n="audio_test">Probar sonido</button>
+            <button id="btn-test-sound" type="button" class="join-btn w-full py-1.5 rounded-md text-xs font-semibold" data-i18n="audio_test">Probar sonido</button>
           </div>
         </div>
 
-        <button id="btn-lang" class="ghost-btn px-2 py-1.5 rounded-md font-mono text-[11px] font-medium">ES</button>
-        <button id="btn-open-donate" class="ghost-btn px-2.5 py-1.5 rounded-md text-[11px] font-medium" data-i18n="btn_support">Apoyar</button>
+        <button id="btn-lang" type="button" class="ghost-btn px-2 py-1.5 rounded-md font-mono text-[11px] font-medium">ES</button>
+        <button id="btn-open-donate" type="button" class="ghost-btn px-2.5 py-1.5 rounded-md text-[11px] font-medium" data-i18n="btn_support">Apoyar</button>
       </div>
     </div>
 
     <div class="max-w-5xl mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar">
-      <button data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2" style="color: var(--text); border-color: var(--join-bg);" data-i18n="tab_servers">Spawns</button>
-      <button data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_calc">Calculadora</button>
-      <button data-tab="feedback" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_feedback">Feedback</button>
+      <button type="button" data-tab="servers" class="tab-btn active py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2" style="color: var(--text); border-color: var(--join-bg);" data-i18n="tab_servers">Spawns</button>
+      <button type="button" data-tab="calc" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_calc">Calculadora</button>
+      <button type="button" data-tab="feedback" class="tab-btn py-2.5 text-xs sm:text-sm font-medium whitespace-nowrap border-b-2 border-transparent" style="color: var(--muted);" data-i18n="tab_feedback">Feedback</button>
     </div>
   </header>
 
@@ -211,18 +211,18 @@
 
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="rarity-filters">
-          <button data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-semibold join-btn whitespace-nowrap" data-i18n="filter_all">Todos</button>
-          <button data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Eternal</button>
-          <button data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Divine</button>
-          <button data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Secret</button>
-          <button data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Mythic</button>
+          <button type="button" data-rarity="ALL" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-semibold join-btn whitespace-nowrap" data-i18n="filter_all">Todos</button>
+          <button type="button" data-rarity="Eternal" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Eternal</button>
+          <button type="button" data-rarity="Divine" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Divine</button>
+          <button type="button" data-rarity="Secret" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Secret</button>
+          <button type="button" data-rarity="Mythic" class="rarity-chip px-3 py-1.5 rounded-md text-xs font-medium ghost-btn whitespace-nowrap">Mythic</button>
         </div>
 
         <div class="flex items-center gap-2">
           <span id="active-spawns-count" class="font-mono text-[11px] px-2.5 py-1 rounded stat-pill" style="color: var(--muted);">0</span>
           <input id="server-search" type="text" data-i18n-ph="ph_search_server" placeholder="Buscar..."
             class="input-grey w-full sm:w-56 rounded-md px-3 py-1.5 text-xs" />
-          <button id="btn-refresh-sources" class="ghost-btn px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap" data-i18n="btn_refresh">Actualizar</button>
+          <button id="btn-refresh-sources" type="button" class="ghost-btn px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap" data-i18n="btn_refresh">Actualizar</button>
         </div>
       </div>
 
@@ -242,9 +242,9 @@
 
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs font-mono">
-            <span><span data-i18n="your_offer">Tu Oferta</span>: <strong id="your-total-val">0</strong></span>
+            <span><span data-i18n="your_offer">Tu Oferta</span>: <strong id="your-total-val">0 M/s</strong></span>
             <span id="trade-diff-label" style="color: var(--muted);">0 (0%)</span>
-            <span><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0</strong></span>
+            <span><span data-i18n="their_offer">Su Oferta</span>: <strong id="their-total-val">0 M/s</strong></span>
           </div>
           <div class="h-2.5 w-full rounded-full overflow-hidden flex stat-pill">
             <div id="trade-bar-you" class="h-full" style="width:50%; background:#9aa1ae; transition:width 0.25s ease;"></div>
@@ -257,12 +257,12 @@
         <div class="panel-box rounded-lg p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border);">
             <h3 class="text-xs font-semibold uppercase tracking-wider" data-i18n="your_offer">Tu Oferta</h3>
-            <button onclick="clearSide('you')" class="text-[11px] font-medium" style="color: var(--muted);" data-i18n="btn_clear">Limpiar</button>
+            <button id="btn-clear-you" type="button" class="text-[11px] font-medium" style="color: var(--muted);" data-i18n="btn_clear">Limpiar</button>
           </div>
           <div class="flex gap-2">
             <input id="manual-name-you" type="text" data-i18n-ph="ph_manual_item" placeholder="Nombre" class="input-grey flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-you" type="number" placeholder="M/s" class="input-grey w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
-            <button onclick="addManualToTrade('you')" class="join-btn px-3 py-1.5 rounded-md text-xs font-semibold">+</button>
+            <input id="manual-val-you" type="number" step="any" placeholder="M/s" class="input-grey w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+            <button id="btn-add-you" type="button" class="join-btn px-3 py-1.5 rounded-md text-xs font-semibold">+</button>
           </div>
           <div id="list-you" class="space-y-2 min-h-[110px]"></div>
         </div>
@@ -270,12 +270,12 @@
         <div class="panel-box rounded-lg p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border);">
             <h3 class="text-xs font-semibold uppercase tracking-wider" data-i18n="their_offer">Su Oferta</h3>
-            <button onclick="clearSide('them')" class="text-[11px] font-medium" style="color: var(--muted);" data-i18n="btn_clear">Limpiar</button>
+            <button id="btn-clear-them" type="button" class="text-[11px] font-medium" style="color: var(--muted);" data-i18n="btn_clear">Limpiar</button>
           </div>
           <div class="flex gap-2">
             <input id="manual-name-them" type="text" data-i18n-ph="ph_manual_item" placeholder="Nombre" class="input-grey flex-1 rounded-md px-2.5 py-1.5 text-xs" />
-            <input id="manual-val-them" type="number" placeholder="M/s" class="input-grey w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
-            <button onclick="addManualToTrade('them')" class="join-btn px-3 py-1.5 rounded-md text-xs font-semibold">+</button>
+            <input id="manual-val-them" type="number" step="any" placeholder="M/s" class="input-grey w-24 font-mono rounded-md px-2.5 py-1.5 text-xs" />
+            <button id="btn-add-them" type="button" class="join-btn px-3 py-1.5 rounded-md text-xs font-semibold">+</button>
           </div>
           <div id="list-them" class="space-y-2 min-h-[110px]"></div>
         </div>
@@ -330,7 +330,7 @@
     <div class="panel-box anim-in rounded-xl w-full max-w-md overflow-hidden">
       <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border);">
         <h3 class="text-sm font-semibold" data-i18n="donate_title">Apoyar en Ko-fi</h3>
-        <button id="btn-close-donate" class="text-sm px-1.5 py-0.5" style="color: var(--muted);">✕</button>
+        <button id="btn-close-donate" type="button" class="text-sm px-1.5 py-0.5" style="color: var(--muted);">✕</button>
       </div>
       <div class="p-5 space-y-4">
         <p class="text-xs leading-relaxed" style="color: var(--muted);" data-i18n="donate_desc">Elige un monto o escribe el que prefieras para apoyar en Ko-fi.</p>
@@ -357,7 +357,7 @@
   <footer class="border-t py-4 mt-6 px-4" style="border-color: var(--border); color: var(--subtle);">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px]">
       <span>EggRadar <span class="font-mono">Alpha 0.1v</span></span>
-      <button id="btn-footer-donate" class="underline underline-offset-2" style="color: var(--muted);" data-i18n="btn_support_optional">Apoyar en Ko-fi</button>
+      <button id="btn-footer-donate" type="button" class="underline underline-offset-2" style="color: var(--muted);" data-i18n="btn_support_optional">Apoyar en Ko-fi</button>
     </div>
   </footer>
 
@@ -480,8 +480,7 @@
     let knownSpawnIds = new Set();
     const tradeState = { you: [], them: [] };
 
-    // Cache de imágenes desde la Wiki de Fandom
-    const WIKI_CACHE_KEY = "eggradar_wiki_imgs_v1";
+    const WIKI_CACHE_KEY = "eggradar_wiki_imgs_v2";
     let wikiImageCache = {};
     try { wikiImageCache = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || "{}"); } catch (e) {}
     const pendingWikiLookups = new Set();
@@ -499,14 +498,14 @@
       const cleaned = cleanDisplay(eggName);
       if (!cleaned) return;
       const key = cleaned.toLowerCase();
-      if (Object.prototype.hasOwnProperty.call(wikiImageCache, key)) return;
+      if (Object.prototype.hasOwnProperty.call(wikiImageCache, key) && wikiImageCache[key]) return;
       if (pendingWikiLookups.has(key)) return;
       pendingWikiLookups.add(key);
 
       const candidates = [cleaned, `${cleaned} Egg`];
       for (const title of candidates) {
         try {
-          const url = `${WIKI_API}?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=160&format=json&origin=*`;
+          const url = `${WIKI_API}?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=180&format=json&origin=*`;
           const res = await fetch(url);
           if (!res.ok) continue;
           const data = await res.json();
@@ -870,7 +869,7 @@
             knownSpawnIds.add(item.id);
             hasNew = true;
           }
-          if (item?.egg) {
+          if (item?.egg && !item.imageUrl) {
             fetchWikiEggImage(item.egg);
           }
         }
@@ -933,14 +932,14 @@
         const speed = cleanDisplay(s.speed) || "—";
         const spawned = cleanDisplay(s.spawnedAgo);
         const canJoin = Boolean(s.joinUrl || s.jobId);
-        const imgUrl = wikiImageCache[eggName.toLowerCase()] || "";
+        const imgUrl = s.imageUrl || wikiImageCache[eggName.toLowerCase()] || "";
 
         return `
           <div class="spawn-row rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="egg-thumb-box">
                 ${imgUrl
-                  ? `<img src="${imgUrl}" alt="${eggName}" loading="lazy" />`
+                  ? `<img src="${imgUrl}" alt="${eggName}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="font-mono text-xs font-bold hidden w-full h-full items-center justify-center" style="color: var(--muted);">${eggName.slice(0, 2).toUpperCase()}</span>`
                   : `<span class="font-mono text-xs font-bold" style="color: var(--muted);">${eggName.slice(0, 2).toUpperCase()}</span>`}
               </div>
 
@@ -963,9 +962,9 @@
                 ${fmtRemaining(s.receivedAt)}
               </span>
               ${canJoin
-                ? `<button onclick="joinSpawn('${s.id}')" class="join-btn px-3.5 py-1.5 rounded-md font-mono text-xs font-bold">${I18N[currentLang].btn_join}</button>`
+                ? `<button type="button" onclick="joinSpawn('${s.id}')" class="join-btn px-3.5 py-1.5 rounded-md font-mono text-xs font-bold">${I18N[currentLang].btn_join}</button>`
                 : ""}
-              <button onclick="deleteSpawn('${s.id}')" class="ghost-btn px-2.5 py-1.5 rounded-md text-xs font-medium">${I18N[currentLang].btn_delete}</button>
+              <button type="button" onclick="deleteSpawn('${s.id}')" class="ghost-btn px-2.5 py-1.5 rounded-md text-xs font-medium">${I18N[currentLang].btn_delete}</button>
             </div>
           </div>`;
       }).join("");
@@ -990,12 +989,23 @@
 
     document.getElementById("server-search").addEventListener("input", renderSpawnsFeed);
 
+    // Calculator
     function addManualToTrade(side) {
       const nameEl = document.getElementById(`manual-name-${side}`);
       const valEl = document.getElementById(`manual-val-${side}`);
-      const val = parseFloat(valEl.value);
-      if (isNaN(val) || val === 0) return;
-      tradeState[side].push({ uid: Date.now() + Math.random(), name: nameEl.value.trim() || "Item", value: val, qty: 1 });
+      const rawVal = String(valEl.value || "").replace(",", ".");
+      const val = parseFloat(rawVal);
+      if (isNaN(val)) {
+        valEl.focus();
+        return;
+      }
+      const itemName = cleanDisplay(nameEl.value) || "Item";
+      tradeState[side].push({
+        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        name: itemName,
+        value: val,
+        qty: 1
+      });
       nameEl.value = "";
       valEl.value = "";
       renderTrade();
@@ -1005,7 +1015,9 @@
       const item = tradeState[side].find(i => i.uid === uid);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) tradeState[side] = tradeState[side].filter(i => i.uid !== uid);
+      if (item.qty <= 0) {
+        tradeState[side] = tradeState[side].filter(i => i.uid !== uid);
+      }
       renderTrade();
     }
 
@@ -1013,6 +1025,21 @@
       tradeState[side] = [];
       renderTrade();
     }
+
+    document.getElementById("btn-add-you").addEventListener("click", () => addManualToTrade("you"));
+    document.getElementById("btn-add-them").addEventListener("click", () => addManualToTrade("them"));
+    document.getElementById("btn-clear-you").addEventListener("click", () => clearSide("you"));
+    document.getElementById("btn-clear-them").addEventListener("click", () => clearSide("them"));
+
+    ["you", "them"].forEach(side => {
+      const valInput = document.getElementById(`manual-val-${side}`);
+      valInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addManualToTrade(side);
+        }
+      });
+    });
 
     function renderTrade() {
       ["you", "them"].forEach(side => {
@@ -1027,9 +1054,9 @@
                 <div class="text-[10px] font-mono" style="color: var(--muted);">${(item.value * item.qty).toLocaleString()} M/s</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="updateQty('${side}', ${item.uid}, -1)" class="w-6 h-6 rounded ghost-btn text-xs">-</button>
+                <button type="button" onclick="updateQty('${side}', '${item.uid}', -1)" class="w-6 h-6 rounded ghost-btn text-xs">-</button>
                 <span class="w-6 text-center font-mono text-xs">${item.qty}</span>
-                <button onclick="updateQty('${side}', ${item.uid}, 1)" class="w-6 h-6 rounded ghost-btn text-xs">+</button>
+                <button type="button" onclick="updateQty('${side}', '${item.uid}', 1)" class="w-6 h-6 rounded ghost-btn text-xs">+</button>
               </div>
             </div>`).join("");
         }
@@ -1051,8 +1078,8 @@
 
       const verdict = document.getElementById("trade-verdict");
       if (sum === 0) verdict.textContent = "—";
-      else if (diff > Math.max(10, sum * 0.04)) verdict.textContent = "WIN";
-      else if (diff < -Math.max(10, sum * 0.04)) verdict.textContent = "LOSE";
+      else if (diff > Math.max(1, sum * 0.04)) verdict.textContent = "WIN";
+      else if (diff < -Math.max(1, sum * 0.04)) verdict.textContent = "LOSE";
       else verdict.textContent = "FAIR";
     }
 
