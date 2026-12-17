@@ -6,6 +6,7 @@
   <title>EggRadar — Alpha 0.1v</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5633825962443831"
      crossorigin="anonymous"></script>
+  <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -181,7 +182,7 @@
             <span id="label-sound" class="font-mono hidden sm:inline">OFF</span>
           </button>
 
-          <!-- Popover Panel (0% - 200%) -->
+          <!-- Popover Panel -->
           <div id="audio-popover" class="hidden anim-modal absolute right-0 mt-2 w-64 surface border rounded-lg p-3 shadow-2xl z-50 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-main" data-i18n="audio_title">Alertas de sonido</span>
@@ -191,7 +192,7 @@
             </div>
 
             <div class="space-y-1">
-              <label class="text-[11px] text-muted" data-i18n="audio_sound">Sonido real</label>
+              <label class="text-[11px] text-muted" data-i18n="audio_sound">Sonido</label>
               <select id="sound-preset" class="input-theme w-full rounded-md px-2 py-1.5 text-xs cursor-pointer"></select>
             </div>
 
@@ -587,7 +588,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="text-sm font-semibold text-main" data-i18n="fb_title">Enviar Feedback / Reportar Bug</h2>
-            <p class="text-xs text-muted mt-0.5" data-i18n="fb_desc">Se envía directamente a seanshvzub2013@gmail.com (1 envío cada 10 min).</p>
+            <p class="text-xs text-muted mt-0.5" data-i18n="fb_desc">Envía tus comentarios o reportes directamente a seanshvzub2013@gmail.com.</p>
           </div>
           <span id="fb-cooldown-badge" class="font-mono text-[10px] px-2 py-0.5 rounded elevated border text-emerald-400 shrink-0">
             Listo
@@ -642,22 +643,27 @@
     </div>
   </div>
 
-  <!-- Support Modal (Sin mentiras de cobro ni $1 billón) -->
+  <!-- Support Modal con Ko-fi integrado -->
   <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
-    <div class="surface anim-modal border rounded-xl w-full max-w-sm overflow-hidden shadow-2xl">
+    <div class="surface anim-modal border rounded-xl w-full max-w-md overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
         <div class="flex items-center gap-2">
           <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <h3 class="text-sm font-semibold text-main" data-i18n="donate_title">Apoyar a EggRadar</h3>
+          <h3 class="text-sm font-semibold text-main" data-i18n="donate_title">Apoyar en Ko-fi</h3>
         </div>
         <button id="btn-close-donate" class="text-muted hover:text-main text-sm px-1.5 py-0.5">✕</button>
       </div>
       <div class="p-5 space-y-4">
         <p class="text-xs text-muted leading-relaxed" data-i18n="donate_desc">
-          Elige un monto entre $1 y $500 USD para abrir tu enlace de pago con el monto exacto o copiar el código de referencia.
+          Selecciona un monto o ingresa el usuario de tu página de Ko-fi para cargar el botón y panel integrado aquí mismo.
         </p>
+
+        <div class="space-y-1">
+          <label class="text-[11px] text-subtle" data-i18n="kofi_user_lbl">Usuario de Ko-fi</label>
+          <input id="kofi-username-input" type="text" value="seanshvzub" placeholder="tu_usuario_kofi" class="input-theme w-full font-mono rounded-md px-3 py-2 text-xs" />
+        </div>
 
         <div class="grid grid-cols-3 gap-2">
           <button type="button" data-amount="2" class="donate-amt-btn btn-ghost py-2 rounded-md font-mono text-xs font-semibold">$2</button>
@@ -673,29 +679,8 @@
           </div>
         </div>
 
-        <div class="rounded-md p-2.5 border border-soft flex items-center justify-between gap-2" style="background-color: var(--bg);">
-          <div class="min-w-0">
-            <div class="text-[10px] text-subtle" data-i18n="donate_ref_lbl">Referencia de pago</div>
-            <div id="donate-code" class="font-mono text-xs text-main truncate">EGGRADAR-5USD</div>
-          </div>
-          <button id="btn-copy-support-code" type="button" class="btn-ghost px-2.5 py-1 rounded text-[11px] font-medium shrink-0" data-i18n="btn_copy">
-            Copiar
-          </button>
-        </div>
-
-        <a id="btn-open-paypal-link" href="https://www.paypal.com/paypalme/seanshvzub/5" target="_blank" rel="noopener noreferrer"
-           class="btn-primary w-full py-2.5 rounded-md text-xs font-semibold flex items-center justify-center gap-2">
-          <span id="donate-pay-btn-label">Abrir pago de $5 USD</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
-        </a>
-
-        <p class="text-[10px] text-subtle leading-relaxed" data-i18n="donate_honest_note">
-          Al ser un sitio estático sin cobro integrado en el navegador, el cobro se completa en la pasarela externa abierta (nunca se simula un pago desde aquí).
-        </p>
+        <!-- Contenedor del widget embebido de Ko-fi -->
+        <div id="kofi-inline-box" class="rounded-lg p-3 border border-soft flex flex-col items-center justify-center min-h-[76px]" style="background-color: var(--bg);"></div>
       </div>
     </div>
   </div>
@@ -711,7 +696,7 @@
       <div class="flex items-center gap-2">
         <span data-i18n="footer_optional">100% gratis •</span>
         <button id="btn-footer-donate" class="text-muted hover:text-main underline underline-offset-2" data-i18n="btn_support_optional">
-          Apoyar opcionalmente
+          Apoyar en Ko-fi
         </button>
       </div>
     </div>
@@ -721,7 +706,7 @@
     // ==================== CONFIG & I18N ====================
     const PLACE_ID = '107778070777162';
     const FEEDBACK_EMAIL = 'seanshvzub2013@gmail.com';
-    const FEEDBACK_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutos
+    const FEEDBACK_COOLDOWN_MS = 10 * 60 * 1000;
     const MAX_SUPPORT_USD = 500;
     const SPANISH_COUNTRIES = new Set([
       'EC','ES','MX','CO','AR','PE','CL','VE','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY','PR','GQ'
@@ -729,16 +714,16 @@
 
     const SOUND_OPTIONS = {
       es: [
-        { value: 'bell', label: 'Campana metálica (Golpe real)' },
-        { value: 'doorbell', label: 'Timbre físico de dos golpes' },
-        { value: 'timer', label: 'Cronómetro mecánico (Click-Tick)' },
-        { value: 'knock', label: 'Golpe seco de puerta' },
+        { value: 'bell', label: 'Campana metálica' },
+        { value: 'doorbell', label: 'Timbre de dos tonos' },
+        { value: 'timer', label: 'Cronómetro mecánico' },
+        { value: 'knock', label: 'Golpe seco' },
       ],
       en: [
-        { value: 'bell', label: 'Metal Bell (Real Strike)' },
+        { value: 'bell', label: 'Metal Bell' },
         { value: 'doorbell', label: 'Two-Tone Doorbell' },
-        { value: 'timer', label: 'Mechanical Timer (Click-Tick)' },
-        { value: 'knock', label: 'Solid Door Knock' },
+        { value: 'timer', label: 'Mechanical Timer' },
+        { value: 'knock', label: 'Solid Knock' },
       ]
     };
 
@@ -750,11 +735,11 @@
         tab_roadmap: 'Roadmap',
         tab_feedback: 'Feedback',
         audio_title: 'Alertas de sonido',
-        audio_sound: 'Sonido real',
+        audio_sound: 'Sonido',
         audio_volume: 'Volumen (0–200%)',
         audio_test: 'Probar sonido',
         btn_support: 'Apoyar',
-        btn_support_optional: 'Apoyar opcionalmente',
+        btn_support_optional: 'Apoyar en Ko-fi',
         wave_shop: 'Tienda',
         wave_secret: 'Secret',
         wave_eternal: 'Eternal',
@@ -801,7 +786,7 @@
         roadmap_title: 'Roadmap de Desarrollo',
         roadmap_desc: 'Vota por las funciones que quieres priorizar en las próximas versiones de EggRadar.',
         fb_title: 'Enviar Feedback / Reportar Bug',
-        fb_desc: 'Se envía directamente a seanshvzub2013@gmail.com (1 envío cada 10 min).',
+        fb_desc: 'Envía tus comentarios o reportes directamente a seanshvzub2013@gmail.com.',
         fb_type: 'Categoría',
         fb_opt_bug: 'Reportar Bug',
         fb_opt_sug: 'Sugerencia',
@@ -812,17 +797,14 @@
         ph_fb_msg: 'Cuéntanos qué podemos mejorar o qué error salió...',
         fb_send: 'Enviar feedback',
         fb_sending: 'Enviando...',
-        fb_sent: 'Enviado a seanshvzub2013@gmail.com. (Si es la primera vez, revisa el correo de confirmación en tu bandeja o spam).',
-        fb_cooldown_err: 'Solo se permite 1 envío cada 10 minutos. Espera el tiempo restante.',
-        fb_err: 'Error al enviar el feedback. Revisa tu conexión o intenta de nuevo.',
+        fb_sent: 'Enviado a seanshvzub2013@gmail.com.',
+        fb_cooldown_err: 'Límite de 1 envío cada 10 minutos.',
+        fb_err: 'No se pudo enviar el feedback.',
         fb_limit_note: 'Límite: 1 envío cada 10 minutos por persona.',
-        donate_title: 'Apoyar a EggRadar',
-        donate_desc: 'Elige un monto entre $1 y $500 USD para abrir tu enlace de pago con el monto exacto o copiar el código de referencia.',
+        donate_title: 'Apoyar en Ko-fi',
+        donate_desc: 'Selecciona un monto o ingresa el usuario de tu página de Ko-fi para cargar el widget aquí mismo.',
+        kofi_user_lbl: 'Usuario de Ko-fi',
         donate_custom: 'Monto (USD, máx. $500)',
-        donate_ref_lbl: 'Referencia de pago',
-        btn_copy: 'Copiar',
-        donate_pay_prefix: 'Abrir pago de',
-        donate_honest_note: 'Al ser un sitio estático sin cobro integrado en el navegador, el cobro se completa en la pasarela externa abierta (nunca se simula un pago desde aquí).',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% gratis •',
         empty_items: 'Sin ítems. Pulsa "+ Huevo" para añadir.',
@@ -835,11 +817,11 @@
         tab_roadmap: 'Roadmap',
         tab_feedback: 'Feedback',
         audio_title: 'Sound Alerts',
-        audio_sound: 'Real Sound',
+        audio_sound: 'Sound',
         audio_volume: 'Volume (0–200%)',
         audio_test: 'Test sound',
         btn_support: 'Support',
-        btn_support_optional: 'Optional support',
+        btn_support_optional: 'Support on Ko-fi',
         wave_shop: 'Shop',
         wave_secret: 'Secret',
         wave_eternal: 'Eternal',
@@ -886,7 +868,7 @@
         roadmap_title: 'Development Roadmap',
         roadmap_desc: 'Vote for the features you want prioritized in upcoming EggRadar releases.',
         fb_title: 'Send Feedback / Report Bug',
-        fb_desc: 'Sent directly to seanshvzub2013@gmail.com (1 submission every 10 min).',
+        fb_desc: 'Send feedback or bug reports directly to seanshvzub2013@gmail.com.',
         fb_type: 'Category',
         fb_opt_bug: 'Report Bug',
         fb_opt_sug: 'Suggestion',
@@ -897,17 +879,14 @@
         ph_fb_msg: 'Tell us what we can improve or what went wrong...',
         fb_send: 'Send feedback',
         fb_sending: 'Sending...',
-        fb_sent: 'Sent to seanshvzub2013@gmail.com. (If this is your first time, check your inbox or spam for the confirmation email).',
-        fb_cooldown_err: 'Limit: 1 submission every 10 minutes. Please wait for the cooldown.',
-        fb_err: 'Failed to send feedback. Check your connection and try again.',
+        fb_sent: 'Sent to seanshvzub2013@gmail.com.',
+        fb_cooldown_err: 'Limit of 1 submission every 10 minutes.',
+        fb_err: 'Could not send feedback.',
         fb_limit_note: 'Limit: 1 submission every 10 minutes per user.',
-        donate_title: 'Support EggRadar',
-        donate_desc: 'Choose an amount between $1 and $500 USD to open your payment link with the exact amount or copy the reference code.',
+        donate_title: 'Support on Ko-fi',
+        donate_desc: 'Pick an amount or enter your Ko-fi username to load the inline widget right here.',
+        kofi_user_lbl: 'Ko-fi Username',
         donate_custom: 'Amount (USD, max. $500)',
-        donate_ref_lbl: 'Payment reference',
-        btn_copy: 'Copy',
-        donate_pay_prefix: 'Open payment for',
-        donate_honest_note: 'Since this is a static site with no built-in card processor in the browser, checkout happens on the external payment link opened (no payment is ever faked here).',
         footer_tag: 'Steal An Egg • Community Radar',
         footer_optional: '100% free •',
         empty_items: 'No items yet. Click "+ Egg" to add.',
@@ -1115,7 +1094,7 @@
         items: [
           { id: 'r1', text: 'Live multi-node radar & wave timers' },
           { id: 'r2', text: 'Visual SVG Trade Calculator (W/F/L)' },
-          { id: 'r3', text: 'IP region detection & 0–200% real sounds' },
+          { id: 'r3', text: 'IP region detection & 0–200% alert sounds' },
           { id: 'r4', text: 'Anti-Scam verifier, 10m Feedback & ES/EN' },
         ]
       },
@@ -1148,6 +1127,7 @@
       localStorage.setItem('eggradar_theme', theme);
       document.getElementById('icon-theme-moon').classList.toggle('hidden', theme === 'light');
       document.getElementById('icon-theme-sun').classList.toggle('hidden', theme === 'dark');
+      renderKofiWidget();
     }
 
     document.getElementById('btn-theme').addEventListener('click', () => {
@@ -1184,7 +1164,7 @@
         biomeSelect.options[0].textContent = dict.all_biomes;
       }
       populateSoundSelect(lang);
-      syncSupportUI();
+      renderKofiWidget();
       renderServers();
       renderTrade();
       renderValuesTable();
@@ -1195,7 +1175,7 @@
       applyLang(currentLang === 'es' ? 'en' : 'es', true);
     });
 
-    // ==================== AUDIO POPOVER (SONIDOS REALES + 0–200%) ====================
+    // ==================== AUDIO POPOVER (0–200%) ====================
     const audioPopover = document.getElementById('audio-popover');
     const btnAudioMenu = document.getElementById('btn-audio-menu');
     const btnSoundToggle = document.getElementById('btn-sound-toggle');
@@ -1253,14 +1233,11 @@
       return sharedAudioCtx;
     }
 
-    // Ruido filtrados para simular impactos/clicks físicos reales sin sonar a sintetizador espacial
     function createNoiseBuffer(ctx, duration = 0.25) {
       const len = Math.max(1, Math.floor(ctx.sampleRate * duration));
       const buf = ctx.createBuffer(1, len, ctx.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        data[i] = Math.random() * 2 - 1;
-      }
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       return buf;
     }
 
@@ -1270,7 +1247,6 @@
         const ctx = getAudioCtx();
         const now = ctx.currentTime;
         const master = ctx.createGain();
-        // 100% = 0.45, 200% = 0.90
         master.gain.setValueAtTime((soundVolume / 100) * 0.45, now);
         master.connect(ctx.destination);
 
@@ -1317,7 +1293,6 @@
         } else if (preset === 'timer') {
           for (let i = 0; i < 5; i++) mechClick(i * 0.11, 3200, 0.85);
         } else {
-          // Golpe seco de madera/puerta (low-mid thud + transient click)
           const thud = ctx.createOscillator();
           const tg = ctx.createGain();
           thud.type = 'sine';
@@ -1331,17 +1306,14 @@
           thud.stop(now + 0.15);
           mechClick(0, 1400, 0.65);
         }
-      } catch (e) {
-        console.warn('Audio error:', e);
-      }
+      } catch (e) {}
     }
 
-    // ==================== SUPPORT MODAL (REAL LINK + TOPE $1..$500, SIN FALSOS ENVIOS) ====================
+    // ==================== KO-FI WIDGET EMBEDDED IN MODAL ====================
     const donateModal = document.getElementById('donate-modal');
     const donateInput = document.getElementById('donate-amount-input');
-    const donateCodeEl = document.getElementById('donate-code');
-    const donatePayLink = document.getElementById('btn-open-paypal-link');
-    const donatePayLabel = document.getElementById('donate-pay-btn-label');
+    const kofiUserInput = document.getElementById('kofi-username-input');
+    const kofiInlineBox = document.getElementById('kofi-inline-box');
 
     function getSanitizedAmount() {
       let val = parseInt(donateInput.value, 10);
@@ -1353,15 +1325,33 @@
       return val;
     }
 
-    function syncSupportUI() {
+    function renderKofiWidget() {
+      if (!kofiInlineBox) return;
       const amt = getSanitizedAmount();
-      donateCodeEl.textContent = `EGGRADAR-${amt}USD`;
-      donatePayLink.href = `https://www.paypal.com/paypalme/seanshvzub/${amt}`;
-      donatePayLabel.textContent = `${I18N[currentLang].donate_pay_prefix} $${amt} USD`;
+      const user = (kofiUserInput.value || 'seanshvzub').trim().replace(/^@/, '') || 'seanshvzub';
+      const btnText = currentLang === 'es' ? `Ko-fi · $${amt}` : `Ko-fi · $${amt}`;
+      const btnBg = currentTheme === 'dark' ? '#f4f4f5' : '#0f172a';
+      const btnFg = currentTheme === 'dark' ? '#09090b' : '#ffffff';
+
+      if (typeof window.kofiwidget2 !== 'undefined' && typeof window.kofiwidget2.getHTML === 'function') {
+        kofiInlineBox.innerHTML = window.kofiwidget2.getHTML(btnText, btnBg, user);
+        const anchor = kofiInlineBox.querySelector('a');
+        if (anchor) {
+          anchor.style.color = btnFg;
+          anchor.setAttribute('data-kofi-amount', String(amt));
+        }
+      } else {
+        kofiInlineBox.innerHTML = `
+          <a href="https://ko-fi.com/${encodeURIComponent(user)}/${amt}" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-md text-xs font-semibold inline-flex items-center gap-2"
+             style="background-color:${btnBg};color:${btnFg};">
+            <span>${btnText}</span>
+          </a>`;
+      }
     }
 
     function openDonateModal() {
-      syncSupportUI();
+      renderKofiWidget();
       donateModal.classList.remove('hidden');
       donateModal.classList.add('flex');
     }
@@ -1377,12 +1367,13 @@
       if (e.target === donateModal) closeDonateModal();
     });
 
-    donateInput.addEventListener('input', syncSupportUI);
+    donateInput.addEventListener('input', renderKofiWidget);
+    kofiUserInput.addEventListener('input', renderKofiWidget);
 
     document.querySelectorAll('.donate-amt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         donateInput.value = btn.dataset.amount;
-        syncSupportUI();
+        renderKofiWidget();
         document.querySelectorAll('.donate-amt-btn').forEach(b => {
           b.classList.remove('btn-primary');
           b.classList.add('btn-ghost');
@@ -1390,10 +1381,6 @@
         btn.classList.add('btn-primary');
         btn.classList.remove('btn-ghost');
       });
-    });
-
-    document.getElementById('btn-copy-support-code').addEventListener('click', () => {
-      copyText(donateCodeEl.textContent, currentLang === 'es' ? 'Referencia copiada' : 'Reference copied');
     });
 
     // ==================== FEEDBACK REAL A seanshvzub2013@gmail.com + 10 MIN COOLDOWN ====================
@@ -1470,16 +1457,15 @@
         }
 
         localStorage.setItem(FB_LAST_KEY, String(Date.now()));
-        const hora = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         banner.className = 'rounded-md border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 p-3 text-xs font-medium';
-        banner.textContent = `✓ (${hora}) ${I18N[currentLang].fb_sent}`;
+        banner.textContent = I18N[currentLang].fb_sent;
 
         document.getElementById('fb-message').value = '';
         document.getElementById('fb-user').value = '';
-        showToast(currentLang === 'es' ? 'Feedback enviado' : 'Feedback sent');
+        showToast(I18N[currentLang].fb_sent);
       } catch (err) {
         banner.className = 'rounded-md border border-rose-500/30 bg-rose-500/10 text-rose-400 p-3 text-xs';
-        banner.textContent = `${I18N[currentLang].fb_err} (${err.message || 'network'})`;
+        banner.textContent = I18N[currentLang].fb_err;
       } finally {
         updateFeedbackCooldownUI();
       }
